@@ -62,7 +62,6 @@ Skip this section when the project already has a product file (for example
 - **Idea sentence:** <what this screen is and for whom, concrete nouns>
 - **Details only this subject has (8 to 12):**
   1. <...>
-- **Main thing:** <the one real thing only this subject can show, and where it comes from; "not needed: a working tool" in an app>
 - **Proof we have (with source):** <reviews, numbers, logos the user confirmed, or "none">
 
 ## House style
@@ -90,11 +89,11 @@ Skip this section when the project already has a product file (for example
 
 New key screen only. Three directions, hero only.
 
-| Direction | Language | Type pair | Density | Shape | Colour logic | Swap test | Stock look | One risk |
-|---|---|---|---|---|---|---|---|---|
-| A | <...> | <...> | <...> | <...> | <...> | <pass / fail> | <none / name> | <...> |
-| B | <...> | <...> | <...> | <...> | <...> | <pass / fail> | <none / name> | <...> |
-| C | <...> | <...> | <...> | <...> | <...> | <pass / fail> | <none / name> | <...> |
+| Direction | Language | Type pair | Density | Shape | Colour logic | Stock look | One risk |
+|---|---|---|---|---|---|---|---|
+| A | <...> | <...> | <...> | <...> | <...> | <none / name> | <...> |
+| B | <...> | <...> | <...> | <...> | <...> | <none / name> | <...> |
+| C | <...> | <...> | <...> | <...> | <...> | <none / name> | <...> |
 
 **Picked:** <direction or combination>, by <user>, <date>, because <reason>.
 Write "not approved by user" when you picked on the user's request.
@@ -134,10 +133,6 @@ the tokens it uses.
 | Round | Audit (of 18) | Floor failures | Reflex hits | Stock look | 5-second test | Screenshots |
 |---|---|---|---|---|---|---|
 | 1 | <...> | <...> | <...> | <none / name and ids> | <pass / what they said> | <paths> |
-
-| Round | Swap test: headline | Main picture or working part | First content | Result |
-|---|---|---|---|---|
-| 1 | <only ours / fits others, why> | <...> | <...> | <pass / fail / not needed> |
 
 | Round | Fix | Before (measured) | After (measured) |
 |---|---|---|---|

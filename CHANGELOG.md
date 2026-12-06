@@ -4,22 +4,20 @@ All notable changes. Versions follow semver and match `.claude-plugin/plugin.jso
 
 ## 2.41.0
 
-The design skill recognises a whole generated look, and starts from what only your subject can show.
-- Main thing: before any layout, the skill chooses the one real thing that only this subject can show
-  (the work, the data, the place, the product, the process). It leads the first screen.
-- Swap test: put the name of another company on the page. The main picture and one more part must be
-  false for that company. Not for working tools, forms, emails or an existing house style.
-- Costume test: a prop such as tape, a pin or a stamp goes when it carries no information.
+The design skill recognises a whole generated look and says so. This helps a review. There
+is no proof that it makes a new page look better: the maintainer compared six pairs of pages, old skill
+against new skill, without knowing which was which, and called all six a tie.
 - Stock looks: standard page, dark glow, toy and printed paper. Three signs of one look on the first
   screen, one of them an anchor, give one finding. The fix is another direction, not small fixes. You
   can keep a look: your own pick closes the finding.
-- New Reflex rules: R49 outline with hard shadow, R50 props without information, R51 more than three
-  font families, R52 more than 10 percent of the text under 12 px.
+- New Reflex rules: R49 outline with hard shadow, R50 props without information (tape, a pin, a
+  stamp), R51 more than three font families, R52 more than 10 percent of the text under 12 px.
 - `visual-languages.md` borrows how an object orders information, never its material. Nine entries of
   the catalogue are rewritten.
 - The `ui` mode names a stock look on its own line. Ask "does this look AI-generated?" and it also
   counts the house style, as information only.
-- Cost: a new home page may wait for you, when the main thing must come from you.
+- Left out after those tests: a step that chooses the one thing only your subject can show, and a test
+  that puts another company's name on the page. They added work without a visible gain.
 - New eval case `design-look-named` (30 cases). It has no browser, so it proves only a review from code.
 
 ## 2.40.1

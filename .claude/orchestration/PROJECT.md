@@ -528,17 +528,24 @@ Upstream inbox: yes (this is the prompt-to-ship repository: read ~/.claude/promp
   Measuring point: the next three uses record the chats closed, the chats kept per reason, and any
   wrong close; then reconsider this decision.
 - Decision 2026-12-06 (maintainer, third: "in our UI we really need to be able to avoid AI slop", "Go"
-  to the brief, "Go, build and test" to the plan): stock looks (2.41.0). The maintainer judged three
-  live sites, and the number of Reflex hits did not give their order. The design skill now starts from
-  the main thing, tests it with the swap test and the costume test, and reports a whole look as one
-  finding with another direction as the fix. `visual-languages.md` borrows the order of an object,
-  never its material: its old examples invited the toy look. Decision 2026-11-03 stands: a look is
-  Reflex, never Floor, and a house style is never restyled. The user can keep a look. Rejected: only
-  more bans; one score for "looks generated". No site is named or described in this repository. A thin
-  baseline: one maintainer, three sites, three sample pages, and a win of 2 of 3 can be chance. The
-  limits (three signs, one anchor, 10 percent tiny text, the swap test pass) are a first guess.
-  Measuring point: the next three uses of the design skill record the stock looks found, the swap test
-  results and what the user kept; then reconsider.
+  to the brief, "Go, build and test" to the plan, "Go, build it" to the smaller plan): stock looks
+  (2.41.0). The maintainer judged three live sites, and the number of Reflex hits did not give their
+  order. The design skill now reports a whole look as one finding, with another direction as the fix.
+  `visual-languages.md` borrows the order of an object, never its material: its old examples invited
+  the toy look. Decision 2026-11-03 stands: a look is Reflex, never Floor, and a house style is never
+  restyled. The user can keep a look.
+  Two checks of the brief failed. (1) A second scorer did not rank the three sites in the maintainer's
+  order. It did find no look on the good site and a look on both others, so the looks stay. (2) Blind
+  tests of new pages, old skill against new: two tests of three pairs, six ties, 0 wins; 2 of 3 was
+  needed. The rule was fixed before the second test: fewer than 2 wins, and the two steps for new pages
+  go (choose what only this subject can show; put another company's name on the page). They are out,
+  and no third test ran.
+  Rejected: only more bans; one score for "looks generated"; tuning the limits until three sites rank
+  right. No site is named or described in this repository. A thin baseline: one maintainer, three sites,
+  one scorer. The limits (three signs, one anchor, 10 percent tiny text) are a first guess, and
+  near-black and cream are judged by eye. The count wording changed after the scoring and was not
+  scored again. Measuring point: the next three uses of the design skill record the stock looks found
+  and what the user kept; then reconsider.
 - Decision 2026-12-06 (maintainer, second: "Go", then "whatever you recommend man" to leaving `tokens`
   out): a wider forced-high list (2.40.1). It missed 31 of the 31 risky paths that the lead tried, among
   them file types that setup supports. gates.md now says how a pattern matches (any folder, any case),

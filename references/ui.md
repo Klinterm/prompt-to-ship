@@ -96,7 +96,7 @@ Score: <n> of <maximum>; 5-second test not run<; other criteria not shown>. Floo
 3. ...
 Needs a redesign: <only when there is one>
 Reflex hits outside the house style: <n, only when there are any>
-Stock look: <name> (<rule ids>). Small fixes do not change it. <only when there is one>
+Stock look: <name>: <each sign in plain words (its id)>. Small fixes do not change it. <only when there is one>
 ```
 
 - Reviewed without screenshots: the first line is

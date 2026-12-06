@@ -5,27 +5,12 @@ list, a timetable, a field guide. The name gives you the grid, the type and even
 Without a name, every decision falls back to the default.
 
 **Borrow the order, not the material.** A timetable gives columns by time. It does not give paper,
-folds or ink stains. Tape, pins, stamps, tilt and grain are costume: any subject can wear them.
+folds or ink stains: any subject can wear those.
 
-Use this file in steps 2 and 4 of the skill, for a new product or a new key screen. A product with a
+Use this file in step 4 of the skill, for a new product or a new key screen. A product with a
 house style already has its language. Do not replace it.
 
-## 1. The main thing, then the language
-
-**The main thing** is the one real thing that only this subject can show. It leads the first screen,
-as the main picture or as a part that works. It gives more character than any style.
-
-- Where to look: the work itself, the real data, the place, the product in use, the process.
-  Examples: a map of the routes a courier rode this week, the actual kiln with today's load, a
-  finished report that the reader can open.
-- A symbol for it is not the thing: a globe for "international", a brain or a cloud of dots for
-  "smart".
-- It needs a page that presents a subject: the same scope as the swap test (`critique.md`, 4b). In a
-  working tool, the main view with real data has this place (`product-ui.md`).
-- The user has not given it yet: ask. It is an open question. A placeholder never ships, and
-  decoration never takes its place.
-
-**Then find the language:**
+## 1. How to find one
 
 1. Read the idea sentence and the 8 to 12 details in `DESIGN.md`.
 2. List the objects the subject already touches. A bakery has signs, paper bags and
@@ -44,7 +29,7 @@ as the main picture or as a part that works. It gives more character than any st
   dotted leaders, a week view as a timetable, an index in place of a menu.
 - Pick one ordering law and apply it everywhere. Examples: "everything sits on a ruled line", "time
   runs from left to right", "every item has the same four fields".
-- Run the costume test on every prop (`critique.md`, 4c).
+- A prop must carry information (R50 in `tiers.md`).
 - Keep it from eating the story. Mid-project test: would someone who sees only the screen know
   what this product is? If the language became the subject, tone it down.
 - Working tools need a quieter language (a spec sheet, a ledger, a timetable). It still needs a
@@ -58,8 +43,7 @@ a named font. Pick the face with `typography.md`.
 1. **Railway signage.** Neo-grotesk, white on one solid signal colour / strict grid, flush
    left, pictograms / flat fills.
 2. **Technical reference manual.** Serif body with mono or pixel headings / off-white with line
-   work in one ink / an essay column beside figures / figure numbers that the
-   text points to.
+   work in one ink / an essay column beside figures / figure numbers that the text points to.
 3. **Risograph zine.** Plain body, heavy display / 2 spot colours, a third where they overlap / one
    subject per spread, pictures in very different sizes / every picture in the same 2 colours.
 4. **Wine list or bistro menu.** Serif small caps / paper and one ink / centred columns / dotted
@@ -110,8 +94,8 @@ a named font. Pick the face with `typography.md`.
 3. One or two faces, at least one not a default.
 4. One loud colour, or none (photos supply the colour).
 5. A utility face carries metadata: dates, numbers, labels.
-6. The hero is the main thing (section 1): the room, the object, the product, the diagram. Not a
-   stock photo with a headline.
+6. The hero is the real thing: the room, the object, the product, the diagram. Not a stock photo
+   with a headline.
 7. UI words in the product's own voice ("We are open until 22:00"), not "Get started".
 8. Navigation can be content: a list, an index, a table.
 9. At most one live hook (an open-now line, today marked in a week view). No props.

@@ -457,10 +457,6 @@ references and real content first, writes the system down in a `DESIGN.md`, buil
 directions of the first screen for you to pick from, and then critiques screenshots at three
 widths. It has a product variant for apps, dashboards and forms.
 
-It looks for the main thing first: the one real thing that only your subject can show, such as your
-work, your data or your place. Then it runs the swap test: if another company could use the first
-screen, the page is not done.
-
 A redesign or rebuild that you name in your request lifts the old look for the pages in the
 change. For a site that already has pages, the skill also makes an inventory of the old site,
 maps every old URL to a new one, a redirect or a confirmed "gone", keeps search basics, finds the

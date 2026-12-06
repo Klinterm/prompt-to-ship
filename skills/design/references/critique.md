@@ -89,35 +89,6 @@ no code, no brief, no chat. Compare its answers with the idea sentence yourself.
 prompt-to-ship, the pipeline's references/design.md names who does it. When the test does not
 run, write "5-second test not run" in the log: the stop condition below is then not met.
 
-## 4b. The swap test
-
-Could another company use this page? Run it on a new key screen or a redesign that presents a subject:
-a home page, a landing page, a portfolio, an event. Not on a working tool, a form, an email or a
-document, and not on a screen in an existing house style.
-
-1. Think of another company or person in the same field. Put that name on the screen.
-2. Write for each part "only ours" or "fits others", with the reason:
-   - the headline;
-   - the main picture or working part. In scene mode that is the scene. On a page with only text, it
-     is the largest text block after the headline;
-   - the first content below them (not in step 4, where only the hero exists).
-3. Text is "only ours" when it holds a detail from the list in `DESIGN.md` and is false for the other
-   company. "Open since 1962, next to the lock" is false for another bakery. "Fresh bread every day"
-   is true for both, so it fits others. A claim must also be on the "Proof we have" list (F5).
-4. A picture is "only ours" when it shows the main thing itself, not a symbol for it.
-5. Pass in step 4: one of the two parts is "only ours". Pass on a built page: the main picture or
-   working part is "only ours", and one of the other two.
-
-The test judges content, never style. A fail means that the main thing is missing or hidden: go back
-to it (`visual-languages.md`, section 1). Do not add decoration. Write the answers in the critique log.
-A second scorer answers from the screenshots first, and only then reads your answers.
-
-## 4c. The costume test
-
-For each prop on the screen (tape, a pin, a stamp, a torn edge, a tilt), write which information it
-carries. "None" or "it sets the mood": the prop goes (R50; a tilt is R42). A stamp that is the real
-status of an order stays.
-
 ## 5. The loop
 
 1. Render (section 1).
@@ -150,7 +121,6 @@ Stop the loop when all of these hold:
 - Every Reflex hit has a written reason or is gone.
 - No audit criterion scores 0, and the total is 15 or more of 18.
 - The 5-second test passes.
-- The swap test passes, where it runs (4b).
 - No stock look, or the user closed it (`tiers.md`, "Stock looks").
 
 Stop and ask the user when:
@@ -167,11 +137,10 @@ Stop and ask the user when:
 
 After round 2, or when the loop stops, show the 1440 and 375 screenshots. Ask for a marked-up
 screenshot, or one of these words: "too loud", "too busy", "too stiff", "boring". Turn the
-answer into token changes. "Boring" or "still looks generated" means the direction failed. Do not
-tune tokens. Go back to step 4 with another direction. No main thing yet: go back to step 2. The
-references no longer fit what the user wants: go back to step 1.
+answer into token changes. "Boring" or "still looks generated" means the direction failed: go
+back to step 1 of the skill. Do not tune tokens.
 
 ## 9. Log
 
 Write each round in `DESIGN.md` under "Critique log": round, audit scores, Floor failures,
-Reflex hits, the stock look, the swap test answers, the 3 fixes with before and after values, and the screenshot paths.
+Reflex hits, the stock look, the 3 fixes with before and after values, and the screenshot paths.

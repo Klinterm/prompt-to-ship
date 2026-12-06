@@ -71,8 +71,7 @@ Write the answer down. It decides how the content is stored in the new site.
 
 ## R7. Pages
 
-1. The old main picture may be the main thing again, when it passes the swap test (`critique.md`, 4b).
-   After the hero pick (step 4), build page templates: for example home, list, detail, contact,
+1. After the hero pick (step 4), build page templates: for example home, list, detail, contact,
    legal, the not-found page and the error page.
 2. Then sweep the whole site: every page through step 6 (one round) and step 7.
 3. Each template at 320, 375 and 1440. Navigation, forms and the consent banner work one-handed on
