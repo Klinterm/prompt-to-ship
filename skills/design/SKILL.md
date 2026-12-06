@@ -21,10 +21,10 @@ critique loop on real screenshots.
 
 | File | Read when |
 |---|---|
-| `references/tiers.md` | Step 3 (to set the bans) and step 7 (the check). Also for any review. |
-| `references/critique.md` | Step 6, and for any review of screenshots. |
+| `references/tiers.md` | Step 3 (to set the bans), 4 and 7 (the checks). Also for any review. |
+| `references/critique.md` | Steps 4 (4b) and 6, and for any review of screenshots. |
 | `references/typography.md` | Step 3, before you pick or extend type. |
-| `references/visual-languages.md` | Step 1 (no references from the user) and step 4. |
+| `references/visual-languages.md` | Step 1 (no references from the user), 2 (main thing) and 4. |
 | `references/immersive.md` | Step 4, if a 3D scene may fit (never pick it yourself); all steps once picked (overrides 5.3). |
 | `references/rebuild.md` | Step 0, a rebuild or redesign of a site that has pages: all steps. |
 | `references/product-ui.md` | Apps, dashboards, admin screens, forms: steps 2, 5 and 6. |
@@ -68,7 +68,8 @@ critique loop on real screenshots.
    users say. No generic benefits.
 2. Write one idea sentence: what the screen is and for whom, with concrete nouns.
 3. Write the full copy before any markup: headings, body, labels, errors, empty states.
-4. Collect the real assets (logo, photos, product screenshots) before layout.
+4. Collect the real assets (logo, photos, product screenshots) before layout. Choose the main thing:
+   what only this subject can show (`references/visual-languages.md`, section 1).
 5. Never invent proof: no made-up reviews, customer logos, numbers, prizes or quotes. Use a
    marked placeholder and ask.
 6. Each section makes one claim and shows its proof. Drop a section that has no proof.
@@ -95,7 +96,8 @@ in `DESIGN.md` first. Copy the Reflex list from `references/tiers.md` into the "
    logic, not only in colour. Never do this for a small change.
 2. Build only the hero of each, with real copy. In an app the hero is the main working view with
    its shell (navigation, filters, density).
-3. Show them to the user with one line each: the language, the type pair, one risk.
+3. Run the swap test (4b) and look for a stock look (`references/tiers.md`) first. Then show them
+   with one line each: the language, the type pair, one risk.
 4. Wait for the pick. Record the pick and the reason in `DESIGN.md`. Pick yourself only when the
    user says so, and mark it "not approved by user".
 5. Approve the hero first. Build the rest only after that.
@@ -117,7 +119,7 @@ Read `references/critique.md`. Each round:
 1. Screenshot at 3 widths (375, 768, 1440) and in the states that matter: empty, loading, error,
    long content.
 2. Run the checks a script can do (marked in `references/tiers.md`).
-3. Critique against the audit (hierarchy, clarity, craft) with evidence.
+3. Critique against the audit (hierarchy, clarity, craft), 4b and 4c, with evidence.
 4. Fix the top 3 problems only. Each one is measurable ("body text is 13 px, make it 16"),
    never a feeling ("looks flat").
 
@@ -127,6 +129,7 @@ At most 3 rounds. Then stop and show the user what is left.
 
 1. Floor: objective items only (F1 to F11 in `references/tiers.md`). Every item passes. A Floor failure blocks the release.
 2. Reflex: every hit needs a written reason that names a user need (`references/tiers.md`), or it goes.
+   A stock look needs another direction, not small fixes.
 3. Finish: fix what is cheap. It never blocks.
 4. With a house style, Reflex and Finish apply only to new or changed code, never as a reason to
    restyle what exists.

@@ -174,7 +174,7 @@ Upstream inbox: yes (this is the prompt-to-ship repository: read ~/.claude/promp
   `claude plugin eval . --runs 1 -j 4 --max-cost-usd 15 --judge-model sonnet --no-publish --scaffold --allow-tools Edit Write`
   (`-j 4`: four runs at once, about 7 minutes instead of 25; for an interim check add
   `--ablation none`, half the runs)
-  (29 cases; 28 cases with `--runs 1` ended at $12.64 and $12.10 for 2.39.0; use `--max-cost-usd 15`: a run that breaches the cap skips the paid graders and loses votes). This repository
+  (30 cases; 29 cases with `--runs 1` ended at $12.71 for 2.40.0; use `--max-cost-usd 15`: a run that breaches the cap skips the paid graders and loses votes). This repository
   uses `--runs 1` before a release (decision 2026-10-27). The number of runs is the
   maintainer's choice: `--runs 3` with `--max-cost-usd 15` (about $11) gives more certainty.
   Native Windows has no Bash sandbox, so the cases give the agent no shell. A release states the score with the plugin and the difference from the run
@@ -527,6 +527,18 @@ Upstream inbox: yes (this is the prompt-to-ship repository: read ~/.claude/promp
   does nothing without one. A thin baseline: the eval case tidy-no-tool covers only the no-tool path.
   Measuring point: the next three uses record the chats closed, the chats kept per reason, and any
   wrong close; then reconsider this decision.
+- Decision 2026-12-06 (maintainer, third: "in our UI we really need to be able to avoid AI slop", "Go"
+  to the brief, "Go, build and test" to the plan): stock looks (2.41.0). The maintainer judged three
+  live sites, and the number of Reflex hits did not give their order. The design skill now starts from
+  the main thing, tests it with the swap test and the costume test, and reports a whole look as one
+  finding with another direction as the fix. `visual-languages.md` borrows the order of an object,
+  never its material: its old examples invited the toy look. Decision 2026-11-03 stands: a look is
+  Reflex, never Floor, and a house style is never restyled. The user can keep a look. Rejected: only
+  more bans; one score for "looks generated". No site is named or described in this repository. A thin
+  baseline: one maintainer, three sites, three sample pages, and a win of 2 of 3 can be chance. The
+  limits (three signs, one anchor, 10 percent tiny text, the swap test pass) are a first guess.
+  Measuring point: the next three uses of the design skill record the stock looks found, the swap test
+  results and what the user kept; then reconsider.
 - Decision 2026-12-06 (maintainer, second: "Go", then "whatever you recommend man" to leaving `tokens`
   out): a wider forced-high list (2.40.1). It missed 31 of the 31 risky paths that the lead tried, among
   them file types that setup supports. gates.md now says how a pattern matches (any folder, any case),

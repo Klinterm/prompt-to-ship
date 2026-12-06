@@ -24,7 +24,8 @@ only says how to test them on a scene. Inside prompt-to-ship, scene mode exists 
 
 **The reason test.** The idea sentence names what the scene shows that text and images cannot:
 how parts connect, how big things are compared to each other, where things are, or how a
-process moves. "It looks impressive" fails. A failed test means no scene.
+process moves. "It looks impressive" fails. A failed test means no scene. In the swap test
+(`critique.md`, 4b) the scene is the main picture.
 
 ## 2. The scene block
 

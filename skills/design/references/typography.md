@@ -86,7 +86,8 @@ nice" is not a reason.
 - Do not letterspace lower-case text.
 - Large display: -0.01em to -0.03em. Never tighter than -0.04em.
 
-**Body size.** 16px or more on phones. Body text in full ink, not muted grey.
+**Body size.** 16px or more on phones. Body text in full ink, not muted grey. The limit for tiny text
+is R52 in `tiers.md`.
 
 **Numbers.** Tabular, lining figures in tables and prices.
 

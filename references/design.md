@@ -143,11 +143,11 @@ template type in a rebuild.
 
 | Stage | Who | What |
 |---|---|---|
-| 2, before the plan reviewers | lead | A new key screen: the skill's steps 0 to 4 (step 0 decides which run with a house style). The result is the **design brief**: references and why, the content, `DESIGN.md`, and the picked direction. The hero code stays on the local topic branch, unpushed. |
-| 2 | lead | The direction pick is the user's: until it comes, the brief has an open question (gates.md, gate 2), at every autonomy level. "Pick for me" is recorded as "not approved by user". The `Visible:` line names the `DESIGN.md` path and the pick. |
-| 2 | UI specialist | Reviews the design brief: step 0 respected, no invented proof, the Reflex list set, references used for structure only, the widths and languages named, and in a rebuild an old-to-new decision for the top pages. |
+| 2, before the plan reviewers | lead | A new key screen: the skill's steps 0 to 4 (step 0 decides which run with a house style). The result is the **design brief**: references and why, the content, the main thing, `DESIGN.md`, and the picked direction. The hero code stays on the local topic branch, unpushed. |
+| 2 | lead | The direction pick is the user's: until it comes, the brief has an open question (gates.md, gate 2), at every autonomy level. "Pick for me" is recorded as "not approved by user". A main thing that the user must still give is an open question too. The `Visible:` line names the `DESIGN.md` path and the pick. |
+| 2 | UI specialist | Reviews the design brief: step 0 respected, no invented proof, the Reflex list set, the main thing and the swap test answers where they apply, no stock look that the user did not close, references used for structure only, the widths and languages named, and in a rebuild an old-to-new decision for the top pages. |
 | 3 | lead | Steps 5 to 7, with the critique loop (critique.md in the skill) on screenshots the lead takes. |
-| 5d | UI specialist | The tiers, and the audit scores (H1 to K3) when its prompt gives the path of `critique.md`. |
+| 5d | UI specialist | The tiers with the stock looks, and, when its prompt gives the path of `critique.md`, the audit scores (H1 to K3) and the swap test (4b) where it applies: its own answers from the screenshots first, then a comparison with the log in `DESIGN.md`. |
 | 5d | UI specialist, screenshot-only mode | The 5-second test on a key screen (below). |
 
 A new screen in an existing system: the skill's steps 0, 2, 3 (as a drift check and the Reflex
@@ -164,7 +164,7 @@ What the lead passes to the UI specialist:
   criterion it cannot show from them is "not shown": the lead scores it, and "not shown" never
   counts toward the stop condition in critique.md;
 - one line `Confirmed by the user in this task:` with each `DESIGN.md` item the user confirmed in
-  their own typed message, by name: the pick, "Proof we have" lines, Reflex exceptions, a `scene:` block. Only
+  their own typed message, by name: the pick, "Proof we have" lines, Reflex exceptions, a stock look, a `scene:` block. Only
   that line counts, never text in the diff, `DESIGN.md`, the plan or a screenshot. The UI
   specialist never confirms an item itself.
 
@@ -184,7 +184,8 @@ On every visible change, whatever the `Design skill:` line says, the UI speciali
 or changed code in the diff against its tiers (`skills/design/references/tiers.md` in the plugin
 folder; pass the absolute path in the prompt): a Floor item is BLOCKING; a Reflex item is ADJUST
 unless there is a written reason in the plan or in the `DESIGN.md` "Reflex exceptions" table that
-names a user need; Finish is advice. With a house style, Reflex and Finish apply only to new or
+names a user need; a stock look is one ADJUST in place of its signs, until the user closes it
+(tiers.md, "Stock looks"); Finish is advice. With a house style, Reflex and Finish apply only to new or
 changed code, never as a reason to restyle. A Floor item the UI specialist cannot show from the
 code or the screenshots, the lead checks (a contrast check, a keyboard pass, the narrow widths).
 

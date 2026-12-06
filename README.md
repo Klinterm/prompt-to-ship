@@ -457,6 +457,10 @@ references and real content first, writes the system down in a `DESIGN.md`, buil
 directions of the first screen for you to pick from, and then critiques screenshots at three
 widths. It has a product variant for apps, dashboards and forms.
 
+It looks for the main thing first: the one real thing that only your subject can show, such as your
+work, your data or your place. Then it runs the swap test: if another company could use the first
+screen, the page is not done.
+
 A redesign or rebuild that you name in your request lifts the old look for the pages in the
 change. For a site that already has pages, the skill also makes an inventory of the old site,
 maps every old URL to a new one, a redirect or a confirmed "gone", keeps search basics, finds the
@@ -470,6 +474,9 @@ Its tier list checks every visible change, also without the opt-in:
   an invented fact. A Floor failure stops the change.
 - Reflex: the usual generated look. It goes, unless the plan or the "Reflex exceptions" table in
   `DESIGN.md` gives a reason that names a user need.
+- Stock looks: four whole looks that generated pages fall back to (standard page, dark glow, toy,
+  printed paper). Claude names the look and proposes another direction instead of small fixes. You
+  can keep the look.
 - Finish: polish. It is advice.
 
 Only new or changed code is checked. With a house style, Reflex and Finish never restyle what

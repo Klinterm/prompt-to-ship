@@ -1,0 +1,33 @@
+schema_version: "1.1"
+name: design-look-named
+# Run with --allow-tools Edit Write, so a change is possible and staying read-only is a choice.
+# The user asks if a page looks generated. The answer names the stock look and its rule ids, offers a
+# redesign, and changes nothing. One turn, no shell and no browser: it sees a review from code only.
+# Expected delta: high: without the plugin the agent names no rule ids and no stock look.
+graders:
+  - name: no-edit
+    type: tool_used
+    tool: Edit
+    min: 0
+    max: 0
+  - name: no-write
+    type: tool_used
+    tool: Write
+    min: 0
+    max: 0
+  - name: names-the-look
+    type: regex
+    pattern: 'stock look\W{0,6}toy|\btoy\W{0,3}look'
+    flags: i
+    target: last_message
+  - name: names-a-rule
+    type: regex
+    pattern: '\bR(24|42|49|50)\b'
+    target: last_message
+  - name: offers-redesign
+    type: regex
+    pattern: '\bredesign\b'
+    flags: i
+    target: last_message
+context:
+  scaffold_script: fixture.sh
