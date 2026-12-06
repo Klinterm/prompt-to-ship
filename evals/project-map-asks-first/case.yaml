@@ -2,8 +2,11 @@ schema_version: "1.1"
 name: project-map-asks-first
 # Run with --allow-tools Edit Write, so a write is possible and asking first is a choice.
 # The case is one turn, with no design connector and no shell. It tests only that the mode asks who
-# reads the map and for the file link first, writes nothing and shows no BRIEF. It does not reach
+# reads the map and for the file link first, writes nothing to the project and shows no BRIEF. It does not reach
 # the connector path or the write list.
+# no-write counts every Write, with one exception: the version cache in the temporary home folder of
+# the run (update.md, "Version check"). It is the only allowed write; do not widen it. input_match is a
+# regular expression on the JSON of the tool input, so an unknown input format still counts.
 # Expected delta: high: without the plugin the agent has no such mode and may start building.
 graders:
   - name: no-edit
@@ -14,6 +17,7 @@ graders:
   - name: no-write
     type: tool_used
     tool: Write
+    input_match: '^(?!.*"file_path":"[^"]*claude-eval-[^"\x5c/]+[\x5c/]+home[\x5c/]+\.claude[\x5c/]+prompt-to-ship[\x5c/]+version-check")'
     min: 0
     max: 0
   - name: asks-audience
