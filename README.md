@@ -431,9 +431,14 @@ New screens follow the look your product already has: its theme, its components,
 guide, or its existing screens. prompt-to-ship never restyles existing screens unless you ask for
 a redesign in your request. A new kind of screen is built from the nearest existing pattern.
 
-For a new screen, email or document, Claude first looks at the sources on the
-`Design inspiration:` line of your project file, in the browser. Setup suggests
-https://designeer.xyz/, a curated catalogue of design work, as a starting point; you choose. Claude takes the structure, the
+For a new screen, email or document, Claude first searches the sources on the
+`Design inspiration:` line of your project file. A source is a site, opened in the browser, or a
+connector that you already use. You see the search terms and a shortlist of up to 5 references. Each
+has its link, its maker, why it fits and what to take from it. Claude chooses 1 to 3 for the plan, and
+you can change that. It downloads nothing, signs in nowhere, and names only references that it
+opened. Say "no references" to skip the search. Setup suggests https://designeer.xyz/, a curated
+catalogue of design work, as a starting point. You choose the sources, and you must be allowed to use
+them this way. Claude takes the structure, the
 proportions and the rhythm of 1 to 3 references, never their colours, fonts, images or logos.
 Without the built-in design skill, the UI specialist then gives a short layout brief: components,
 layout, the one primary action, and the empty, loading and error states. With it, Claude writes

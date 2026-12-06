@@ -170,10 +170,10 @@ Upstream inbox: yes (this is the prompt-to-ship repository: read ~/.claude/promp
 - Decision 2026-10-27 (maintainer): evals are unparked. A `claude plugin eval` suite runs before
   each minor release, with a cost estimate first; never as a blocking check on every commit.
   The suite is in `evals/`. Run it with
-  `claude plugin eval . --runs 1 -j 4 --max-cost-usd 12 --judge-model sonnet --no-publish --scaffold --allow-tools Edit Write`
+  `claude plugin eval . --runs 1 -j 4 --max-cost-usd 15 --judge-model sonnet --no-publish --scaffold --allow-tools Edit Write`
   (`-j 4`: four runs at once, about 7 minutes instead of 25; for an interim check add
   `--ablation none`, half the runs)
-  (28 cases; 21 cases with `--runs 1` used about $9.8 of plan usage on 2026-11-08; use `--max-cost-usd 12`: a run that breaches the cap skips the paid graders and loses votes). This repository
+  (29 cases; 28 cases with `--runs 1` ended at $12.64 and $12.10 for 2.39.0; use `--max-cost-usd 15`: a run that breaches the cap skips the paid graders and loses votes). This repository
   uses `--runs 1` before a release (decision 2026-10-27). The number of runs is the
   maintainer's choice: `--runs 3` with `--max-cost-usd 15` (about $11) gives more certainty.
   Native Windows has no Bash sandbox, so the cases give the agent no shell. A release states the score with the plugin and the difference from the run
@@ -262,7 +262,7 @@ Upstream inbox: yes (this is the prompt-to-ship repository: read ~/.claude/promp
   high-risk diff still waits for the maintainer's diff read. A merge to main deploys (marketplace
   installs follow main); the tag runs right after it when the version is higher. A minor version
   shows the eval cost in the BRIEF (tokens and agent runs on a subscription; the dollar amount is
-  only the `--max-cost-usd 12` cap), stops there for the maintainer's own typed go, and puts the
+  only the `--max-cost-usd` cap: 12 then, 15 since 2026-12-06), stops there for the maintainer's own typed go, and puts the
   eval result in the CHANGELOG before the diff read. A run that hits the cap stops; a failed or
   noisy case is reported as it is, with no silent retry.
 - Decision 2026-11-05 (maintainer; replaced by the decision of 2026-11-09 on the public repository): keep the repository private for now ("Ja, privé houden"); the
@@ -295,7 +295,7 @@ Upstream inbox: yes (this is the prompt-to-ship repository: read ~/.claude/promp
   found after stage 5 (diff read, CI, after the merge), in an area where a run was dropped, is an
   incident (learning.md); then reconsider this decision.
 - Decision 2026-11-08 (maintainer): the eval command uses `--judge-model sonnet` and
-  `--max-cost-usd 12`. It extends decision 2026-10-27. The default judge failed correct messages.
+  `--max-cost-usd 12` (15 since 2026-12-06). It extends decision 2026-10-27. The default judge failed correct messages.
   Evidence on 2.29.0, one suite run per judge, on 2026-11-06 and 2026-11-08: `direction-interview`
   went from FFF to PPP; all 60 votes without the plugin stayed the same and the same 14 cases fail;
   the judge cost went from $0.31 to $0.93, the run from $9.13 to $9.81. Limits: each judge read its
@@ -526,6 +526,21 @@ Upstream inbox: yes (this is the prompt-to-ship repository: read ~/.claude/promp
   does nothing without one. A thin baseline: the eval case tidy-no-tool covers only the no-tool path.
   Measuring point: the next three uses record the chats closed, the chats kept per reason, and any
   wrong close; then reconsider this decision.
+- Decision 2026-12-06 (maintainer: "Yes, build it"; "Go for all three" for the plan, the PROJECT.md
+  confirmation and the eval run): reference search (2.40.0). For a new screen, email or document the
+  lead searches the user's own sources and shows a shortlist (design.md, "Reference search"). It
+  extends decisions 2026-10-28 (the lead opens the sources, never a reviewer) and 2026-10-29 (the
+  suggested gallery): the lead may now use the search, category, tag and detail pages of a source,
+  and a connector that the user named. Rejected: a copy of a paid catalogue (no rights), and an own
+  index of links (it goes stale). The eval cap goes from 12 to 15, which changes that number in
+  decisions 2026-11-04 and 2026-11-08: the last two suites ended at $12.64 and $12.10, above the
+  old cap. A thin baseline: the eval case reaches only a source that cannot be opened, and the live
+  run before the release searched one source, opened one reference and showed no full shortlist,
+  because the site then answered 503 (cause unknown). No eval case reaches a title that reads as an
+  instruction. The terms (dated 2026-10-11) and robots.txt of the suggested gallery, read for this
+  task, do not forbid this use: they forbid scraping at a scale that harms the site. Measuring
+  point: the next three uses record the references shown, the references chosen, and the sources
+  that did not open; then reconsider this decision.
 
 ## Security context
 The hook runs a fixed bash script on every prompt for every user. It must stay read-only and
