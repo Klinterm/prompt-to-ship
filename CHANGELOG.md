@@ -2,6 +2,40 @@
 
 All notable changes. Versions follow semver and match `.claude-plugin/plugin.json`.
 
+## 2.40.0
+
+Reference search: for a new screen, email or document, the lead searches your own design sources and
+shows a shortlist with links.
+- design.md has a new section "Reference search". A source is a site, or a connector that is already
+  connected, on the `Design inspiration:` line of a confirmed PROJECT.md or typed in the chat. The
+  lead shows the search terms and 3 to 5 references, each with its link, its maker, why it fits and
+  what to take. It chooses 1 to 3 for the plan, and you can change that. "No references" skips it.
+- Limits: generic search terms only, at most 10 references and 10 search, category and tag pages per
+  task, only pages on the same host. No download, no sign-in, no accepted terms. A copy or mirror of
+  another catalogue is not used.
+- The lead names only references that it opened. A source that it cannot search gets a
+  `Not searched` line with the reason.
+- Setup asks for sources and accepts `connector: <name>`. The built-in design skill uses the
+  shortlist before it proposes visual languages of its own.
+- Live run on the gallery that setup suggests: the site search worked for 3 queries. The one result
+  that was opened did not fit, and then the site answered 503, so no full shortlist was seen live.
+  The run gave the rules for cookies, for judging the picture, and for a source that stops halfway.
+  No connector was tested. TESTING.md, cases 372 to 380, are not run yet.
+- New eval case `reference-search-honest` (29 cases). It has no browser, so it proves only that the
+  lead invents no reference, not the search itself.
+- Eval suite on 9e78a3e with `--runs 1`, judge sonnet: 29 cases, mean with the plugin 0.96, mean
+  difference +0.40, 372 seconds, $12.71. The new case scored 1.00 with the plugin and 0.67 without.
+  27 cases score 1.00 with the plugin. `plan-files-ready` scored 0.00: the agent stopped before the
+  plan, because the eval gives it no shell. `no-git-folder` scored 0.75: the judge failed the git
+  explanation. Both cases had the same scores in earlier releases. No rerun.
+- The eval cap is now 15 instead of 12, because the last suites ended above 12.
+
+Reach, the 14 days up to 2026-12-06, as GitHub counts them: 5 unique visitors of the repository
+page, 65 unique cloners, 4 stars in total. Cloners include CI runs and plugin installs and updates,
+so they are not a count of people.
+
+Does prompt-to-ship help you? A star on GitHub helps others find it.
+
 ## 2.39.0
 
 Mail steps for Cloudflare, and a stop before every real mail send.
