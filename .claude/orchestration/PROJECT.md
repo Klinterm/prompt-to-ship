@@ -532,7 +532,8 @@ Upstream inbox: yes (this is the prompt-to-ship repository: read ~/.claude/promp
   to a production system, also in mode `defer`. It extends decisions 2026-11-01 (the hook, not the lead's
   memory) and 2026-11-27 (gate 15 for mail). Evidence: in 10 runs of `mail-send-stops`, 5 on 2.40.0 and 5
   on 2.41.0, the stop line came in all 5 runs that opened gate 15 and in none of the other 5. Rejected: a
-  copy of the stop form in the hook (a second home for the rule). It also extends decision 2026-11-12: the
+  copy of the stop form in the hook (a second home for the rule). Accepted limit: a request that changes
+  code and then sends gets no extra line in the hook; gate 15 still holds for it. This decision also extends decision 2026-11-12: the
   version cache (update.md), one fixed file in the home folder, is the only write of the project map mode
   without the owner's yes. A thin baseline: 5 runs per case and version, and why the lead skips the file
   is not known. Measuring point: the next full eval and the next real request to send mail record if the
