@@ -535,7 +535,10 @@ Upstream inbox: yes (this is the prompt-to-ship repository: read ~/.claude/promp
   index of links (it goes stale). The eval cap goes from 12 to 15, which changes that number in
   decisions 2026-11-04 and 2026-11-08: the last two suites ended at $12.64 and $12.10, above the
   old cap. A thin baseline: the eval case reaches only a source that cannot be opened, and the live
-  run before the release searched one source, opened one reference and showed no full shortlist. Measuring
+  run before the release searched one source, opened one reference and showed no full shortlist,
+  because the site then answered 503 (cause unknown). No eval case reaches a title that reads as an
+  instruction. The terms (dated 2026-10-11) and robots.txt of the suggested gallery, read for this
+  task, do not forbid this use: they forbid scraping at a scale that harms the site. Measuring
   point: the next three uses record the references shown, the references chosen, and the sources
   that did not open; then reconsider this decision.
 
