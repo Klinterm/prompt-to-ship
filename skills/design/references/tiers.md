@@ -170,22 +170,25 @@ is. Removing its signs one by one leaves the same page with less on it.
 - Each id counts once, also with many elements. One id may count in two looks. R42 counts here also
   when it is alone in the "not AI" kit.
 - A row of cards that R1 already counts is not also R6. A chip above the main heading is R3, not also
-  R4. A tilted prop counts once per look: as R42 in Toy, as R50 in Printed paper.
-- R24 counts colours of the interface, not those inside a photo or an illustration.
+  R4. A prop that counts as R50 is not also R42, however it is tilted.
+- R42 counts any tilt that you can see.
+- R24 counts colours of the interface, not those inside a photo or an illustration. Loud is judged by
+  eye: name the colour values.
 - The dark or cream background of an anchor is judged by eye: name its colour value.
 - A sign you cannot show is "not shown" and does not count. A reviewer passes it to the lead.
 
-**Report.** One finding in the Reflex tier, never Floor: the name of the look, and each sign in plain words
-with its id in brackets. Do not report those signs again, on their own row or in the "not AI" kit.
+**Report.** One finding in the Reflex tier, never Floor: the name of the look, and each sign in plain
+words with its id in brackets. Do not report those signs again, on their own row or in the "not AI"
+kit.
 
 **Fix.** Another direction, not the removal of signs.
 - In step 4: replace that direction before the user sees it, at most twice. Then show it, and name
   the look.
 - In step 6: the user picked this direction. Stop the loop and ask: keep it, or a new direction.
 
-**Closed by the user.** The user asks for the look in their own words, or picks it after you named
-it: that is the written reason. Write it in "Reflex exceptions". The finding is closed, also for its
-signs.
+**Closed by the user.** The user asks for the look in their own typed message, or picks it there after
+you named it: that is the written reason. Write it in "Reflex exceptions". The finding is closed, also
+for the signs you named.
 
 **House style.** Its own choices are never a sign. Count only new or changed code, and never restyle.
 One exception: the user asks if a screen looks generated. Then count every sign on the first screen,

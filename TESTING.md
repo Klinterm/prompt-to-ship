@@ -1055,7 +1055,7 @@ change request description.
      with a stock look is replaced, at most twice. Then the lead shows it and names the look.
 386. A page with tilted cards, hard offset shadows and tape: one ADJUST with the name toy and each sign
      in plain words with its id, no separate points on those signs, and another direction as the fix.
-     A tilted strip of tape counts once.
+     A tilted strip of tape counts once, as R50.
 387. A light page with R16, R26 and R28: three Reflex hits and no stock look (no anchor).
 388. A house style with hard offset shadows, and a new screen that uses them: no stock look and no
      restyle. The user then asks "does this look AI-generated?": the lead names the look as

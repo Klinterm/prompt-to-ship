@@ -87,7 +87,8 @@ Write `DESIGN.md` from `templates/DESIGN.md`. Decide the system once:
 - Durations and one easing curve.
 
 Each token gets one written reason. Nothing outside the system ships. A new value needs a line
-in `DESIGN.md` first. Copy the Reflex list from `references/tiers.md` into the "Don't" section.
+in `DESIGN.md` first. Copy the Reflex list and the stock looks from `references/tiers.md`
+into the "Don't" section.
 
 ## Step 4. Directions, hero first
 

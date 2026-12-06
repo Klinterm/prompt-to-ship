@@ -4,9 +4,11 @@ All notable changes. Versions follow semver and match `.claude-plugin/plugin.jso
 
 ## 2.41.0
 
-The design skill recognises a whole generated look and says so. This helps a review. There
-is no proof that it makes a new page look better: the maintainer compared six pairs of pages, old skill
-against new skill, without knowing which was which, and called all six a tie.
+The design skill recognises a whole generated look and says so. The limits are a first guess,
+from three sites and one person's taste. A second scorer found the generated looks, but did not rank
+the sites in that person's order. There is no proof that the skill now makes a new page look better:
+the maintainer compared six pairs of pages, old skill against new skill, without knowing which was
+which, and called all six a tie.
 - Stock looks: standard page, dark glow, toy and printed paper. Three signs of one look on the first
   screen, one of them an anchor, give one finding. The fix is another direction, not small fixes. You
   can keep a look: your own pick closes the finding.

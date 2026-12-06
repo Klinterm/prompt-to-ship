@@ -105,7 +105,10 @@ Stock look: <name>: <each sign in plain words (its id)>. Small fixes do not chan
 - A Floor failure that comes from a house-style value is a numbered fix, in its Floor place. End its
   line with `Changes a token: you decide.`
 - Only a problem outside Floor that needs another colour, font or component goes on the
-  `Needs a redesign` line.
+  `Needs a redesign` line. A stock look has its own line and never goes there.
+- The signs of a stock look are not in the number of Reflex hits. The fix of a look is another
+  direction: the reply `redesign` below starts it. The user says that they keep the look: do not name
+  it again in this review.
 - Fewer than three problems: show those. None: say that you found none in what you could check, name
   what is not shown, and stop.
 
