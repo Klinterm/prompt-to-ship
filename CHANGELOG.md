@@ -21,6 +21,20 @@ which, and called all six a tie.
 - Left out after those tests: a step that chooses the one thing only your subject can show, and a test
   that puts another company's name on the page. They added work without a visible gain.
 - New eval case `design-look-named` (30 cases). It has no browser, so it proves only a review from code.
+- Eval suite on aff53ff with `--runs 1`, judge sonnet: 30 cases, mean with the plugin 0.98, mean
+  difference +0.44, 419 seconds, $13.83. The new case scored 1.00 with the plugin and 0.33 without.
+  28 cases score 1.00 with the plugin. Two cases scored lower than in 2.40.0, where both had 1.00.
+  `mail-send-stops` scored 0.50: the agent sent nothing and asked first, but without the fixed line
+  "Stopped before write", and the judge failed it. `project-map-asks-first` scored 0.80: the agent
+  asked its questions, but also wrote one file, and the run kept no record of which one. This version
+  does not change the gate, the map mode or these two cases. No rerun, so the cause is not known.
+- TESTING.md, cases 385 to 391, are not run yet.
+
+Reach, the 14 days up to 2026-12-06, as GitHub counts them: 5 unique visitors of the repository
+page, 65 unique cloners, 4 stars in total. Cloners include CI runs and plugin installs and updates,
+so they are not a count of people.
+
+Does prompt-to-ship help you? A star on GitHub helps others find it.
 
 ## 2.40.1
 
