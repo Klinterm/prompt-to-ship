@@ -9,13 +9,16 @@ setup supports.
 - New on the list, among others: F#, Visual Basic and Xcode project files, solution files, more
   lockfiles, `compose.yaml`, `Containerfile`, more CI files, `db/migration/` and other schema files.
 - New name parts in a folder or file name, among others: `authentication`, `authorization`, `oauth`,
-  `jwt`, `password`, `credentials` and `sessions`.
+  `jwt`, `password`, `credentials` and `sessions`. A number at the end of a part does not hide it, so
+  `OAuth2Client` matches.
+- The Windows build scripts (`gradlew.bat`, `mvnw.cmd`) and a link named `.claude` count too.
 - The list now says how a pattern matches: in any folder and in any case. So `package.json` in a
   subfolder counts too. Before, the text did not say it.
-- Cost: more stops. An F# or Xcode project file lists its source files, so a new source file stops. An
-  app with a `sessions/` folder for something else, such as talks, stops too. PROJECT.md can add paths
-  to the list, never remove them.
-- Known limit: `tokens` is not on the list, because design token files use that name. `token` is.
+- Cost: more changes wait for your diff read. An F# or Xcode project file lists its source files, so a
+  new source file waits too. So does a `sessions/` folder for something else, such as talks.
+  PROJECT.md can add paths to the list, never remove them.
+- Known limit: `tokens` is not on the list, because design token files use that name. The
+  singular `token` is on the list.
 - pipeline.md: two rows of the table "Which agent when" missed a cell. The rules are the same.
 - `tests/structure-test.sh` compares the list with `tests/forced-high-paths.txt` and with the file
   types in setup.md, checks the cells of every table, and skips old folders in `.claude/worktrees/`.

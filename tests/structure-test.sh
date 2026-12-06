@@ -51,7 +51,8 @@ split() {
 }
 
 # Split a path into name parts, in the array parts: on / - _ . , before a capital after a lower-case
-# letter or digit, and between an acronym and a word (JWTHelper gives JWT and Helper).
+# letter or digit, and between an acronym and a word (JWTHelper gives JWT and Helper). A number at the
+# end of a part goes (OAuth2Client gives O, Auth and Client).
 name_parts() {
   local LC_ALL=C s="$1" out="" i c prev="" next
   for (( i = 0; i < ${#s}; i++ )); do
@@ -69,7 +70,11 @@ name_parts() {
     prev="$c"
   done
   split ' ' "$out"
-  parts=("${S[@]}")
+  parts=()
+  for s in "${S[@]}"; do
+    while [[ "$s" == *[0-9] ]]; do s="${s%?}"; done
+    [ -n "$s" ] && parts+=("$s")
+  done
 }
 
 # Compare the glob parts G from index $1 with the path parts P from index $2. ** is zero or more
@@ -93,14 +98,10 @@ glob_parts() {
 
 # Does pattern $1 match path $2, as gates.md, "Forced-high paths" says? Call with nocasematch on.
 glob_path() {
-  local S G P i last
+  local S G P i
   split / "$2"
   P=("${S[@]}")
   case "$1" in
-    */)  # a folder: any part but the last
-      last=$(( ${#P[@]} - 1 ))
-      for (( i = 0; i < last; i++ )); do [[ "${P[i]}" == ${1%/} ]] && return 0; done
-      return 1 ;;
     */*) split / "**/$1"; G=("${S[@]}"); glob_parts 0 0 ;;
     *)
       for (( i = 0; i < ${#P[@]}; i++ )); do [[ "${P[i]}" == $1 ]] && return 0; done
@@ -116,6 +117,7 @@ forced_high() {
   while IFS= read -r x; do
     [ -n "$x" ] && glob_path "$x" "$1" && { echo "$x"; return 0; }
   done <<< "$all_patterns"
+  [ "${#parts[@]}" -gt 0 ] || return 1
   while IFS= read -r x; do
     for w in "${parts[@]}"; do
       [ -n "$x" ] && [[ "$w" == "$x" ]] && { echo "$x"; return 0; }
@@ -207,13 +209,15 @@ if [ -z "$1" ]; then
     "$root/references/gates.md" > "$tmp/references/gates.md"
   awk '{ print } /^ *\| `Gemfile` \|/ { print "   | `planted.build` | Planted | none |" }' \
     "$root/references/setup.md" > "$tmp/references/setup.md"
-  printf '\n| A | B |\n|---|---|\n| one |\n' >> "$tmp/README.md"
+  printf '\n| A | B |\n|---|---|\n| one |\n\n| C | D |\n|---|---|\n| `x \\| y` | escaped |\n' >> "$tmp/README.md"
   planted=$(bash "$0" "$tmp" 2>&1)
   for p in 'would load as a skill: ./docs/SKILL.md' 'has no pattern "*.csproj"' \
     'has 15 hosting patterns' 'holds `a b`, which is not a pattern' \
-    'supports planted.build' 'has 1 cells, its header has 2'; do
+    'supports planted.build' 'cells in this row: 1, in its header: 2'; do
     printf '%s\n' "$planted" | grep -Fq -- "$p" || err "self-check: a planted defect was not caught: $p"
   done
+  [ "$(printf '%s\n' "$planted" | grep -c 'table: ')" = 1 ] \
+    || err "self-check: the table check must report only the short row, not the row with an escaped bar"
   printf '%s\n' "$planted" | grep -Fq '.claude/worktrees' \
     && err "self-check: a SKILL.md in .claude/worktrees/ was reported"
   rm -f "$tmp/docs/SKILL.md"
@@ -385,7 +389,7 @@ fi
 
 # j. The forced-high list.
 rows="$root/tests/forced-high-paths.txt"
-list=$(awk '/^## Forced-high paths/ { s = 1 } s && /^Imports\./ { exit } s && /^- CI and automation/ { b = 1 } b' \
+list=$(awk '/^## Forced-high paths/ { s = 1 } s && /^- CI and automation/ { b = 1 } b && /^[ \r]*$/ { exit } b' \
   "$root/references/gates.md" | tr -d '\r')
 # One bullet per line, so a bullet can be picked by its name.
 bullets=$(printf '%s\n' "$list" | awk '/^- / && n++ { print "" } { printf "%s ", $0 } END { print "" }')
@@ -462,10 +466,10 @@ done <<< "$(cd "$root" && find SKILL.md README.md references agents skills -name
   /^ *(```|~~~)/ { code = !code; want = 0; next }
   code { next }
   !/^ *\|/ { want = 0; next }
-  { row = $0; gsub(/\\|/, "", row); sub(/^ *\|/, "", row); sub(/\|[ ]*$/, "", row)
-    n = gsub(/\|/, "", row) + 1
+  { row = $0; gsub(/[\\][|]/, "", row); sub(/^ *[|]/, "", row); sub(/[|][ \r]*$/, "", row)
+    n = gsub(/[|]/, "", row) + 1
     if (!want) want = n
-    else if (n != want) print FILENAME ":" FNR " has " n " cells, its header has " want }' {} +)"
+    else if (n != want) print FILENAME ":" FNR ": cells in this row: " n ", in its header: " want ". Make them equal." }' {} +)"
 
 [ "$fail" = 0 ] && echo "structure-test: all checks pass"
 exit "$fail"

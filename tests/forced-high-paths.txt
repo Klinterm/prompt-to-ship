@@ -67,6 +67,7 @@ pattern | *.xcodeproj | ios/App.xcodeproj/project.pbxproj
 pattern | deno.json | deno.json
 pattern | deno.jsonc | deno.jsonc
 pattern | Makefile | makefile
+pattern | GNUmakefile | GNUmakefile
 pattern | Dockerfile* | api/Dockerfile.dev
 pattern | *.Dockerfile | docker/api.Dockerfile
 pattern | Containerfile* | Containerfile
@@ -75,7 +76,8 @@ pattern | compose.y*ml | compose.yaml
 pattern | compose.*.y*ml | compose.prod.yml
 pattern | Chart.yaml | charts/api/Chart.yaml
 pattern | *.tf | infra/main.tf
-pattern | *.tfvars | infra/prod.tfvars
+pattern | *.tf.json | infra/main.tf.json
+pattern | *.tfvars* | infra/prod.tfvars.json
 pattern | Justfile | justfile
 pattern | Taskfile.y*ml | Taskfile.yaml
 pattern | Earthfile | Earthfile
@@ -96,14 +98,18 @@ pattern | Rakefile | Rakefile
 pattern | .npmrc | .npmrc
 pattern | .yarnrc* | .yarnrc.yml
 pattern | pnpm-workspace.yaml | pnpm-workspace.yaml
-pattern | .pnpmfile.cjs | .pnpmfile.cjs
+pattern | .pnpmfile.* | .pnpmfile.mjs
+pattern | .yarn/releases/** | .yarn/releases/yarn-4.cjs
+pattern | .yarn/plugins/** | .yarn/plugins/x.cjs
 pattern | bunfig.toml | bunfig.toml
 pattern | pip.conf | pip.conf
 pattern | .cargo/config* | .cargo/config.toml
 pattern | nuget.config | NuGet.Config
-pattern | gradlew | gradlew
+pattern | gradlew* | gradlew
+pattern | gradlew* | gradlew.bat
 pattern | gradle/wrapper/** | android/gradle/wrapper/gradle-wrapper.properties
-pattern | mvnw | mvnw
+pattern | mvnw* | mvnw
+pattern | mvnw* | mvnw.cmd
 pattern | .mvn/** | .mvn/wrapper/maven-wrapper.properties
 
 pattern | .goreleaser.y*ml | .goreleaser.yaml
@@ -121,7 +127,8 @@ pattern | *.prisma | prisma/schema.prisma
 pattern | *.ddl | db/orders.ddl
 pattern | **/schema/**/*.sql | db/schema/orders.sql
 
-pattern | .claude/ | docs/.Claude/settings.json
+pattern | .claude | docs/.Claude/settings.json
+pattern | .claude | .claude
 pattern | CLAUDE.md | docs/claude.md
 pattern | CLAUDE.local.md | CLAUDE.local.md
 pattern | AGENTS.md | src/AGENTS.md
@@ -134,15 +141,17 @@ pattern | .husky/** | .husky/pre-commit
 pattern | .pre-commit-config.yaml | .pre-commit-config.yaml
 
 part | auth | src/auth/x.ts
+part | auth | src/OAuth2Client.java
 part | authn | src/authn/check.go
 part | authz | src/authz/check.go
 part | authentication | src/authentication/check.py
 part | authorization | src/authorization/policy.py
 part | authorisation | src/authorisation/policy.py
 part | oauth | src/oauth/callback.ts
-part | oauth2 | src/oauth2_client.py
+part | oauth | src/oauth2_client.py
 part | sso | src/sso/start.ts
 part | saml | src/SAMLResponse.java
+part | saml | src/Saml2Config.java
 part | oidc | src/oidc-client.ts
 part | jwt | src/JWTHelper.cs
 part | rbac | src/rbac/rules.ts
