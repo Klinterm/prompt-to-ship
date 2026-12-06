@@ -59,8 +59,8 @@ critique loop on real screenshots.
 3. Take structure, proportion and rhythm from a reference. Never copy its text, images, logos or
    brand colours.
 4. No references from the user: inside prompt-to-ship, use the shortlist of the pipeline's
-   reference search (`references/design.md`); otherwise, or when it is empty, propose 3 from
-   `references/visual-languages.md`. Ask.
+   reference search (`references/design.md`) and do not wait. Otherwise, or when it is empty,
+   propose 3 from `references/visual-languages.md` and ask.
 
 ## Step 2. Content first
 

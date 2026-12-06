@@ -262,7 +262,7 @@ Upstream inbox: yes (this is the prompt-to-ship repository: read ~/.claude/promp
   high-risk diff still waits for the maintainer's diff read. A merge to main deploys (marketplace
   installs follow main); the tag runs right after it when the version is higher. A minor version
   shows the eval cost in the BRIEF (tokens and agent runs on a subscription; the dollar amount is
-  only the `--max-cost-usd 12` cap), stops there for the maintainer's own typed go, and puts the
+  only the `--max-cost-usd` cap: 12 then, 15 since 2026-12-06), stops there for the maintainer's own typed go, and puts the
   eval result in the CHANGELOG before the diff read. A run that hits the cap stops; a failed or
   noisy case is reported as it is, with no silent retry.
 - Decision 2026-11-05 (maintainer; replaced by the decision of 2026-11-09 on the public repository): keep the repository private for now ("Ja, privé houden"); the
@@ -295,7 +295,7 @@ Upstream inbox: yes (this is the prompt-to-ship repository: read ~/.claude/promp
   found after stage 5 (diff read, CI, after the merge), in an area where a run was dropped, is an
   incident (learning.md); then reconsider this decision.
 - Decision 2026-11-08 (maintainer): the eval command uses `--judge-model sonnet` and
-  `--max-cost-usd 12`. It extends decision 2026-10-27. The default judge failed correct messages.
+  `--max-cost-usd 12` (15 since 2026-12-06). It extends decision 2026-10-27. The default judge failed correct messages.
   Evidence on 2.29.0, one suite run per judge, on 2026-11-06 and 2026-11-08: `direction-interview`
   went from FFF to PPP; all 60 votes without the plugin stayed the same and the same 14 cases fail;
   the judge cost went from $0.31 to $0.93, the run from $9.13 to $9.81. Limits: each judge read its
@@ -534,8 +534,9 @@ Upstream inbox: yes (this is the prompt-to-ship repository: read ~/.claude/promp
   and a connector that the user named. Rejected: a copy of a paid catalogue (no rights), and an own
   index of links (it goes stale). The eval cap goes from 12 to 15, which changes that number in
   decisions 2026-11-04 and 2026-11-08: the last two suites ended at $12.64 and $12.10, above the
-  old cap. A thin baseline: the eval case reaches only a source that cannot be opened. Measuring
-  point: the next three uses record the references shown, the references picked, and the sources
+  old cap. A thin baseline: the eval case reaches only a source that cannot be opened, and the live
+  run before the release searched one source, opened one reference and showed no full shortlist. Measuring
+  point: the next three uses record the references shown, the references chosen, and the sources
   that did not open; then reconsider this decision.
 
 ## Security context

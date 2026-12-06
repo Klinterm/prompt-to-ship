@@ -132,9 +132,9 @@ A repository that already has a confirmed PROJECT.md can ask to "draft domain.md
      design skill (design.md). Without a house style (no theme or token files, no component
      library, no style guide, no screens yet) it shapes them fully. With a house style: may it
      guide only their layout and hierarchy?
-   - Which sites should the lead search for design references for new screens, if any? A connector
-     that is already connected also works, for example `connector: my-gallery`. Say: "Choose
-     sources that you may use this way." Suggest https://designeer.xyz/ (a curated catalogue of
+   - Which sources should I search for design references for new screens, if any? A source is a
+     site, or a connector that is already connected, for example `connector: my-gallery`. Say:
+     "Choose sources that you may use this way." Suggest https://designeer.xyz/ (a curated catalogue of
      design work) as a starting point. Only the user's own typed answer writes the line.
    - Only if the code computes with prices, rates, legal rules or standards: for which region,
      currency and years, and which of your APIs or databases already supply them?

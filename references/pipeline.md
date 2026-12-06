@@ -284,8 +284,8 @@ in that step.
 - A plan that changes a flow, at normal or high risk: offer a verified diagram once (diagrams.md,
   "Offer at stage 2"). The PLAN does not wait for it, and a yes is not a go on the plan.
 - A new screen, email or document: before the PLAN block and the reviewers, run the reference
-  search (design.md, "Reference search") and show its shortlist. Put the 1 to 3 picks in the
-  `Visible:` line, each with what to take from it. With the built-in design skill, the
+  search (design.md, "Reference search") and show its shortlist. Put the 1 to 3 chosen
+  references in the `Visible:` line, each with what to take from it. With the built-in design skill, the
   lead's design brief comes first and the UI specialist reviews it; without it, the UI specialist
   gives a layout brief (design.md, "Who does what, per stage").
 - Show the plan in the PLAN block from SKILL.md, every time. After research, the confirmed fact
