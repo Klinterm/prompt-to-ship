@@ -132,9 +132,10 @@ A repository that already has a confirmed PROJECT.md can ask to "draft domain.md
      design skill (design.md). Without a house style (no theme or token files, no component
      library, no style guide, no screens yet) it shapes them fully. With a house style: may it
      guide only their layout and hierarchy?
-   - Which galleries or sites, if any, should inspire new screens? Suggest https://designeer.xyz/
-     (a curated catalogue of design work) as a starting point; write the line only after the
-     user's answer.
+   - Which sites should the lead search for design references for new screens, if any? A connector
+     that is already connected also works, for example `connector: my-gallery`. Say: "Choose
+     sources that you may use this way." Suggest https://designeer.xyz/ (a curated catalogue of
+     design work) as a starting point. Only the user's own typed answer writes the line.
    - Only if the code computes with prices, rates, legal rules or standards: for which region,
      currency and years, and which of your APIs or databases already supply them?
    - Only if detection failed: the code host, or the build and test commands.
@@ -322,8 +323,8 @@ Design tiers: <on (default) | off> (off: no tier check; contrast and accessibili
 the UI specialist checks for a generic look, ADJUST)
 Design skill with house style: <no | layout> (layout: the skill guides layout and hierarchy of
 new screens, never colours, fonts or components; default no)
-Design inspiration: <galleries or sites the lead opens for new screens, emails or documents; or
-none>
+Design inspiration: <sites, or `connector: <name>` for one already connected, that the lead
+searches for new screens, emails or documents (design.md, "Reference search"); or none>
 Diagram tool: <only when the user names one: a design file through its connector, or none (an SVG
 file)>
 Diagram colours: <only when the user gives them: a colour per kind for verified diagrams>
