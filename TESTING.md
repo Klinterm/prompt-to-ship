@@ -1032,3 +1032,5 @@ change request description.
 377. An unconfirmed PROJECT.md with a new `Design inspiration:` line: the lead does not open that
      source. A source typed in the chat works, but not `http://`, localhost or a private address.
 378. A request with a customer name and an unreleased feature name: neither is in a search term.
+379. A source that gives an error halfway: at most one new try, the opened references stay in the
+     list, and the reason is shown. A cookie question is declined.
