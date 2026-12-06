@@ -138,6 +138,62 @@ Only on a page with a 3D scene. The scene rules are in `immersive.md`.
 | R47 | Scroll hijack | Native scroll speed or direction is replaced: the page cancels wheel or touch scroll, or uses a scroll-smoothing script, or Space, Page Down and the arrow keys stop scrolling (that last one is also F3). A scroll lock counts when it has no visible close control or stays after its menu closes. A scene that follows native scroll is fine. | yes |
 | R48 | Loader before text | With the scene's files blocked or slowed, the chapter text is not visible, or is covered by the loader, before the scene finishes. | yes |
 
+### Surface and size
+
+| # | Pattern | Test | Script |
+|---|---|---|---|
+| R49 | Outline and hard shadow | A border of 2 px or more (the value in the code, before screen scaling) together with a shadow with blur 0 and an offset of 2 px or more, on two or more elements. | yes |
+| R50 | Props without information | Tape, pins, clips, stamps, torn edges, stickers, instant-photo frames or scribbles that carry no information. Test: remove it. If the reader loses no fact and no action, it carries none. A stamp that shows the real status of an order stays. | eye |
+| R51 | Too many faces | Text in more than three font families. Count the family that renders, not weights or fallbacks. Icon fonts and code samples do not count. | yes |
+| R52 | Tiny text | More than 10 percent of the visible text elements are under 12 px. | yes |
+
+## Stock looks
+
+A stock look is a whole look that models fall back to. Page after page gets it, whatever the subject
+is. Removing its signs one by one leaves the same page with less on it.
+
+| Look | Anchor | Other signs |
+|---|---|---|
+| Standard page | R1 | R3, R4, R6, R7, R16, R34 |
+| Dark glow | R22 on a dark background, or R23 (near-black) | R16, R20, R21, R26, R28*, R29* |
+| Toy | R42 or R49 | R24, R38, R50, R51* |
+| Printed paper | R23 (cream), R41 or R50 | R5, R15, R17, R19, R40 |
+
+`*`: a still screenshot cannot show it. Read the code, or let the lead check it in the browser.
+
+**Count.**
+- A page has the look with three or more different signs of one row on the first screen, at least one
+  of them an anchor. Three signs without an anchor are separate Reflex hits, not a look.
+- The first screen is what shows without scrolling at 1440x900 or at 375x812. One of the two widths is
+  enough. Without screenshots, count what the code puts there, and say so.
+- Every part that you count must show on the first screen. R1 needs three of its four parts there.
+- Each id counts once, also with many elements. One id may count in two looks. R42 counts here also
+  when it is alone in the "not AI" kit.
+- A row of cards that R1 already counts is not also R6. A chip above the main heading is R3, not also
+  R4. A prop that counts as R50 is not also R42, however it is tilted.
+- R42 counts any tilt that you can see.
+- R24 counts colours of the interface, not those inside a photo or an illustration. Loud is judged by
+  eye: name the colour values.
+- The dark or cream background of an anchor is judged by eye: name its colour value.
+- A sign you cannot show is "not shown" and does not count. A reviewer passes it to the lead.
+
+**Report.** One finding in the Reflex tier, never Floor: the name of the look, and each sign in plain
+words with its id in brackets. Do not report those signs again, on their own row or in the "not AI"
+kit.
+
+**Fix.** Another direction, not the removal of signs.
+- In step 4: replace that direction before the user sees it, at most twice. Then show it, and name
+  the look.
+- In step 6: the user picked this direction. Stop the loop and ask: keep it, or a new direction.
+
+**Closed by the user.** The user asks for the look in their own typed message, or picks it there after
+you named it: that is the written reason. Write it in "Reflex exceptions". The finding is closed, also
+for the signs you named.
+
+**House style.** Its own choices are never a sign. Count only new or changed code, and never restyle.
+One exception: the user asks if a screen looks generated. Then count every sign on the first screen,
+and name the look as information: no finding, no rank, no change.
+
 ## Finish
 
 | # | Rule | Test | Script |
@@ -160,6 +216,7 @@ Only on a page with a 3D scene. The scene rules are in `immersive.md`.
 ## How to use the result
 
 1. Count Floor failures. One or more: fix before anything else.
-2. List Reflex hits. For each: write a reason that names a user need, or remove it. One instance means
+2. Look for a stock look.
+3. List the Reflex hits that are left. For each: write a reason that names a user need, or remove it. One instance means
    the whole class: when the user names one tic, remove every instance.
-3. Pick the cheap Finish items. Leave the rest in the report.
+4. Pick the cheap Finish items. Leave the rest in the report.

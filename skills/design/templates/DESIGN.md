@@ -81,18 +81,19 @@ Skip this section when the project already has a product file (for example
 
 - **Name:** <for example "departure board">
 - **Three words (not modern, clean, sleek, minimal):** <...>
-- **Parts it produces:** <for example "status as a stamp">
-- **Physical law:** <for example "everything sits on a ruled line">
+- **Order it gives (never its material):** <for example "columns by time, one line per item">
+- **Parts it produces:** <for example "an index in place of a menu">
+- **Ordering law:** <for example "everything sits on a ruled line">
 
 ## Directions
 
 New key screen only. Three directions, hero only.
 
-| Direction | Language | Type pair | Density | Shape | Colour logic | One risk |
-|---|---|---|---|---|---|---|
-| A | <...> | <...> | <...> | <...> | <...> | <...> |
-| B | <...> | <...> | <...> | <...> | <...> | <...> |
-| C | <...> | <...> | <...> | <...> | <...> | <...> |
+| Direction | Language | Type pair | Density | Shape | Colour logic | Stock look | One risk |
+|---|---|---|---|---|---|---|---|
+| A | <...> | <...> | <...> | <...> | <...> | <none / name> | <...> |
+| B | <...> | <...> | <...> | <...> | <...> | <none / name> | <...> |
+| C | <...> | <...> | <...> | <...> | <...> | <none / name> | <...> |
 
 **Picked:** <direction or combination>, by <user>, <date>, because <reason>.
 Write "not approved by user" when you picked on the user's request.
@@ -117,7 +118,7 @@ the tokens it uses.
 
 ## Don't
 
-- Copy the Reflex list from `references/tiers.md` here.
+- Copy the Reflex list and the stock looks from `references/tiers.md` here.
 - No invented proof: no reviews, logos, numbers or quotes without a confirmed source.
 - <project rule>
 
@@ -129,9 +130,9 @@ the tokens it uses.
 
 ## Critique log
 
-| Round | Audit (of 18) | Floor failures | Reflex hits | 5-second test | Screenshots |
-|---|---|---|---|---|---|
-| 1 | <...> | <...> | <...> | <pass / what they said> | <paths> |
+| Round | Audit (of 18) | Floor failures | Reflex hits | Stock look | 5-second test | Screenshots |
+|---|---|---|---|---|---|---|
+| 1 | <...> | <...> | <...> | <none / name and ids> | <pass / what they said> | <paths> |
 
 | Round | Fix | Before (measured) | After (measured) |
 |---|---|---|---|

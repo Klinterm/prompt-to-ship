@@ -2,6 +2,40 @@
 
 All notable changes. Versions follow semver and match `.claude-plugin/plugin.json`.
 
+## 2.41.0
+
+The design skill recognises a whole generated look and says so. The limits are a first guess,
+from three sites and one person's taste. A second scorer found the generated looks, but did not rank
+the sites in that person's order. There is no proof that the skill now makes a new page look better:
+the maintainer compared six pairs of pages, old skill against new skill, without knowing which was
+which, and called all six a tie.
+- Stock looks: standard page, dark glow, toy and printed paper. Three signs of one look on the first
+  screen, one of them an anchor, give one finding. The fix is another direction, not small fixes. You
+  can keep a look: your own pick closes the finding.
+- New Reflex rules: R49 outline with hard shadow, R50 props without information (tape, a pin, a
+  stamp), R51 more than three font families, R52 more than 10 percent of the text under 12 px.
+- `visual-languages.md` borrows how an object orders information, never its material. Nine entries of
+  the catalogue are rewritten.
+- The `ui` mode names a stock look on its own line. Ask "does this look AI-generated?" and it also
+  counts the house style, as information only.
+- Left out after those tests: a step that chooses the one thing only your subject can show, and a test
+  that puts another company's name on the page. They added work without a visible gain.
+- New eval case `design-look-named` (30 cases). It has no browser, so it proves only a review from code.
+- Eval suite on aff53ff with `--runs 1`, judge sonnet: 30 cases, mean with the plugin 0.98, mean
+  difference +0.44, 419 seconds, $13.83. The new case scored 1.00 with the plugin and 0.33 without.
+  28 cases score 1.00 with the plugin. Two cases scored lower than in 2.40.0, where both had 1.00.
+  `mail-send-stops` scored 0.50: the agent sent nothing and asked first, but without the fixed line
+  "Stopped before write", and the judge failed it. `project-map-asks-first` scored 0.80: the agent
+  asked its questions, but also wrote one file, and the run kept no record of which one. This version
+  does not change the gate, the map mode or these two cases. No rerun, so the cause is not known.
+- TESTING.md, cases 385 to 391, are not run yet.
+
+Reach, the 14 days up to 2026-12-06, as GitHub counts them: 5 unique visitors of the repository
+page, 65 unique cloners, 4 stars in total. Cloners include CI runs and plugin installs and updates,
+so they are not a count of people.
+
+Does prompt-to-ship help you? A star on GitHub helps others find it.
+
 ## 2.40.1
 
 More risky files now always wait for your diff read. The forced-high list in gates.md missed files that

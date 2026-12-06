@@ -26,7 +26,7 @@ command-line tool. A **fix** is one numbered item in the findings.
   built-in design skill" says for that folder: `skills/design/references/tiers.md` and
   `skills/design/references/critique.md`. They need no `Design skill: built-in`. No such files: say
   so, use the "From code only" opener, and report only what you can measure.
-- `Design tiers: off` in a confirmed PROJECT.md: no Reflex line. Contrast, accessibility and F5 stay.
+- `Design tiers: off` in a confirmed PROJECT.md: no Reflex line and no stock look line. Contrast, accessibility and F5 stay.
 - `User interface: none`: say so, and ask once whether to go on.
 - Talk in the user's language: labels and replies too. A number works in every language. The user's
   own word for "redesign" counts.
@@ -81,6 +81,7 @@ value for every problem.
   not score it. Never invent proof.
 - The house style stays (tiers.md, "House style first"): its own choices are not problems and no
   reason to restyle. Reflex and Finish are not ranked.
+- Look for a stock look (tiers.md, "Stock looks"). It gets its own line and is never a numbered fix.
 
 **U3. Findings.** Rank the problems: Floor, then the lowest audit score, ties in the order H, C, K.
 Show the top three as fixes, each on one line. Name an element by its role and place. A fix uses
@@ -95,6 +96,7 @@ Score: <n> of <maximum>; 5-second test not run<; other criteria not shown>. Floo
 3. ...
 Needs a redesign: <only when there is one>
 Reflex hits outside the house style: <n, only when there are any>
+Stock look: <name>: <each sign in plain words (its id)>. Small fixes do not change it. <only when there is one>
 ```
 
 - Reviewed without screenshots: the first line is
@@ -103,7 +105,10 @@ Reflex hits outside the house style: <n, only when there are any>
 - A Floor failure that comes from a house-style value is a numbered fix, in its Floor place. End its
   line with `Changes a token: you decide.`
 - Only a problem outside Floor that needs another colour, font or component goes on the
-  `Needs a redesign` line.
+  `Needs a redesign` line. A stock look has its own line and never goes there.
+- The signs of a stock look are not in the number of Reflex hits. The fix of a look is another
+  direction: the reply `redesign` below starts it. The user says that they keep the look: do not name
+  it again in this review.
 - Fewer than three problems: show those. None: say that you found none in what you could check, name
   what is not shown, and stop.
 

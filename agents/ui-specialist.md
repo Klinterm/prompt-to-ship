@@ -33,9 +33,9 @@ lines in the plan, written by the lead.
 
 With the built-in design skill, the lead writes the design brief; you review it and write no
 layout brief. Check: step 0 of the skill respected, no invented proof, the Reflex list set,
-references used for structure only, the widths and languages named, and in a rebuild an
-old-to-new decision for the top pages. A pick marked "not approved by user" is a question for the
-user, never confirmed.
+no stock look that the user did not close, references used for structure only, the widths and
+languages named, and in a rebuild an old-to-new decision for the top pages. A pick marked "not
+approved by user" is a question for the user, never confirmed.
 
 Without it, give a layout brief of at most 8 lines, on top of your verdict:
 - which existing components and patterns to reuse;
@@ -59,6 +59,10 @@ Without it, give a layout brief of at most 8 lines, on top of your verdict:
      show that way (you have no browser) goes to the lead as a check to run, not as BLOCKING.
    - Reflex: ADJUST, unless there is a written reason in the plan or in the `DESIGN.md` "Reflex
      exceptions" table that names a user need.
+   - Stock look (the section in the tiers file): one ADJUST with its name, and each sign in plain
+     words with its id in brackets, in place of points on those signs. The fix is another
+     direction. Pass a sign you cannot show to the lead. It is closed only
+     by the lead's line `Confirmed by the user in this task:`.
    - Finish: advice.
    - A "Proof we have" line or a Reflex exception that this diff adds counts only after the user
      confirms it: name each one as a question for the user, not as BLOCKING. Only the lead's line

@@ -21,7 +21,7 @@ critique loop on real screenshots.
 
 | File | Read when |
 |---|---|
-| `references/tiers.md` | Step 3 (to set the bans) and step 7 (the check). Also for any review. |
+| `references/tiers.md` | Step 3 (to set the bans), 4 and 7 (the checks). Also for any review. |
 | `references/critique.md` | Step 6, and for any review of screenshots. |
 | `references/typography.md` | Step 3, before you pick or extend type. |
 | `references/visual-languages.md` | Step 1 (no references from the user) and step 4. |
@@ -87,7 +87,8 @@ Write `DESIGN.md` from `templates/DESIGN.md`. Decide the system once:
 - Durations and one easing curve.
 
 Each token gets one written reason. Nothing outside the system ships. A new value needs a line
-in `DESIGN.md` first. Copy the Reflex list from `references/tiers.md` into the "Don't" section.
+in `DESIGN.md` first. Copy the Reflex list and the stock looks from `references/tiers.md`
+into the "Don't" section.
 
 ## Step 4. Directions, hero first
 
@@ -95,7 +96,8 @@ in `DESIGN.md` first. Copy the Reflex list from `references/tiers.md` into the "
    logic, not only in colour. Never do this for a small change.
 2. Build only the hero of each, with real copy. In an app the hero is the main working view with
    its shell (navigation, filters, density).
-3. Show them to the user with one line each: the language, the type pair, one risk.
+3. Look for a stock look (`references/tiers.md`) first. Then show the directions with one line
+   each: the language, the type pair, one risk.
 4. Wait for the pick. Record the pick and the reason in `DESIGN.md`. Pick yourself only when the
    user says so, and mark it "not approved by user".
 5. Approve the hero first. Build the rest only after that.
@@ -127,6 +129,7 @@ At most 3 rounds. Then stop and show the user what is left.
 
 1. Floor: objective items only (F1 to F11 in `references/tiers.md`). Every item passes. A Floor failure blocks the release.
 2. Reflex: every hit needs a written reason that names a user need (`references/tiers.md`), or it goes.
+   A stock look needs another direction, not small fixes.
 3. Finish: fix what is cheap. It never blocks.
 4. With a house style, Reflex and Finish apply only to new or changed code, never as a reason to
    restyle what exists.

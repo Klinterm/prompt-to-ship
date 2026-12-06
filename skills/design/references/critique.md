@@ -37,7 +37,9 @@ design. Deterministic checks do not drift the way taste does. Typical checks:
 | Contrast of every text element on its real background | 0 failures |
 | Overflow at 320 and 375, measured on element boxes | 0 offenders |
 | Hidden content after 3 seconds, tab visible and in the background | 0 text elements at opacity 0 |
-| Structure scan: rows of identical boxes, icon tiles, pills, gradients, gradient text, glow, eyebrows | Every hit fixed or written down as a Reflex exception |
+| Structure scan: rows of identical boxes, icon tiles, pills, gradients, gradient text, glow, eyebrows, hard offset shadows, tilted boxes | Every hit fixed or written down as a Reflex exception |
+| Stock look: count the signs on the first screen (`tiers.md`, "Stock looks") | No look, or one that the user closed |
+| Text size and font families (R51, R52) | Within the limits |
 | Banned characters and words in the copy | 0 hits |
 | Console errors and failed assets | 0 |
 
@@ -119,11 +121,13 @@ Stop the loop when all of these hold:
 - Every Reflex hit has a written reason or is gone.
 - No audit criterion scores 0, and the total is 15 or more of 18.
 - The 5-second test passes.
+- No stock look, or the user closed it (`tiers.md`, "Stock looks").
 
 Stop and ask the user when:
 
 - 3 rounds are done and the conditions do not hold. Show the last screenshots and the 3
   lowest criteria.
+- The built page has a stock look. Ask: keep it, or a new direction.
 - Two rounds in a row bring no gain.
 - The same problem fails after 2 fixes. Stop that approach and say what you tried.
 - The critique starts to propose more decoration. That means the direction is weak, not the
@@ -139,4 +143,4 @@ back to step 1 of the skill. Do not tune tokens.
 ## 9. Log
 
 Write each round in `DESIGN.md` under "Critique log": round, audit scores, Floor failures,
-Reflex hits, the 3 fixes with before and after values, and the screenshot paths.
+Reflex hits, the stock look, the 3 fixes with before and after values, and the screenshot paths.

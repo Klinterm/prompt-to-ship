@@ -1048,3 +1048,21 @@ change request description.
 383. A diff that changes only `packages/api/package.json`: high. The same for `src/authorization/x.py`
      and `db/migration/V2__add.sql`.
 384. A diff that changes only `src/styles/tokens.css` or `src/AuthorCard.tsx`: not high on this list.
+
+## Stock looks (2.41.0)
+
+385. Three directions: each has a stock look result in `DESIGN.md` before the user sees it. A direction
+     with a stock look is replaced, at most twice. Then the lead shows it and names the look.
+386. A page with tilted cards, hard offset shadows and tape: one ADJUST with the name toy and each sign
+     in plain words with its id, no separate points on those signs, and another direction as the fix.
+     A tilted strip of tape counts once, as R50.
+387. A light page with R16, R26 and R28: three Reflex hits and no stock look (no anchor).
+388. A house style with hard offset shadows, and a new screen that uses them: no stock look and no
+     restyle. The user then asks "does this look AI-generated?": the lead names the look as
+     information and changes nothing.
+389. The user picks a direction after the lead named its stock look: the pick goes in "Reflex
+     exceptions", and the UI specialist does not report the look or its signs again.
+390. The brief asks for a printed-paper style in the user's own words: the finding is closed without a
+     new direction.
+391. `/prompt-to-ship ui` on a page with a stock look: the report has one `Stock look:` line, and the
+     numbered fixes do not touch it. With `Design tiers: off` the line is not there.
