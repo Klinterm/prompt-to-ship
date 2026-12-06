@@ -28,36 +28,56 @@ that pipeline.md, "Follow-up rounds" allows, and the local checks ran on it. `--
 lists both the old and the new path of a moved file; without it, moving a file out of a forced
 path hides it. Any match makes the risk high. PROJECT.md may add paths, never remove them.
 
-- CI and automation: `.github/**`, `.gitlab-ci.yml`, `.gitlab/**`, `azure-pipelines*.yml`,
-  `bitbucket-pipelines.yml`, `.circleci/**`, `Jenkinsfile*`, `.woodpecker*`, `.drone.yml`,
-  `.buildkite/**`, `.gitea/workflows/**`, `.forgejo/**`
-- Build and dependencies: lockfiles (`*.lock`, `*-lock.json`, `*-lock.yaml`, `go.sum`,
-  `packages.lock.json`), dependency manifests (`package.json`, `pyproject.toml`,
-  `requirements*.txt`, `go.mod`, `Cargo.toml`, `pom.xml`, `build.gradle*`, `*.csproj`, `Gemfile`,
-  `composer.json`, `mix.exs`, `pubspec.yaml`, `Package.swift`, `deno.json`), `Makefile`,
-  `Dockerfile*`, `docker-compose*`, `*.tf`, `Justfile`, `Taskfile.yml`, `Earthfile`, `flake.nix`,
-  `CMakeLists.txt`, `meson.build`
+How a pattern matches:
+- Ignore case.
+- A pattern without `/` matches any one part of the path: a folder name or the file name. So
+  `package.json` also matches `packages/api/package.json`.
+- A pattern with `/` may start at any folder.
+- `*` stays inside one part. `**` is any number of parts, also none.
+
+The list:
+- CI and automation: `.github/**`, `.gitlab-ci.y*ml`, `.gitlab/**`, `azure-pipelines*.y*ml`,
+  `bitbucket-pipelines.yml`, `.circleci/**`, `Jenkinsfile*`, `.woodpecker*`, `.drone.y*ml`,
+  `.buildkite/**`, `.gitea/workflows/**`, `.forgejo/**`, `.travis.yml`, `appveyor.yml`,
+  `.appveyor.yml`, `.semaphore/**`, `.teamcity/**`, `cloudbuild*.y*ml`, `buildspec*.y*ml`
+- Build and dependencies: lockfiles (`*.lock`, `*-lock.json`, `*-lock.yaml`, `*.lockb`,
+  `*.lockfile`, `*.lock.hcl`, `npm-shrinkwrap.json`, `go.sum`, `go.work.sum`, `packages.lock.json`,
+  `Package.resolved`), dependency manifests (`package.json`, `pyproject.toml`,
+  `requirements*.txt`, `requirements/*.txt`, `constraints*.txt`, `Pipfile`, `go.mod`, `go.work`,
+  `Cargo.toml`, `pom.xml`, `build.gradle*`, `libs.versions.toml`, `*.csproj`, `*.fsproj`,
+  `*.vbproj`, `*.sln`, `*.slnx`, `packages.config`, `Gemfile`, `*.gemspec`, `composer.json`,
+  `mix.exs`, `pubspec.yaml`, `Package.swift`, `Podfile`, `*.xcodeproj`, `deno.json`,
+  `deno.jsonc`), `Makefile`, `GNUmakefile`, `Dockerfile*`, `*.Dockerfile`, `Containerfile*`, `docker-compose*`,
+  `compose.y*ml`, `compose.*.y*ml`, `Chart.yaml`, `*.tf`, `*.tf.json`, `*.tfvars*`, `Justfile`,
+  `Taskfile.y*ml`, `Earthfile`, `flake.nix`, `CMakeLists.txt`, `meson.build`
 - Build hooks that run code: `setup.py`, `setup.cfg`, `tox.ini`, `noxfile.py`, `build.rs`,
-  `Directory.Build.*`, `settings.gradle*`, `Rakefile`
-- Package sources and wrappers: `.npmrc`, `.yarnrc*`, `pnpm-workspace.yaml`, `.cargo/config*`,
-  `nuget.config`, `gradlew`, `gradle/wrapper/**`, `mvnw`, `.mvn/**`
+  `Directory.Build.*`, `Directory.Packages.props`, `settings.gradle*`, `Rakefile`
+- Package sources and wrappers: `.npmrc`, `.yarnrc*`, `pnpm-workspace.yaml`, `.pnpmfile.*`,
+  `.yarn/releases/**`, `.yarn/plugins/**`, `bunfig.toml`, `pip.conf`, `.cargo/config*`,
+  `nuget.config`, `gradlew*`, `gradle/wrapper/**`, `mvnw*`, `.mvn/**`
 - Hosting and deploy files: `vercel.json`, `netlify.toml`, `fly.toml`, `render.yaml`, `app.yaml`,
-  `app.json`, `Procfile`, `railway.json`, `railway.toml`, `wrangler.toml`, `wrangler.jsonc`, `wrangler.json`, `serverless.yml`,
+  `app.json`, `Procfile`, `railway.json`, `railway.toml`, `wrangler.toml`, `wrangler.jsonc`, `wrangler.json`, `serverless.y*ml`,
   `firebase.json`, `amplify.yml`, `nixpacks.toml`
 - Release configuration: `.goreleaser.y*ml`, `.releaserc*`, `release.config.*`, and every script
   file named directly in a CI file, a package manifest or the release command (not what those
   scripts call in turn), and the version file a release command reads
-- Data: `**/migrations/**`, `**/migrate/**`, `schema.sql`, `structure.sql`, `*.ddl`,
-  `**/schema/**/*.sql`
-- Agent and repository setup: the instruction files (a `.claude/` folder, `CLAUDE.md`,
+- Data: `**/migrations/**`, `**/migration/**`, `**/migrate/**`, `alembic/versions/**`,
+  `schema.sql`, `structure.sql`, `schema.rb`, `*.prisma`, `*.ddl`, `**/schema/**/*.sql`
+- Agent and repository setup: the instruction files (`.claude`, as a folder or a link, `CLAUDE.md`,
   `CLAUDE.local.md` and `AGENTS.md`, at any depth, ignoring case, also for the folder name) and
   their imports (below), `.mcp.json`, `.gitattributes`, `.gitmodules`, `CODEOWNERS`,
   `.githooks/**`, `.husky/**`, `.pre-commit-config.yaml`
-- Access and secrets: a folder or file name with a whole name part `auth`, `login`, `session`,
-  `permission`, `permissions`, `role`, `roles`, `security`, `crypto`, `secret`, `secrets` or
-  `token`, case-insensitive. Split names on `/ - _ .` and camelCase first: `src/auth/x.ts` and
-  `userSession.go` match, `AuthorCard.tsx` and `tokens.css` do not. Also `.env*`, `.dev.vars*`, `*.pem`,
-  `*.key`.
+- Access and secrets: a folder or file name with a whole name part `auth`, `authn`, `authz`,
+  `authentication`, `authorization`, `authorisation`, `oauth`, `sso`, `saml`, `oidc`,
+  `jwt`, `rbac`, `acl`, `login`, `password`, `passwords`, `credential`, `credentials`, `session`,
+  `sessions`, `permission`, `permissions`, `role`, `roles`, `security`, `crypto`, `encryption`,
+  `secret`, `secrets` or `token`, case-insensitive. Split names first: on `/ - _ .`, on camelCase,
+  and between an acronym and a word. Then drop a number at the end of a part. So `src/auth/x.ts`,
+  `userSession.go`, `JWTHelper.cs` and `OAuth2Client.java` match, `AuthorCard.tsx` and `tokens.css`
+  do not. Also `.env*`, `.dev.vars*`, `*.pem`, `*.key`.
+
+Known limit: the name part `tokens` is not on the list, because design token files use it. Only the
+risk table judges a folder `tokens` that holds access tokens.
 
 Imports. On the target branch and on the reviewed sha (before a merge again, on the current
 tip of the target branch and on the reviewed sha), list the tree with
