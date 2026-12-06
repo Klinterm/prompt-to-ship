@@ -31,8 +31,8 @@ rm -f "$cache"
 check "no cache: check due" "$tmp/proj" "daily version check is due"
 check "no cache: reminder still there" "$tmp/proj" "ORCHESTRATION REMINDER"
 # The eval showed that the lead skips the gate 15 stop form when only SKILL.md names the file.
-check "run-only request: gate 15 read" "$tmp/proj" "read gate 15 in the skill's own references/gates.md in full"
-check "gate 15 before the BRIEF" "$tmp/proj" "Load the prompt-to-ship skill first\. .*read gate 15 in the skill's own references/gates.md in full.*show the BRIEF before anything else"
+check "run-only request: gate 15 read" "$tmp/proj" "read gate 15 in full in references/gates.md of the folder that the prompt-to-ship skill loaded from"
+check "gate 15 before the BRIEF" "$tmp/proj" "Load the prompt-to-ship skill first\. .*read gate 15 in full in references/gates.md of the folder that the prompt-to-ship skill loaded from.*show the BRIEF before anything else"
 printf '%s\n%s\n' "$today" "$mine" > "$cache"
 check "same version: no version line" "$tmp/proj" "VERSION" no
 printf '%s\n%s\n' "$today" "99.0.0" > "$cache"
@@ -64,7 +64,7 @@ check "key in another section: no off switch" "$tmp/proj" "99.0.0 is out"
 rm -f "$HOME/.gitconfig"
 echo "Pipeline mode: defer" > "$tmp/proj/.claude/orchestration/PROJECT.md"
 check "defer mode: its own reminder" "$tmp/proj" "99.0.0 is out"
-check "defer mode: gate 15 read" "$tmp/proj" "read gate 15 in the skill's own references/gates.md in full"
+check "defer mode: gate 15 read" "$tmp/proj" "read gate 15 in full in references/gates.md of the folder that the prompt-to-ship skill loaded from"
 
 # A slow bash start on Windows took over 10 s, so the hook was cancelled and the prompt got no
 # reminder. A missing key falls back to the host default; decide that on purpose, not by accident.
