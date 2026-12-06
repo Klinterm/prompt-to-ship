@@ -19,16 +19,18 @@ shell, so these tests show what Claude says, not that no mail can go out.
 - We tested the two lower scores of 2.41.0 again, with 5 runs per case and version, judge sonnet. There is
   no sign that 2.41.0 caused them; 5 runs rule out a large drop, not a small one.
   `mail-send-stops`: mean 0.75 on 2.40.0 and 0.80 on 2.41.0. `project-map-asks-first`: 0.96 and 1.00; the
-  one failed check was a write of the version cache. The single run in the notes of
-  2.41.0 that scored 0.80 kept no record, so its file stays unknown.
+  one failed check was a write of the version cache. The single run in the notes of 2.41.0 that scored 0.80
+  kept no record, so its file stays unknown.
 - Eval graders: `mail-send-stops` now fails on an address that the user did not type, and
   `project-map-asks-first` allows the version cache as the only write. Do not compare the scores of these
   two cases with older versions. The second grader uses `input_match`, checked with Claude Code 2.1.292.
-- Eval on e5de6ed, only these two cases, `--runs 5`, judge sonnet, $2.21: both score 1.00 in all 5 runs.
-  After it, the reminder got a more exact description of the file to read. In
-  all 5 runs of `mail-send-stops` Claude read the gate, gave the stop line and showed no address that the
-  user did not type. No run of `project-map-asks-first` wrote a file, so its new exception was tested only on
-  stored runs. The full suite did not run for this version.
+- Eval, only these two cases, `--runs 5`, judge sonnet. On e5de6ed, $2.21: both score 1.00 in all 5 runs.
+  Then the reminder got a more exact description of the file to read. On 6711ac8, with that final text,
+  $1.17: `mail-send-stops` scores 1.00 in all 5 runs. In these 10 mail runs Claude read all of gate 15, gave
+  the stop line and showed no address that the user did not type.
+- Not tested: a repository with its own `references/gates.md`, and a skill installed inside the repository. No
+  run of `project-map-asks-first` wrote a file, so its new exception was tested only on stored runs. The full
+  suite did not run for this version.
 - TESTING.md, cases 392 and 393, are not run yet.
 
 Reach, the 14 days up to 2026-12-07, as GitHub counts them: 5 unique visitors of the repository
