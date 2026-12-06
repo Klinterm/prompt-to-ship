@@ -17,9 +17,12 @@
 # i. Without a root argument: the check in h changes no other repository, with inherited GIT_*
 #    variables and with a failed git init inside a repository. This covers the git calls of this
 #    test only, not the gates.md command in real use.
-# Without a root argument it first proves itself: a planted broken reference, a planted broken
-# Read-when row, a planted 501-character description and a planted hash by path in a temp copy
-# must make it fail.
+# j. The patterns and name parts in gates.md, "Forced-high paths", equal the rows of
+#    tests/forced-high-paths.txt, and each row matches its example. Every file name in the ecosystem
+#    table of setup.md is forced high. In those bullets each backticked word is a pattern, so an
+#    example in backticks fails on purpose; only "Access and secrets" may hold examples.
+# k. Every row of a markdown table has as many cells as its header.
+# Without a root argument it first proves itself: planted defects in a temp copy must make it fail.
 root="${1:-$(cd "$(dirname "$0")/.." && pwd)}"
 fail=0
 err() { echo "FAIL: $*"; fail=1; }
@@ -37,6 +40,92 @@ new_repo() {
   ( isolate_git; git init -q "$1" ) >/dev/null 2>&1
   [ -f "$1/.git/config" ] || err "test setup: git init made no repository at $1"
 }
+
+# Split $2 on the character $1, in the array S. No here-string: it is slow on Windows. set -f, so a
+# glob is never expanded to file names.
+split() {
+  local IFS="$1"
+  set -f
+  S=($2)
+  set +f
+}
+
+# Split a path into name parts, in the array parts: on / - _ . , before a capital after a lower-case
+# letter or digit, and between an acronym and a word (JWTHelper gives JWT and Helper).
+name_parts() {
+  local LC_ALL=C s="$1" out="" i c prev="" next
+  for (( i = 0; i < ${#s}; i++ )); do
+    c="${s:i:1}"
+    next="${s:i+1:1}"
+    case "$c" in
+      [/_.-]) c=" " ;;
+      [[:upper:]])
+        case "$prev$next" in
+          [[:lower:][:digit:]]*) out="$out " ;;
+          [[:upper:]][[:lower:]]) out="$out " ;;
+        esac ;;
+    esac
+    out="$out$c"
+    prev="$c"
+  done
+  split ' ' "$out"
+  parts=("${S[@]}")
+}
+
+# Compare the glob parts G from index $1 with the path parts P from index $2. ** is zero or more
+# parts. The glob is only compared, never run or expanded.
+glob_parts() {
+  local g=$1 p=$2
+  while (( g < ${#G[@]} )); do
+    if [ "${G[g]}" = '**' ]; then
+      while (( p <= ${#P[@]} )); do
+        glob_parts $((g + 1)) "$p" && return 0
+        p=$((p + 1))
+      done
+      return 1
+    fi
+    (( p < ${#P[@]} )) || return 1
+    [[ "${P[p]}" == ${G[g]} ]] || return 1
+    g=$((g + 1)) p=$((p + 1))
+  done
+  (( p == ${#P[@]} ))
+}
+
+# Does pattern $1 match path $2, as gates.md, "Forced-high paths" says? Call with nocasematch on.
+glob_path() {
+  local S G P i last
+  split / "$2"
+  P=("${S[@]}")
+  case "$1" in
+    */)  # a folder: any part but the last
+      last=$(( ${#P[@]} - 1 ))
+      for (( i = 0; i < last; i++ )); do [[ "${P[i]}" == ${1%/} ]] && return 0; done
+      return 1 ;;
+    */*) split / "**/$1"; G=("${S[@]}"); glob_parts 0 0 ;;
+    *)
+      for (( i = 0; i < ${#P[@]}; i++ )); do [[ "${P[i]}" == $1 ]] && return 0; done
+      return 1 ;;
+  esac
+}
+
+# Print the first pattern or name part that matches path $1. Call in a subshell: it sets nocasematch.
+forced_high() {
+  local x w parts S
+  name_parts "$1"
+  shopt -s nocasematch
+  while IFS= read -r x; do
+    [ -n "$x" ] && glob_path "$x" "$1" && { echo "$x"; return 0; }
+  done <<< "$all_patterns"
+  while IFS= read -r x; do
+    for w in "${parts[@]}"; do
+      [ -n "$x" ] && [[ "$w" == "$x" ]] && { echo "$x"; return 0; }
+    done
+  done <<< "$gate_parts"
+  return 1
+}
+
+# The backticked words of standard input, one per line.
+ticked() { grep -oE '`[^`]+`' | tr -d '`'; }
 
 repo_state() { cat "$1/.git/config"; ls -A "$1/.git"; }
 
@@ -102,12 +191,35 @@ if [ -z "$1" ]; then
   [ -d "$root/skills" ] && cp -rL "$root/skills" "$tmp/"
   mkdir -p "$tmp/evals" "$tmp/.claude/orchestration"
   cp "$root/.claude/orchestration/PROJECT.md" "$tmp/.claude/orchestration/"
+  mkdir -p "$tmp/tests" "$tmp/docs" "$tmp/.claude/worktrees/old"
+  cp "$root/tests/forced-high-paths.txt" "$tmp/tests/"
+  cp "$root/README.md" "$tmp/"
   for c in "$root"/evals/*/case.yaml; do
     mkdir -p "$tmp/evals/$(basename "$(dirname "$c")")"
   done
   for c in "$root"/evals/*/case.yaml; do
     cp "$c" "$tmp/evals/$(basename "$(dirname "$c")")/"
   done
+  # Plant the defects of e, j and k together, and look for each message in one run.
+  cp "$root/SKILL.md" "$tmp/docs/SKILL.md"
+  cp "$root/SKILL.md" "$tmp/.claude/worktrees/old/SKILL.md"
+  sed -e 's/`\*\.csproj`, //' -e 's/`Procfile`, //' -e 's/`go\.sum`/`go.sum`, `a b`/' \
+    "$root/references/gates.md" > "$tmp/references/gates.md"
+  awk '{ print } /^ *\| `Gemfile` \|/ { print "   | `planted.build` | Planted | none |" }' \
+    "$root/references/setup.md" > "$tmp/references/setup.md"
+  printf '\n| A | B |\n|---|---|\n| one |\n' >> "$tmp/README.md"
+  planted=$(bash "$0" "$tmp" 2>&1)
+  for p in 'would load as a skill: ./docs/SKILL.md' 'has no pattern "*.csproj"' \
+    'has 15 hosting patterns' 'holds `a b`, which is not a pattern' \
+    'supports planted.build' 'has 1 cells, its header has 2'; do
+    printf '%s\n' "$planted" | grep -Fq -- "$p" || err "self-check: a planted defect was not caught: $p"
+  done
+  printf '%s\n' "$planted" | grep -Fq '.claude/worktrees' \
+    && err "self-check: a SKILL.md in .claude/worktrees/ was reported"
+  rm -f "$tmp/docs/SKILL.md"
+  cp "$root/references/gates.md" "$root/references/setup.md" "$tmp/references/"
+  cp "$root/README.md" "$tmp/"
+
   printf '\nSee pipeline.md, "No such section".\n' >> "$tmp/references/gates.md"
   if ! bash "$0" "$tmp" 2>&1 | grep -q 'No such section'; then
     err "self-check: a planted broken reference was not caught"
@@ -195,7 +307,7 @@ if [ -d "$root/skills" ] && [ -f "$root/.claude-plugin/plugin.json" ]; then
     || err 'plugin.json has no "skills": ["."], so the root SKILL.md would not load next to skills/'
 fi
 stray=$(cd "$root" && find . -name SKILL.md -not -path './SKILL.md' -not -path './skills/*/SKILL.md' \
-  -not -path './.git/*' -not -path './node_modules/*' -not -path '*/results/*' 2>/dev/null)
+  -not -path './.git/*' -not -path './.claude/worktrees/*' -not -path './node_modules/*' -not -path '*/results/*' 2>/dev/null)
 [ -z "$stray" ] || err "SKILL.md outside the root and skills/*/ would load as a skill: $stray"
 
 # f. The plugin.json description length. The sed reads a one-line description without escaped
@@ -270,6 +382,90 @@ if [ -z "$1" ]; then
     [ "$before" = "$(repo_state "$o")" ] || err "failed git init: the outer repository changed"
   fi
 fi
+
+# j. The forced-high list.
+rows="$root/tests/forced-high-paths.txt"
+list=$(awk '/^## Forced-high paths/ { s = 1 } s && /^Imports\./ { exit } s && /^- CI and automation/ { b = 1 } b' \
+  "$root/references/gates.md" | tr -d '\r')
+# One bullet per line, so a bullet can be picked by its name.
+bullets=$(printf '%s\n' "$list" | awk '/^- / && n++ { print "" } { printf "%s ", $0 } END { print "" }')
+access=$(printf '%s\n' "$bullets" | grep '^- Access and secrets:')
+hosting=$(printf '%s\n' "$bullets" | grep '^- Hosting and deploy files:' | ticked)
+gate_parts=$(printf '%s\n' "${access%%case-insensitive*}" | ticked)
+gate_patterns=$( { printf '%s\n' "$bullets" | grep -v -e '^- Access and secrets:' -e '^- Hosting and deploy files:'
+  printf '%s\n' "${access##*Also }"; } | ticked)
+all_patterns=$(printf '%s\n%s\n' "$gate_patterns" "$hosting")
+if [ ! -f "$rows" ]; then
+  err "forced-high: tests/forced-high-paths.txt is missing"
+elif [ -z "$gate_parts" ] || [ -z "$gate_patterns" ] || [ -z "$hosting" ]; then
+  err 'forced-high: cannot read the bullets of gates.md, "Forced-high paths"'
+else
+  while IFS= read -r x; do
+    case "$x" in
+      *[!A-Za-z0-9._*/-]*) err "forced-high: gates.md holds \`$x\`, which is not a pattern. Move it out of the backticks." ;;
+    esac
+  done <<< "$all_patterns"
+  row_patterns="" row_parts="" count=""
+  while IFS='|' read -r kind name path; do
+    kind="${kind// /}" name="${name// /}" path="${path# }"
+    path="${path%$'\r'}"
+    case "$kind" in
+      ''|'#'*) ;;
+      count) count="$path" ;;
+      pattern)
+        row_patterns="$row_patterns$name"$'\n'
+        shopt -s nocasematch
+        glob_path "$name" "$path" \
+          || err "forced-high: pattern \"$name\" does not match its example $path. Fix the row."
+        shopt -u nocasematch ;;
+      part)
+        row_parts="$row_parts$name"$'\n'
+        ( gate_parts="$name" all_patterns=""; forced_high "$path" >/dev/null ) \
+          || err "forced-high: name part \"$name\" does not match its example $path. Fix the row." ;;
+      none)
+        hit=$(forced_high "$path") \
+          && err "forced-high: $path must stay out, but \"$hit\" matches it. Make that entry in gates.md narrower." ;;
+      *) err "forced-high: unknown row type \"$kind\" in tests/forced-high-paths.txt" ;;
+    esac
+  done < "$rows"
+  compare() { # what, the gates.md list, the list of the rows
+    local x
+    while IFS= read -r x; do
+      [ -n "$x" ] && err "forced-high: gates.md has no $1 \"$x\", but tests/forced-high-paths.txt has a row for it. Put it back in gates.md, or remove the row."
+    done <<< "$(LC_ALL=C comm -13 <(printf '%s\n' "$2" | LC_ALL=C sort -u) <(printf '%s\n' "$3" | LC_ALL=C sort -u))"
+    while IFS= read -r x; do
+      [ -n "$x" ] && err "forced-high: $1 \"$x\" in gates.md has no row in tests/forced-high-paths.txt. Add a row with an example path."
+    done <<< "$(LC_ALL=C comm -23 <(printf '%s\n' "$2" | LC_ALL=C sort -u) <(printf '%s\n' "$3" | LC_ALL=C sort -u))"
+  }
+  compare pattern "$gate_patterns" "$row_patterns"
+  compare "name part" "$gate_parts" "$row_parts"
+  n=$(printf '%s\n' "$hosting" | LC_ALL=C sort -u | wc -l | tr -d ' ')
+  [ "$n" = "$count" ] || err "forced-high: gates.md has $n hosting patterns, tests/forced-high-paths.txt says ${count:-none}. Check which one changed, then update the count row."
+
+  # The first column of the ecosystem table. build.gradle(.kts) stands for two names.
+  names=$(awk -F'|' '/^ *\| File \| Ecosystem \|/ { t = 1; next } t && !/^ *\|/ { exit } t { print $2 }' \
+    "$root/references/setup.md" | ticked | sed -E 's/^(.*)\((.*)\)$/\1 \1\2/' | tr ' ' '\n')
+  [ -n "$names" ] || err "forced-high: cannot read the ecosystem table of setup.md"
+  while IFS= read -r x; do
+    [ -n "$x" ] || continue
+    ( shopt -s nocasematch
+      while IFS= read -r g; do glob_path "$g" "${x//\*/x}" && exit 0; done <<< "$all_patterns"
+      exit 1 ) || err "forced-high: setup.md supports $x, but no pattern in gates.md matches it. Add a pattern."
+  done <<< "$names"
+fi
+
+# k. Table rows. Only \| is not a separator, also inside backticks, as GitHub reads it.
+while IFS= read -r hit; do
+  [ -n "$hit" ] && err "table: $hit"
+done <<< "$(cd "$root" && find SKILL.md README.md references agents skills -name '*.md' -exec awk '
+  FNR == 1 { code = 0; want = 0 }
+  /^ *(```|~~~)/ { code = !code; want = 0; next }
+  code { next }
+  !/^ *\|/ { want = 0; next }
+  { row = $0; gsub(/\\|/, "", row); sub(/^ *\|/, "", row); sub(/\|[ ]*$/, "", row)
+    n = gsub(/\|/, "", row) + 1
+    if (!want) want = n
+    else if (n != want) print FILENAME ":" FNR " has " n " cells, its header has " want }' {} +)"
 
 [ "$fail" = 0 ] && echo "structure-test: all checks pass"
 exit "$fail"

@@ -2,6 +2,31 @@
 
 All notable changes. Versions follow semver and match `.claude-plugin/plugin.json`.
 
+## 2.40.1
+
+More risky files now always wait for your diff read. The forced-high list in gates.md missed files that
+setup supports.
+- New on the list, among others: F#, Visual Basic and Xcode project files, solution files, more
+  lockfiles, `compose.yaml`, `Containerfile`, more CI files, `db/migration/` and other schema files.
+- New name parts in a folder or file name, among others: `authentication`, `authorization`, `oauth`,
+  `jwt`, `password`, `credentials` and `sessions`.
+- The list now says how a pattern matches: in any folder and in any case. So `package.json` in a
+  subfolder counts too. Before, the text did not say it.
+- Cost: more stops. An F# or Xcode project file lists its source files, so a new source file stops. An
+  app with a `sessions/` folder for something else, such as talks, stops too. PROJECT.md can add paths
+  to the list, never remove them.
+- Known limit: `tokens` is not on the list, because design token files use that name. `token` is.
+- pipeline.md: two rows of the table "Which agent when" missed a cell. The rules are the same.
+- `tests/structure-test.sh` compares the list with `tests/forced-high-paths.txt` and with the file
+  types in setup.md, checks the cells of every table, and skips old folders in `.claude/worktrees/`.
+- No eval run: a patch. The TESTING.md section is not run yet, except case 381.
+
+Reach, the 14 days up to 2026-12-06, as GitHub counts them: 5 unique visitors of the repository
+page, 65 unique cloners, 4 stars in total. Cloners include CI runs and plugin installs and updates,
+so they are not a count of people.
+
+Does prompt-to-ship help you? A star on GitHub helps others find it.
+
 ## 2.40.0
 
 Reference search: for a new screen, email or document, the lead searches your own design sources and

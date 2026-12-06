@@ -68,7 +68,8 @@ https://github.com/Klinterm/prompt-to-ship, public. The README is the home page.
   debugger for shipped code.
 - `hooks/`: the opt-in reminder (reminder.sh), with the version line from the local cache.
 - `tests/reminder-test.sh`: the hook test. `tests/structure-test.sh`: references, the Read-when
-  table, agent frontmatter, skills in `skills/` and the case count. Both run in CI.
+  table, agent frontmatter, skills in `skills/`, the case count, table cells, and the forced-high list
+  against `tests/forced-high-paths.txt` and setup.md. Both run in CI.
 - `.github/workflows/checks.yml`: CI for this repository.
 - `references/`: pipeline, gates, setup, workspace, existing pipeline, debug, checklist, security
   rules, code hosts, autonomy, learning, weekly review, research, design, update, direction, ui, states, project map, hosting, diagrams, seo-geo, tidy.
@@ -526,6 +527,17 @@ Upstream inbox: yes (this is the prompt-to-ship repository: read ~/.claude/promp
   does nothing without one. A thin baseline: the eval case tidy-no-tool covers only the no-tool path.
   Measuring point: the next three uses record the chats closed, the chats kept per reason, and any
   wrong close; then reconsider this decision.
+- Decision 2026-12-06 (maintainer, second: "Go", then "whatever you recommend man" to leaving `tokens`
+  out): a wider forced-high list (2.40.1). It missed 31 of the 31 risky paths that the lead tried, among
+  them file types that setup supports. gates.md now says how a pattern matches (any folder, any case),
+  and a test ties the list to setup.md and to one example per entry. The hosting bullet has only a count
+  in `tests/`, so decision 2026-11-13 (no platform names there) stands; a swap of two names passes.
+  `tests/forced-high-paths.txt` is not forced high itself: a pattern or name part row cannot go without a
+  change in gates.md, which is; only a `none` row, a guard against false stops, can. Rejected: a shipped
+  matcher script (it needs a shell on every host). Accepted cost: more diff reads, for example for a new
+  source file in an F# or Xcode project. Accepted limit: a folder `tokens` with access tokens is judged by
+  the risk table only. Measuring point: the next three change requests record how many went high only
+  because of a new entry; then reconsider.
 - Decision 2026-12-06 (maintainer: "Yes, build it"; "Go for all three" for the plan, the PROJECT.md
   confirmation and the eval run): reference search (2.40.0). For a new screen, email or document the
   lead searches the user's own sources and shows a shortlist (design.md, "Reference search"). It
