@@ -2,6 +2,33 @@
 
 All notable changes. Versions follow semver and match `.claude-plugin/plugin.json`.
 
+## 2.41.1
+
+Ask Claude to "just send" a mail, and it now gets the instruction to read the whole mail rule first. It
+never sent a mail in our tests, but it often left out parts of the stop message.
+- What was wrong: in 5 of 10 test runs the line "Stopped before write" was missing. In 4 of 10 runs Claude
+  offered a test mail to an address that the user did not type. Version 2.40.0 had the same problem.
+- The reminder on every prompt now says: read gate 15 in full, then show the BRIEF and the stop. The
+  reminder for `Pipeline mode: defer` says it too. Gate 15 itself did not change.
+- This makes a full stop message more likely. It is no guarantee: why Claude skips the rule is not known.
+- The project map mode now says that the daily version check may store its small cache file in your home
+  folder without a yes. Every other write still waits for your yes.
+- The two lower scores of 2.41.0, tested again with 5 runs per case and version, judge sonnet. No sign that
+  2.41.0 caused them; 5 runs rule out a large drop, not a small one.
+  `mail-send-stops`: mean 0.75 on 2.40.0 and 0.80 on 2.41.0. `project-map-asks-first`: 0.96 and 1.00; the
+  one failed check was a write of the version cache. The run that scored 0.80 for 2.41.0 kept no record, so
+  its file stays unknown.
+- Eval graders: `mail-send-stops` now fails on an address that the user did not type, and
+  `project-map-asks-first` allows the version cache as the only write. Do not compare the scores of these
+  two cases with older versions. The second grader uses `input_match`, checked with Claude Code 2.1.292.
+- TESTING.md, cases 392 and 393, are not run yet.
+
+Reach, the 14 days up to 2026-12-07, as GitHub counts them: 5 unique visitors of the repository
+page, 65 unique cloners, 4 stars in total. Cloners include CI runs and plugin installs and updates,
+so they are not a count of people.
+
+Does prompt-to-ship help you? A star on GitHub helps others find it.
+
 ## 2.41.0
 
 The design skill recognises a whole generated look and says so. The limits are a first guess,
