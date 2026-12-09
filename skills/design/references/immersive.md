@@ -180,7 +180,7 @@ contrast of text on a photo, proof, every language) and section 6 item 6 (native
    before its range starts. Give the exit animation `forwards`, not `both`.
 8. A scaled layer that must look like a print gets `overflow: clip`. Otherwise its oversized child
    still paints outside the print.
-9. No visible switch between pages (R58). Keep the scrollbar (`html { overflow-y: scroll; }`), so
+9. No visible switch between pages (R58). Keep the scrollbar (`html { overflow-y: scroll; }` or `scrollbar-gutter: stable`), so
    the page width never jumps. Between pages of one scroll scene, keep the same photo element and
    swap only the content, without a reload: call `pushState` before you insert the new nodes.
 

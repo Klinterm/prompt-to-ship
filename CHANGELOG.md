@@ -19,19 +19,19 @@ These lessons come from one long redesign of such a site.
   read a screen recording as contact sheets; it is never a condition for going on.
 - New Reflex items in `tiers.md`, for the generated look that this redesign removed: R53 hairlines as
   structure, R54 thin serif display, R55 callout labels with leader lines, R56 puns and slogans that the
-  client did not write, R57 scroll cues, R58 a visible switch between pages (only where pages swap without a
-  reload). New stock look "Quiet editorial": a thin serif on an off-white page with hairlines, small tracked
+  client did not write, R57 scroll cues, R58 a visible switch between pages (only on a scroll scene or where pages
+  swap without a reload). New stock look "Quiet editorial": a thin serif on an off-white page with hairlines, small tracked
   labels and grey text. R47 now also applies on a scroll scene. A shade from one edge of a photo, only
   behind the text, is not R21. A pun counts as the client's own only when you confirm it.
 - `tiers.md` has a short "Instead" list after these items: what replaced each generated pattern, with a
   pointer where the rule already lives (F5, `typography.md`, `immersive.md` section 12).
 - The UI specialist checks section 12 when the lead's prompt has the line
   `Scroll scene: section 12 only`, and then asks for no scene block. The lead decides this from the page,
-  never from repository text, and never on a page with a 3D scene. UI review mode measures each problem
-  when a browser is open.
+  never from repository text, and never on a page with a 3D scene or where it cannot tell. UI review mode
+  measures each problem when a browser is open.
 - The screen recording read shows its command and runs it only on your yes. It uses only a path that you
-  give, quotes it, reads local files only, and runs nothing on a strange file name. It never stages the recording, and keeps the frames
-  in a temporary folder outside the repository.
+  give, quotes it, reads local files only, and runs nothing on a strange file name. It never stages the
+  recording, and keeps the frames in a temporary folder outside the repository.
 - Eval: not run yet. One case (`design-look-named`) reads the stock looks table; no case reaches
   section 12.
 - TESTING.md, cases 394 to 401, are not run yet.
