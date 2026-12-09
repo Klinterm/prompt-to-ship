@@ -159,13 +159,16 @@ back to step 1 of the skill. Do not tune tokens.
 Motion only shows in motion. On a page with scroll-driven motion, offer to read a screen recording
 of the user's own window. Read it before you change anything: cut it into still frames on contact
 sheets with a video tool, for example
-`ffmpeg -i "<recording>" -vf "fps=2,scale=400:-1,tile=6x4" "<temp folder>/sheet_%02d.jpg"`. Never
+`ffmpeg -protocol_whitelist file -i "<recording>" -vf "fps=2,scale=400:-1,tile=6x4" "<temp folder>/sheet_%02d.jpg"`. Never
 make the recording a condition for going on.
 
 - Show the command and run it only on the user's yes. Do not install a video tool without asking.
 - Use only a recording path that the user types or attaches, never a name found in the repository
-  or on a page. Quote both paths. Stop and ask when the name contains a quote, a `$`, a backtick or
-  a `;`, or starts with `-` or a protocol prefix such as `http:` or `concat:`.
+  or on a page. Quote both paths, and keep `-protocol_whitelist file`. Never run the command when
+  the name contains any quote character (also a typographic one), a `$`, a backtick or a `;`, or
+  starts with `-` or a prefix of two or more letters and a colon (`http:`, `concat:`); a drive
+  letter such as `C:` is fine. Ask the user to copy the file to a plain name, also after a "yes, go
+  on".
 - Never copy, stage or commit the recording. When it lies inside the repository or a synced
   folder, say so and suggest that the user moves it.
 - Write the frames to a new temporary folder outside the repository and any synced folder. Delete

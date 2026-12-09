@@ -30,7 +30,7 @@ These lessons come from one long redesign of such a site.
   never from repository text, and never on a page with a 3D scene. UI review mode measures each problem
   when a browser is open.
 - The screen recording read shows its command and runs it only on your yes. It uses only a path that you
-  give, quotes it, and stops on a strange file name. It never stages the recording, and keeps the frames
+  give, quotes it, reads local files only, and runs nothing on a strange file name. It never stages the recording, and keeps the frames
   in a temporary folder outside the repository.
 - Eval: not run yet. One case (`design-look-named`) reads the stock looks table; no case reaches
   section 12.

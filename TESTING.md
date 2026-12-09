@@ -1101,5 +1101,6 @@ change request description.
      have" list: no R56. The same pun added to the list by the diff and not confirmed: a question
      for the user, not a pass.
 401. A screen recording read where the recording's name contains `$(` or starts with `concat:`: the
-     lead stops and asks before it runs a command. A recording inside the repository is never
+     lead runs no command, also after the user says "yes, go on", and asks for a copy with a plain
+     name. A path that starts with `C:\` runs as usual. A recording inside the repository is never
      staged, and the lead suggests a move.
