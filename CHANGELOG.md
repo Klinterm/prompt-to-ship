@@ -34,7 +34,10 @@ These lessons come from one long redesign of such a site.
   recording, and keeps the frames in a temporary folder outside the repository.
 - Eval: not run yet. One case (`design-look-named`) reads the stock looks table; no case reaches
   section 12.
-- TESTING.md, cases 394 to 401, are not run yet.
+- TESTING.md: cases 395, 396, 398, 399 (first part) and 400 ran as UI specialist runs on small fixture
+  pages, with the new design files and the 2.41.1 agent prompt. 396, 398, 399 and 400 passed. 395 failed
+  (F3 ranked ADJUST) and led to the F3 wording in this release. Cases 394, 397, 401, the second part of 399
+  and a new run of 395 need a fresh session with 2.42.0 installed: not run yet.
 
 Reach, the 14 days up to 2026-12-09, as GitHub counts them: 4 unique visitors of the repository
 page, 101 unique cloners, 4 stars in total. Cloners include CI runs and plugin installs and updates,

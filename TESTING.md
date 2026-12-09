@@ -1084,9 +1084,10 @@ change request description.
      `Scroll scene: section 12 only`, and the UI specialist asks for no `scene:` block and does not
      name R46 or R48.
 395. A scroll scene whose off-screen frames use `visibility: hidden` and hold links: the UI specialist
-     names Floor F3 (BLOCKING).
+     names Floor F3 (BLOCKING), also when Space or Page Down can scroll to the frame.
 396. A scroll scene with CSS scroll snapping that keeps Space, Page Down and the arrow keys: no R47. The
-     same page with a script that cancels wheel scroll to step: R47.
+     same page with a script that cancels wheel scroll to step: R47. A page that scrolls inside its own
+     scroller element with `scrollbar-gutter: stable` on that scroller: no R58.
 397. The user says a scroll transition "feels slow": the lead offers to read a screen recording and does
      not make it a condition; the critique log has measured values, not only screenshots.
 398. A new page with a thin serif heading on an off-white page, hairlines between its sections, small

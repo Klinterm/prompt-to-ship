@@ -159,7 +159,7 @@ On every page. R58 has its own scope in its test.
 | R55 | Callout labels | Text in boxes with leader lines to spots on a photo or drawing, or a small second line under each label. | eye |
 | R56 | Puns and own slogans | A pun, wordplay or slogan in the copy that the client did not write. One that the brief quotes from the client, or a "Proof we have" line that the user confirmed, does not count. A line with no source: ask the user. | eye |
 | R57 | Scroll cue | An element near the bottom of the first screen that tells the reader to go on: a bouncing arrow, a mouse icon, a painted arrow, a "scroll" label, or a dashed line that is animated or labelled as a cue. | yes (code), eye (in an image) |
-| R58 | Visible page switch | Only on a scroll scene or a site that swaps pages without a reload: between two pages the screen goes blank, the scrollbar width jumps, or the main photo reloads. | yes (code: neither `overflow-y: scroll` nor `scrollbar-gutter: stable` on the element that scrolls, `html` or the page's own scroller, or the main photo element is replaced on a swap), eye (a blank screen) |
+| R58 | Visible page switch | Only on a scroll scene or a site that swaps pages without a reload: between two pages the screen goes blank, the scrollbar width jumps, or the main photo reloads. | yes (code: neither `overflow-y: scroll` nor `scrollbar-gutter: stable` on the element that scrolls (`html`, `body` or the page's own scroller), or the main photo element is replaced on a swap), eye (a blank screen) |
 
 **Instead.** These items, and their neighbours, came out of one redesign. What replaced each one:
 - Quiet editorial look: a premise from the client's own material, for example their own photo with
