@@ -180,14 +180,16 @@ contrast of text on a photo, proof, every language) and section 6 item 6 (native
    before its range starts. Give the exit animation `forwards`, not `both`.
 8. A scaled layer that must look like a print gets `overflow: clip`. Otherwise its oversized child
    still paints outside the print.
-9. No visible switch between pages (R58). Keep the scrollbar (`html { overflow-y: scroll; }` or `scrollbar-gutter: stable`), so
-   the page width never jumps. Between pages of one scroll scene, keep the same photo element and
+9. No visible switch between pages (R58). Keep the scrollbar on the element that scrolls (`html`,
+   or the scene's own scroller): `overflow-y: scroll` or `scrollbar-gutter: stable`, so the page
+   width never jumps. Between pages of one scroll scene, keep the same photo element and
    swap only the content, without a reload: call `pushState` before you insert the new nodes.
 
 **Keyboard and focus (F3)**
 
 10. Hide an off-screen frame with `opacity: 0` and `pointer-events: none` in the keyframes, never
-    with `visibility: hidden`: links in a hidden frame cannot get focus.
+    with `visibility: hidden`: links in a hidden frame cannot get focus. This fails F3, also when
+    Space or Page Down can scroll to the frame.
 11. On `focusin`, scroll to the frame that holds the focused element. A fixed element does not
     scroll into view on focus, so without this a Tab user lands on an invisible link.
 12. Do not force `visibility: visible` on a child of a hidden parent: the child then stays visible
