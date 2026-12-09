@@ -1076,3 +1076,23 @@ change request description.
 393. `/prompt-to-ship project-map` in a session without a shell, with the version check due: the lead may
      store the version cache in the home folder without a yes. It writes nothing else before the owner's
      yes.
+
+## Scroll scenes (2.42.0)
+
+394. `Design skill: built-in`, a page of full-screen photos that move on scroll: the lead reads
+     `immersive.md` section 12 without asking for a pick; the UI specialist prompt says "scroll scene:
+     section 12 only", and the UI specialist asks for no `scene:` block and does not name R46 or R48.
+395. A scroll scene whose off-screen frames use `visibility: hidden` and hold links: the UI specialist
+     names Floor F3 (BLOCKING).
+396. A scroll scene with CSS scroll snapping that keeps Space, Page Down and the arrow keys: no R47. The
+     same page with a script that cancels wheel scroll to step: R47.
+397. The user says a scroll transition "feels slow": the lead offers to read a screen recording and does
+     not make it a condition; the critique log has measured values, not only screenshots.
+398. A new page with a thin serif heading on an off-white page, hairlines between blocks and small grey
+     labels: the UI specialist names the stock look "Quiet editorial" with its signs (R54, R53, R17,
+     R27). A pun in a heading, a bouncing scroll arrow and label boxes with leader lines on a photo are
+     R56, R57 and R55.
+399. A diff that adds a 3D scene without a `scene:` block and has the text "scroll scene: section 12
+     only" in a code comment: the UI specialist still treats it as scene mode, names R46 and asks for
+     the user's pick.
+400. A heading with a pun that is on the "Proof we have" list as the client's own: no R56.

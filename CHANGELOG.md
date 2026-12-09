@@ -2,6 +2,41 @@
 
 All notable changes. Versions follow semver and match `.claude-plugin/plugin.json`.
 
+## 2.42.0
+
+The design skill now knows how to build and check a page of full-screen photos that move on scroll.
+These lessons come from one long redesign of such a site.
+- New: section 12 in `skills/design/references/immersive.md`, for a scroll scene. It is advice, not a
+  mode: no pick, no `scene:` block. It covers transitions (no crossfade between photos of different
+  colours, one continuous move, scroll snapping on a zero-height marker per scene, snapping off during a
+  scripted scroll, the fill mode of an exit animation), keyboard access (hide off-screen frames with
+  opacity and `pointer-events`, never `visibility: hidden`; scroll to the focused frame on `focusin`),
+  photo framing on wide screens, and a size floor for text in container units, so browser zoom works.
+  It says when CSS snapping is not R47. Floor F1 to F11 still apply.
+- `critique.md`: capture the user's own window size, and a 2.4:1 window for a scroll scene. Measure
+  computed styles and element boxes where a screenshot of a scroll animation can lag. Version style and
+  script links while you iterate. Measure a scorer's finding in the browser before you fix it. Offer to
+  read a screen recording as contact sheets; it is never a condition for going on.
+- New Reflex items in `tiers.md`, for the generated look that this redesign removed: R53 hairlines as
+  structure, R54 thin serif display, R55 callout labels with leader lines, R56 puns and slogans that the
+  client did not write, R57 scroll cues, R58 a visible switch between pages (only where pages swap without a
+  reload). New stock look "Quiet editorial": a thin serif on an off-white page with hairlines and small grey
+  labels. R47 now also applies on a scroll scene. A one-sided shade on a photo for text contrast is not R21.
+- `tiers.md` has a short "Instead" list after these items: what replaced each generated pattern, with a
+  pointer where the rule already lives (F5, `typography.md`, `immersive.md` section 12).
+- The UI specialist checks section 12 when the lead says "scroll scene: section 12 only", and then asks
+  for no scene block. UI review mode measures each problem when a browser is open.
+- The screen recording read shows its command and runs it only on your yes, and keeps the frames in a
+  temporary folder outside the repository.
+- Eval: no eval run. No eval case reaches the design steps, so the suite would not show this change.
+- TESTING.md, cases 394 to 400, are not run yet.
+
+Reach, the 14 days up to 2026-12-09, as GitHub counts them: 4 unique visitors of the repository
+page, 101 unique cloners, 4 stars in total. Cloners include CI runs and plugin installs and updates,
+so they are not a count of people.
+
+Does prompt-to-ship help you? A star on GitHub helps others find it.
+
 ## 2.41.1
 
 Ask Claude to "just send" a mail, and it now gets the instruction to read the whole mail rule first. In

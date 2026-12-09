@@ -191,7 +191,9 @@ code or the screenshots, the lead checks (a contrast check, a keyboard pass, the
 
 On a page with a 3D scene (scene mode), the lead also reads `skills/design/references/immersive.md`
 from the same plugin folder (or the same skills-folder copy) at stage 2 and 3, and passes its
-absolute path to the UI specialist in stage 2 and 5d, next to the tiers path. With the built-in
+absolute path to the UI specialist in stage 2 and 5d, next to the tiers path. On a page whose
+full-screen photos or panels move on scroll (a scroll scene), the lead does the same and says in
+the prompt "scroll scene: section 12 only". With the built-in
 skill, the lead passes the path of `skills/design/references/critique.md` in 5d.
 
 A team that does not want the tier check writes `Design tiers: off` in PROJECT.md. It counts only

@@ -25,7 +25,7 @@ critique loop on real screenshots.
 | `references/critique.md` | Step 6, and for any review of screenshots. |
 | `references/typography.md` | Step 3, before you pick or extend type. |
 | `references/visual-languages.md` | Step 1 (no references from the user) and step 4. |
-| `references/immersive.md` | Step 4, if a 3D scene may fit (never pick it yourself); all steps once picked (overrides 5.3). |
+| `references/immersive.md` | Step 4, if a 3D scene may fit (never pick it yourself); all steps once picked (overrides 5.3). Section 12 only: photos or panels that move on scroll. |
 | `references/rebuild.md` | Step 0, a rebuild or redesign of a site that has pages: all steps. |
 | `references/product-ui.md` | Apps, dashboards, admin screens, forms: steps 2, 5 and 6. |
 | `templates/DESIGN.md` | Step 0 (house style) or step 3 (new system). |

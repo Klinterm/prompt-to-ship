@@ -79,7 +79,7 @@ Each item is allowed only with a written reason in the plan or in the `DESIGN.md
 | # | Pattern | Test | Script |
 |---|---|---|---|
 | R20 | Default purple | Purple, indigo or violet as the main accent. | yes |
-| R21 | Gradient fill or text | A gradient on a background, a button or text. A gradient that draws a hard line (a rule, a pattern) is not a fill. | yes |
+| R21 | Gradient fill or text | A gradient on a background, a button or text. A gradient that draws a hard line (a rule, a pattern) is not a fill, nor is a one-sided shade on a photo that only gives text behind it contrast. | yes |
 | R22 | Glow and glass | Coloured shadows, neon, blur panels, blob or aurora backgrounds. | yes |
 | R23 | "AI beige" | Cream paper with terracotta, or near-black with one acid accent, with no tie to the subject. | eye |
 | R24 | Too many accents | More than one loud colour, or more than 4 accents in total. | yes |
@@ -130,7 +130,8 @@ without a reason count as one Reflex hit.
 
 ### Scene
 
-Only on a page with a 3D scene. The scene rules are in `immersive.md`.
+R46 and R48 only on a page with a 3D scene; R47 also on a scroll scene (`immersive.md`, section 12).
+The scene rules are in `immersive.md`.
 
 | # | Pattern | Test | Script |
 |---|---|---|---|
@@ -147,6 +148,33 @@ Only on a page with a 3D scene. The scene rules are in `immersive.md`.
 | R51 | Too many faces | Text in more than three font families. Count the family that renders, not weights or fallbacks. Icon fonts and code samples do not count. | yes |
 | R52 | Tiny text | More than 10 percent of the visible text elements are under 12 px. | yes |
 
+### Page and copy
+
+On every page, except R58 (see its test).
+
+| # | Pattern | Test | Script |
+|---|---|---|---|
+| R53 | Hairlines as structure | Rules of 1 px between most blocks, under labels or around images carry the layout. | yes |
+| R54 | Thin serif display | The main headings in a serif at weight 300 or lighter. | yes |
+| R55 | Callout labels | Text in boxes with leader lines to spots on a photo or drawing, or a small second line under each label. | eye |
+| R56 | Puns and own slogans | A pun, wordplay or slogan in the copy that the client did not write. One from the brief or the "Proof we have" list does not count. | eye |
+| R57 | Scroll cue | A bouncing arrow, a mouse icon, a dashed line, a painted arrow or a "scroll" label that tells the reader to go on. | yes (code), eye (in an image) |
+| R58 | Visible page switch | Only on a scroll scene or a site that swaps pages without a reload: between two pages the screen goes blank, the scrollbar width jumps, or the main photo reloads. | eye |
+
+**Instead.** These items, and their neighbours, came out of one redesign. What replaced each one:
+- Quiet editorial look: a premise from the client's own material, for example their own photo with
+  the words set into it.
+- R53, R55: words set into the scene itself; everything else is plain text.
+- R56: plain, factual copy. The only slogan is the client's own.
+- Claims you cannot prove (a role, an employer, a prize badge, a count): F5. Keep each fact on the
+  "Proof we have" list as pending until the client confirms it.
+- R57: the motion itself shows that there is more.
+- R58: the same frame with swapped content, and a scrollbar that is always there (`immersive.md`,
+  section 12).
+- A crossfade between full-screen photos, a "shrink, hold, grow" transition, blurred or empty sides
+  on a wide screen: `immersive.md`, section 12.
+- A third-party font host, or last project's font pairing: `typography.md`.
+
 ## Stock looks
 
 A stock look is a whole look that models fall back to. Page after page gets it, whatever the subject
@@ -158,6 +186,7 @@ is. Removing its signs one by one leaves the same page with less on it.
 | Dark glow | R22 on a dark background, or R23 (near-black) | R16, R20, R21, R26, R28*, R29* |
 | Toy | R42 or R49 | R24, R38, R50, R51* |
 | Printed paper | R23 (cream), R41 or R50 | R5, R15, R17, R19, R40 |
+| Quiet editorial | R54 on an off-white or warm-white page | R12, R17, R27, R53, R55 |
 
 `*`: a still screenshot cannot show it. Read the code, or let the lead check it in the browser.
 
@@ -174,7 +203,8 @@ is. Removing its signs one by one leaves the same page with less on it.
 - R42 counts any tilt that you can see.
 - R24 counts colours of the interface, not those inside a photo or an illustration. Loud is judged by
   eye: name the colour values.
-- The dark or cream background of an anchor is judged by eye: name its colour value.
+- The dark, cream or off-white background of an anchor is judged by eye: name its colour value.
+- A page that has two looks: name the one with more signs, and the other in the same line.
 - A sign you cannot show is "not shown" and does not count. A reviewer passes it to the lead.
 
 **Report.** One finding in the Reflex tier, never Floor: the name of the look, and each sign in plain
