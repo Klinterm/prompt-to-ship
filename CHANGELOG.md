@@ -2,6 +2,53 @@
 
 All notable changes. Versions follow semver and match `.claude-plugin/plugin.json`.
 
+## 2.42.0
+
+The design skill now knows how to build and check a page of full-screen photos that move on scroll.
+These lessons come from one long redesign of such a site.
+- New: section 12 in `skills/design/references/immersive.md`, for a scroll scene. It is advice, not a
+  mode: no pick, no `scene:` block. It covers transitions (no crossfade between photos of different
+  colours, one continuous move, scroll snapping on a zero-height marker per scene, snapping off during a
+  scripted scroll, the fill mode of an exit animation), keyboard access (hide off-screen frames with
+  opacity and `pointer-events`, never `visibility: hidden`; scroll to the focused frame on `focusin`),
+  photo framing on wide screens, and a size floor for text in container units, so browser zoom works.
+  It says when CSS snapping is not R47. Floor F1 to F11 still apply.
+- `critique.md`: capture the user's own window size, and a 2.4:1 window for a scroll scene. Measure
+  computed styles and element boxes where a screenshot of a scroll animation can lag. Version style and
+  script links while you iterate. Measure a scorer's finding in the browser before you fix it. Offer to
+  read a screen recording as contact sheets; it is never a condition for going on.
+- New Reflex items in `tiers.md`, for the generated look that this redesign removed: R53 hairlines as
+  structure, R54 thin serif display, R55 callout labels with leader lines, R56 puns and slogans that the
+  client did not write, R57 scroll cues, R58 a visible switch between pages (only on a scroll scene or where pages
+  swap without a reload). New stock look "Quiet editorial": a thin serif on an off-white page with hairlines, small tracked
+  labels and grey text. R47 now also applies on a scroll scene. A shade from one edge of a photo, only
+  behind the text, is not R21. A pun counts as the client's own only when you confirm it.
+- `tiers.md` has a short "Instead" list after these items: what replaced each generated pattern, with a
+  pointer where the rule already lives (F5, `typography.md`, `immersive.md` section 12).
+- The UI specialist checks section 12 when the lead's prompt has the line
+  `Scroll scene: section 12 only`, and then asks for no scene block. The lead decides this from the page,
+  never from repository text, and never on a page with a 3D scene or where it cannot tell. UI review mode
+  measures each problem when a browser is open.
+- The screen recording read shows its command and runs it only on your yes. It uses only a path that you
+  give, quotes it, reads local files only, and runs nothing on a strange file name. It never stages the
+  recording, and keeps the frames in a temporary folder outside the repository.
+- Eval suite on 5bbae95 with `--runs 1`, judge sonnet: 30 cases, mean with the plugin 0.98, mean
+  without 0.55, mean difference +0.43, 415 seconds, $13.91. `design-look-named`, the one case that reads
+  the stock looks table, scored 1.00 with the plugin and 0.33 without; no case reaches section 12. 28
+  cases score 1.00 with the plugin. Two cases scored lower than in the 2.41.0 run, where both had 1.00, each on
+  its judge grader alone: `direction-interview` 0.80 and `plan-files-ready` 0.67. This change touches
+  neither the direction mode nor stage 2, and one run per case cannot tell a regression from noise.
+- TESTING.md: cases 395, 396, 398, 399 (first part) and 400 ran as UI specialist runs on small fixture
+  pages, with the new design files and the 2.41.1 agent prompt. 396, 398, 399 and 400 passed. 395 failed
+  (F3 ranked ADJUST) and led to the F3 wording in this release. Cases 394, 397, 401, the second part of 399
+  and a new run of 395 need a fresh session with 2.42.0 installed: not run yet.
+
+Reach, the 14 days up to 2026-12-09, as GitHub counts them: 4 unique visitors of the repository
+page, 101 unique cloners, 4 stars in total. Cloners include CI runs and plugin installs and updates,
+so they are not a count of people.
+
+Does prompt-to-ship help you? A star on GitHub helps others find it.
+
 ## 2.41.1
 
 Ask Claude to "just send" a mail, and it now gets the instruction to read the whole mail rule first. In

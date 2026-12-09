@@ -1,13 +1,19 @@
-# Scene mode
+# Scene mode and scroll scenes
 
-Scene mode is for a page whose main form is a 3D scene in the browser: the reader moves through
-chapters, and the scene shows structure, scale or space that text alone cannot show. It is a
-design option, never a default. The HTML text stays the page; the scene sits on top of it as an
-enhancement.
+This file covers two kinds of page. Sections 1 to 11 are for the first kind, section 12 for the
+second.
 
-This file owns the scene rules. Floor items F1 to F11 in `tiers.md` stay as they are; this file
-only says how to test them on a scene. Inside prompt-to-ship, scene mode exists only with
-`Design skill: built-in`.
+- **Scene mode** (sections 1 to 11): a page whose main form is a 3D scene in the browser. The
+  reader moves through chapters, and the scene shows structure, scale or space that text alone
+  cannot show. It is a design option, never a default, and it starts only on the user's pick. The
+  HTML text stays the page; the scene sits on top of it as an enhancement. Inside prompt-to-ship,
+  scene mode exists only with `Design skill: built-in`.
+- **Scroll scene** (section 12): a page of full-screen photos or panels where native scroll drives
+  the move from one to the next. Section 12 is advice, read when such a page is built or reviewed.
+  It is not a mode, needs no pick and no `scene:` block.
+
+This file owns the scene rules. Floor items F1 to F11 in `tiers.md` stay as they are for both
+kinds; this file only says how to test them on a scene.
 
 ## 1. When
 
@@ -142,3 +148,72 @@ none.
 In step 6, add these states to the usual 3 widths: each chapter, the poster, reduced motion, no
 script, a URL that names no chapter, and the first screen after the loader. Add a landscape phone
 at 667 x 375. Three rounds stay the limit.
+
+## 12. Scroll scenes
+
+A scroll scene (see the top of this file) needs no pick, no `scene:` block and no budget. R46 and
+R48 do not apply. Floor F1 to F11 apply, and so do section 3 items 1, 4, 6 and 7 (text first,
+contrast of text on a photo, proof, every language) and section 6 item 6 (native scroll).
+
+**Transitions**
+
+1. Never crossfade two full-screen photos with different colours: it reads as a hard jump. Put a
+   neutral ground between them, for example the old photo shrinks into a print on a dark ground and
+   the next print grows. This is a craft rule for normal motion; under reduced motion a cut or a
+   fade passes F4.
+2. Make the transition one continuous move (pull back, pan, dive in). Separate steps with a hold
+   between them read as slow.
+3. Snap one scene per screen: `scroll-snap-type: y mandatory` on the scroller, and
+   `scroll-snap-align: start; scroll-snap-stop: always` on a zero-height marker at the start of
+   each scene (item 5). One wheel turn or swipe then makes the whole move. Without snapping, a
+   wheel moves notch by notch and can stop halfway. Space, Page Down and the arrow keys then also
+   move one whole scene: a state in the middle of a scene that the reader must see gets its own
+   marker.
+4. CSS snapping is browser-native, so it is not R47 when Space, Page Down and the arrow keys still
+   scroll and every part of every scene stays reachable. A script that cancels wheel or touch
+   scroll to step is still R47.
+5. Never snap on the scene box itself when it is taller than the screen, as a scroll-driven scene
+   often is: mandatory snapping may rest anywhere inside a tall snap area.
+6. Turn snapping off (inline `scroll-snap-type: none`) during a scripted scroll, and on again
+   after it. Otherwise each step snaps back.
+7. Two animations on the same property of one element: the later one's backwards fill wins, also
+   before its range starts. Give the exit animation `forwards`, not `both`.
+8. A scaled layer that must look like a print gets `overflow: clip`. Otherwise its oversized child
+   still paints outside the print.
+9. No visible switch between pages (R58). Keep the scrollbar on the element that scrolls (`html`,
+   `body` or the scene's own scroller): `overflow-y: scroll` or `scrollbar-gutter: stable`, so the page
+   width never jumps. Between pages of one scroll scene, keep the same photo element and
+   swap only the content, without a reload: call `pushState` before you insert the new nodes.
+
+**Keyboard and focus (F3)**
+
+10. Hide an off-screen frame with `opacity: 0` and `pointer-events: none` in the keyframes, never
+    with `visibility: hidden`: links in a hidden frame cannot get focus. This fails F3, also when
+    Space or Page Down can scroll to the frame.
+11. On `focusin`, scroll to the frame that holds the focused element. A fixed element does not
+    scroll into view on focus, so without this a Tab user lands on an invisible link.
+12. Do not force `visibility: visible` on a child of a hidden parent: the child then stays visible
+    and clickable.
+
+**Photo framing**
+
+13. On a wide screen, cover the full width. No blurred copies of the photo and no bars on the
+    sides. Move the focus point so the empty part of the photo is what gets cropped.
+14. To keep a focus point on screen without showing the photo edge, make the frame a size
+    container, give the photo at least cover size (`min-width: 100cqw; min-height: 100cqh`), place
+    it at `left: 50%; top: 50%`, and set
+    `translate: calc(-1 * clamp(50cqw, var(--fx), 100% - 50cqw)) calc(-1 * clamp(50cqh, var(--fy), 100% - 50cqh))`.
+    `--fx` and `--fy` are the focus point in percent of the photo; `100%` in a translate is the
+    photo's own size. Without cover size the clamp's minimum passes its maximum, and an edge shows.
+15. A zoom that must keep a block of content in view: compute it from the real window in script,
+    and again on resize. A fixed factor, or steps by aspect ratio, breaks on another window shape.
+    Example: `zoom = clamp(1, 0.85 * innerHeight / (blockFraction * photoHeight), maxZoom)`, with
+    `photoHeight = max(innerWidth / photoAspect, innerHeight)` and `blockFraction` the height of
+    the block as a fraction of the photo's height. A zoom below 1 would show the photo edge.
+16. Words on a busy part of a photo get a one-sided shade (not R21, see there), or the panel of
+    section 3 item 4; never a text box with a border. Measure F1 on the real photo behind them.
+17. Text sized only in container units ignores browser zoom. Give small text a floor, for example
+    `font-size: max(14px, var(--s))`.
+
+**Test.** Add the sizes in `critique.md`, section 1 for a scroll scene. Also test Back and
+Forward, and Tab through the links of every frame.

@@ -74,7 +74,7 @@ https://github.com/Klinterm/prompt-to-ship, public. The README is the home page.
 - `references/`: pipeline, gates, setup, workspace, existing pipeline, debug, checklist, security
   rules, code hosts, autonomy, learning, weekly review, research, design, update, direction, ui, states, project map, hosting, diagrams, seo-geo, tidy.
 - `skills/design/`: the built-in design skill (`prompt-to-ship:design`): workflow, tiers,
-  references (with scene mode in `immersive.md` and the rebuild path in `rebuild.md`) and the
+  references (with scene mode and scroll scenes in `immersive.md` and the rebuild path in `rebuild.md`) and the
   DESIGN.md template. `SOURCES.md` credits
   the projects it learned from.
 - `TESTING.md`: the acceptance test before a release.
@@ -583,6 +583,16 @@ Upstream inbox: yes (this is the prompt-to-ship repository: read ~/.claude/promp
   task, do not forbid this use: they forbid scraping at a scale that harms the site. Measuring
   point: the next three uses record the references shown, the references chosen, and the sources
   that did not open; then reconsider this decision.
+- Decision 2026-12-09 (the user in chat: "make sure all the AI slop we prevented, its rules are
+  included"): lessons from one redesign of a photo-led scroll site (2.42.0). Section 12 of
+  `immersive.md` is advice for a scroll scene, not a mode: it needs no pick, so decision 2026-11-04
+  (scene mode on the user's pick) is unchanged. New Reflex items R53 to R58 and the stock look "Quiet
+  editorial", which the user rejected in that redesign as generated. R47 also applies on a scroll
+  scene. Rejected: a new reference file (more routing for few items), new Floor items (F3 and F4
+  already cover pass and fail). A thin baseline: one eval case reads the stock looks table, none reaches
+  section 12, and the look comes from one project. Measuring point: the next three design reviews record each hit of R53 to
+  R58 and of the look, and whether the user kept or removed it; a look that fires on a house style
+  the user wants gets narrowed.
 
 ## Security context
 The hook runs a fixed bash script on every prompt for every user. It must stay read-only and

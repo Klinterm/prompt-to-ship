@@ -79,7 +79,7 @@ Each item is allowed only with a written reason in the plan or in the `DESIGN.md
 | # | Pattern | Test | Script |
 |---|---|---|---|
 | R20 | Default purple | Purple, indigo or violet as the main accent. | yes |
-| R21 | Gradient fill or text | A gradient on a background, a button or text. A gradient that draws a hard line (a rule, a pattern) is not a fill. | yes |
+| R21 | Gradient fill or text | A gradient on a background, a button or text. A gradient that draws a hard line (a rule, a pattern) is not a fill. Nor is a text shade on a photo: one linear gradient from one edge to transparent, in one hue (black or the ground colour), only behind the text. | yes |
 | R22 | Glow and glass | Coloured shadows, neon, blur panels, blob or aurora backgrounds. | yes |
 | R23 | "AI beige" | Cream paper with terracotta, or near-black with one acid accent, with no tie to the subject. | eye |
 | R24 | Too many accents | More than one loud colour, or more than 4 accents in total. | yes |
@@ -130,12 +130,13 @@ without a reason count as one Reflex hit.
 
 ### Scene
 
-Only on a page with a 3D scene. The scene rules are in `immersive.md`.
+R46 and R48 only on a page with a 3D scene; R47 also on a scroll scene (`immersive.md`, section 12).
+The scene rules are in `immersive.md`.
 
 | # | Pattern | Test | Script |
 |---|---|---|---|
 | R46 | 3D as decoration | An object in the scene with no entry in the element map of the `scene:` block, or a scene with no `scene:` block (a turning logo, particles, a globe that shows no data). | yes (list the named scene objects and compare with the map), eye (what an object shows) |
-| R47 | Scroll hijack | Native scroll speed or direction is replaced: the page cancels wheel or touch scroll, or uses a scroll-smoothing script, or Space, Page Down and the arrow keys stop scrolling (that last one is also F3). A scroll lock counts when it has no visible close control or stays after its menu closes. A scene that follows native scroll is fine. | yes |
+| R47 | Scroll hijack | Native scroll speed or direction is replaced: the page cancels wheel or touch scroll, or uses a scroll-smoothing script, or Space, Page Down and the arrow keys stop scrolling (that last one is also F3). A scroll lock counts when it has no visible close control or stays after its menu closes. A scene that follows native scroll is fine. CSS scroll snapping: `immersive.md`, section 12, item 4. | yes |
 | R48 | Loader before text | With the scene's files blocked or slowed, the chapter text is not visible, or is covered by the loader, before the scene finishes. | yes |
 
 ### Surface and size
@@ -146,6 +147,30 @@ Only on a page with a 3D scene. The scene rules are in `immersive.md`.
 | R50 | Props without information | Tape, pins, clips, stamps, torn edges, stickers, instant-photo frames or scribbles that carry no information. Test: remove it. If the reader loses no fact and no action, it carries none. A stamp that shows the real status of an order stays. | eye |
 | R51 | Too many faces | Text in more than three font families. Count the family that renders, not weights or fallbacks. Icon fonts and code samples do not count. | yes |
 | R52 | Tiny text | More than 10 percent of the visible text elements are under 12 px. | yes |
+
+### Page and copy
+
+On every page. R58 has its own scope in its test.
+
+| # | Pattern | Test | Script |
+|---|---|---|---|
+| R53 | Hairlines as structure | Rules of 1 px carry the layout: between 3 or more sibling sections or cards on the first two screens, under labels, or around images. Rows of a table or a list and form fields do not count. | yes |
+| R54 | Thin serif display | The main headings in a serif at weight 300 or lighter. | yes |
+| R55 | Callout labels | Text in boxes with leader lines to spots on a photo or drawing, or a small second line under each label. | eye |
+| R56 | Puns and own slogans | A pun, wordplay or slogan in the copy that the client did not write. One that the brief quotes from the client, or a "Proof we have" line that the user confirmed, does not count. A line with no source: ask the user. | eye |
+| R57 | Scroll cue | An element near the bottom of the first screen that tells the reader to go on: a bouncing arrow, a mouse icon, a painted arrow, a "scroll" label, or a dashed line that is animated or labelled as a cue. | yes (code), eye (in an image) |
+| R58 | Visible page switch | Only on a scroll scene or a site that swaps pages without a reload: between two pages the screen goes blank, the scrollbar width jumps, or the main photo reloads. | yes (code: neither `overflow-y: scroll` nor `scrollbar-gutter: stable` on the element that scrolls (`html`, `body` or the page's own scroller), or the main photo element is replaced on a swap), eye (a blank screen) |
+
+**Instead.** These items, and their neighbours, came out of one redesign. What replaced each one:
+- Quiet editorial look: a premise from the client's own material, for example their own photo with
+  the words set into it.
+- R53, R55: words set into the scene itself; everything else is plain text.
+- R56: plain, factual copy.
+- Claims you cannot prove (a role, an employer, a prize badge, a count): F5.
+- R57 on a scroll scene: the motion itself shows that there is more.
+- R58, a crossfade between full-screen photos, a transition in steps with holds, blurred or empty
+  sides on a wide screen: `immersive.md`, section 12.
+- A third-party font host, or last project's font pairing: `typography.md`.
 
 ## Stock looks
 
@@ -158,6 +183,7 @@ is. Removing its signs one by one leaves the same page with less on it.
 | Dark glow | R22 on a dark background, or R23 (near-black) | R16, R20, R21, R26, R28*, R29* |
 | Toy | R42 or R49 | R24, R38, R50, R51* |
 | Printed paper | R23 (cream), R41 or R50 | R5, R15, R17, R19, R40 |
+| Quiet editorial | R54 on an off-white or warm-white page (not pure white, HSL lightness 90 percent or more) | R12, R17, R27, R53, R55 |
 
 `*`: a still screenshot cannot show it. Read the code, or let the lead check it in the browser.
 
@@ -174,7 +200,8 @@ is. Removing its signs one by one leaves the same page with less on it.
 - R42 counts any tilt that you can see.
 - R24 counts colours of the interface, not those inside a photo or an illustration. Loud is judged by
   eye: name the colour values.
-- The dark or cream background of an anchor is judged by eye: name its colour value.
+- The dark, cream or off-white background of an anchor is judged by eye: name its colour value.
+- A page that has two looks: name the one with more signs, and the other in the same line.
 - A sign you cannot show is "not shown" and does not count. A reviewer passes it to the lead.
 
 **Report.** One finding in the Reflex tier, never Floor: the name of the look, and each sign in plain

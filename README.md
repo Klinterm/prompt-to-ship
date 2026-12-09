@@ -470,8 +470,8 @@ Its tier list checks every visible change, also without the opt-in:
   an invented fact. A Floor failure stops the change.
 - Reflex: the usual generated look. It goes, unless the plan or the "Reflex exceptions" table in
   `DESIGN.md` gives a reason that names a user need.
-- Stock looks: four whole looks that generated pages fall back to (standard page, dark glow, toy,
-  printed paper). Claude names the look and proposes another direction instead of small fixes. You
+- Stock looks: five whole looks that generated pages fall back to (standard page, dark glow, toy,
+  printed paper, quiet editorial). Claude names the look and proposes another direction instead of small fixes. You
   can keep the look.
 - Finish: polish. It is advice.
 
