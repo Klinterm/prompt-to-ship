@@ -589,8 +589,8 @@ Upstream inbox: yes (this is the prompt-to-ship repository: read ~/.claude/promp
   (scene mode on the user's pick) is unchanged. New Reflex items R53 to R58 and the stock look "Quiet
   editorial", which the user rejected in that redesign as generated. R47 also applies on a scroll
   scene. Rejected: a new reference file (more routing for few items), new Floor items (F3 and F4
-  already cover pass and fail). A thin baseline: no eval case reaches the design steps, and the look
-  comes from one project. Measuring point: the next three design reviews record each hit of R53 to
+  already cover pass and fail). A thin baseline: one eval case reads the stock looks table, none reaches
+  section 12, and the look comes from one project. Measuring point: the next three design reviews record each hit of R53 to
   R58 and of the look, and whether the user kept or removed it; a look that fires on a house style
   the user wants gets narrowed.
 

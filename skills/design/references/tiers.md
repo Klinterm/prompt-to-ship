@@ -79,7 +79,7 @@ Each item is allowed only with a written reason in the plan or in the `DESIGN.md
 | # | Pattern | Test | Script |
 |---|---|---|---|
 | R20 | Default purple | Purple, indigo or violet as the main accent. | yes |
-| R21 | Gradient fill or text | A gradient on a background, a button or text. A gradient that draws a hard line (a rule, a pattern) is not a fill, nor is a one-sided shade on a photo that only gives text behind it contrast. | yes |
+| R21 | Gradient fill or text | A gradient on a background, a button or text. A gradient that draws a hard line (a rule, a pattern) is not a fill. Nor is a text shade on a photo: one linear gradient from one edge to transparent, in one hue (black or the ground colour), only behind the text. | yes |
 | R22 | Glow and glass | Coloured shadows, neon, blur panels, blob or aurora backgrounds. | yes |
 | R23 | "AI beige" | Cream paper with terracotta, or near-black with one acid accent, with no tie to the subject. | eye |
 | R24 | Too many accents | More than one loud colour, or more than 4 accents in total. | yes |
@@ -136,7 +136,7 @@ The scene rules are in `immersive.md`.
 | # | Pattern | Test | Script |
 |---|---|---|---|
 | R46 | 3D as decoration | An object in the scene with no entry in the element map of the `scene:` block, or a scene with no `scene:` block (a turning logo, particles, a globe that shows no data). | yes (list the named scene objects and compare with the map), eye (what an object shows) |
-| R47 | Scroll hijack | Native scroll speed or direction is replaced: the page cancels wheel or touch scroll, or uses a scroll-smoothing script, or Space, Page Down and the arrow keys stop scrolling (that last one is also F3). A scroll lock counts when it has no visible close control or stays after its menu closes. A scene that follows native scroll is fine. | yes |
+| R47 | Scroll hijack | Native scroll speed or direction is replaced: the page cancels wheel or touch scroll, or uses a scroll-smoothing script, or Space, Page Down and the arrow keys stop scrolling (that last one is also F3). A scroll lock counts when it has no visible close control or stays after its menu closes. A scene that follows native scroll is fine. CSS scroll snapping: `immersive.md`, section 12, item 4. | yes |
 | R48 | Loader before text | With the scene's files blocked or slowed, the chapter text is not visible, or is covered by the loader, before the scene finishes. | yes |
 
 ### Surface and size
@@ -150,29 +150,26 @@ The scene rules are in `immersive.md`.
 
 ### Page and copy
 
-On every page, except R58 (see its test).
+On every page. R58 has its own scope in its test.
 
 | # | Pattern | Test | Script |
 |---|---|---|---|
-| R53 | Hairlines as structure | Rules of 1 px between most blocks, under labels or around images carry the layout. | yes |
+| R53 | Hairlines as structure | Rules of 1 px carry the layout: between 3 or more sibling sections or cards on the first two screens, under labels, or around images. Rows of a table or a list and form fields do not count. | yes |
 | R54 | Thin serif display | The main headings in a serif at weight 300 or lighter. | yes |
 | R55 | Callout labels | Text in boxes with leader lines to spots on a photo or drawing, or a small second line under each label. | eye |
-| R56 | Puns and own slogans | A pun, wordplay or slogan in the copy that the client did not write. One from the brief or the "Proof we have" list does not count. | eye |
-| R57 | Scroll cue | A bouncing arrow, a mouse icon, a dashed line, a painted arrow or a "scroll" label that tells the reader to go on. | yes (code), eye (in an image) |
-| R58 | Visible page switch | Only on a scroll scene or a site that swaps pages without a reload: between two pages the screen goes blank, the scrollbar width jumps, or the main photo reloads. | eye |
+| R56 | Puns and own slogans | A pun, wordplay or slogan in the copy that the client did not write. One that the brief quotes from the client, or a "Proof we have" line that the user confirmed, does not count. A line with no source: ask the user. | eye |
+| R57 | Scroll cue | An element near the bottom of the first screen that tells the reader to go on: a bouncing arrow, a mouse icon, a painted arrow, a "scroll" label, or a dashed line that is animated or labelled as a cue. | yes (code), eye (in an image) |
+| R58 | Visible page switch | Only on a scroll scene or a site that swaps pages without a reload: between two pages the screen goes blank, the scrollbar width jumps, or the main photo reloads. | yes (code: neither `overflow-y: scroll` nor `scrollbar-gutter: stable` on `html`, or the main photo element is replaced on a swap), eye (a blank screen) |
 
 **Instead.** These items, and their neighbours, came out of one redesign. What replaced each one:
 - Quiet editorial look: a premise from the client's own material, for example their own photo with
   the words set into it.
 - R53, R55: words set into the scene itself; everything else is plain text.
-- R56: plain, factual copy. The only slogan is the client's own.
-- Claims you cannot prove (a role, an employer, a prize badge, a count): F5. Keep each fact on the
-  "Proof we have" list as pending until the client confirms it.
-- R57: the motion itself shows that there is more.
-- R58: the same frame with swapped content, and a scrollbar that is always there (`immersive.md`,
-  section 12).
-- A crossfade between full-screen photos, a "shrink, hold, grow" transition, blurred or empty sides
-  on a wide screen: `immersive.md`, section 12.
+- R56: plain, factual copy.
+- Claims you cannot prove (a role, an employer, a prize badge, a count): F5.
+- R57 on a scroll scene: the motion itself shows that there is more.
+- R58, a crossfade between full-screen photos, a transition in steps with holds, blurred or empty
+  sides on a wide screen: `immersive.md`, section 12.
 - A third-party font host, or last project's font pairing: `typography.md`.
 
 ## Stock looks
@@ -186,7 +183,7 @@ is. Removing its signs one by one leaves the same page with less on it.
 | Dark glow | R22 on a dark background, or R23 (near-black) | R16, R20, R21, R26, R28*, R29* |
 | Toy | R42 or R49 | R24, R38, R50, R51* |
 | Printed paper | R23 (cream), R41 or R50 | R5, R15, R17, R19, R40 |
-| Quiet editorial | R54 on an off-white or warm-white page | R12, R17, R27, R53, R55 |
+| Quiet editorial | R54 on an off-white or warm-white page (not pure white, HSL lightness 90 percent or more) | R12, R17, R27, R53, R55 |
 
 `*`: a still screenshot cannot show it. Read the code, or let the lead check it in the browser.
 

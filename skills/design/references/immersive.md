@@ -166,7 +166,9 @@ contrast of text on a photo, proof, every language) and section 6 item 6 (native
 3. Snap one scene per screen: `scroll-snap-type: y mandatory` on the scroller, and
    `scroll-snap-align: start; scroll-snap-stop: always` on a zero-height marker at the start of
    each scene (item 5). One wheel turn or swipe then makes the whole move. Without snapping, a
-   wheel moves notch by notch and can stop halfway.
+   wheel moves notch by notch and can stop halfway. Space, Page Down and the arrow keys then also
+   move one whole scene: a state in the middle of a scene that the reader must see gets its own
+   marker.
 4. CSS snapping is browser-native, so it is not R47 when Space, Page Down and the arrow keys still
    scroll and every part of every scene stays reachable. A script that cancels wheel or touch
    scroll to step is still R47.
@@ -196,14 +198,16 @@ contrast of text on a photo, proof, every language) and section 6 item 6 (native
 13. On a wide screen, cover the full width. No blurred copies of the photo and no bars on the
     sides. Move the focus point so the empty part of the photo is what gets cropped.
 14. To keep a focus point on screen without showing the photo edge, make the frame a size
-    container, place the photo at `left: 50%; top: 50%`, and translate it by
-    `calc(-1 * clamp(50cqw, var(--fx), 100% - 50cqw))` and the same with `cqh` and `--fy`.
+    container, give the photo at least cover size (`min-width: 100cqw; min-height: 100cqh`), place
+    it at `left: 50%; top: 50%`, and set
+    `translate: calc(-1 * clamp(50cqw, var(--fx), 100% - 50cqw)) calc(-1 * clamp(50cqh, var(--fy), 100% - 50cqh))`.
     `--fx` and `--fy` are the focus point in percent of the photo; `100%` in a translate is the
-    photo's own size.
+    photo's own size. Without cover size the clamp's minimum passes its maximum, and an edge shows.
 15. A zoom that must keep a block of content in view: compute it from the real window in script,
     and again on resize. A fixed factor, or steps by aspect ratio, breaks on another window shape.
-    Example: `zoom = min(maxZoom, 0.85 * innerHeight / (blockFraction * photoHeight))`, with
-    `photoHeight = max(width / photoAspect, innerHeight)`.
+    Example: `zoom = clamp(1, 0.85 * innerHeight / (blockFraction * photoHeight), maxZoom)`, with
+    `photoHeight = max(innerWidth / photoAspect, innerHeight)` and `blockFraction` the height of
+    the block as a fraction of the photo's height. A zoom below 1 would show the photo edge.
 16. Words on a busy part of a photo get a one-sided shade (not R21, see there), or the panel of
     section 3 item 4; never a text box with a border. Measure F1 on the real photo behind them.
 17. Text sized only in container units ignores browser zoom. Give small text a floor, for example
