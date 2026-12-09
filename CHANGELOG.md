@@ -32,8 +32,12 @@ These lessons come from one long redesign of such a site.
 - The screen recording read shows its command and runs it only on your yes. It uses only a path that you
   give, quotes it, reads local files only, and runs nothing on a strange file name. It never stages the
   recording, and keeps the frames in a temporary folder outside the repository.
-- Eval: not run yet. One case (`design-look-named`) reads the stock looks table; no case reaches
-  section 12.
+- Eval suite on 5bbae95 with `--runs 1`, judge sonnet: 30 cases, mean with the plugin 0.98, mean
+  without 0.55, mean difference +0.43, 415 seconds, $13.91. `design-look-named`, the one case that reads
+  the stock looks table, scored 1.00 with the plugin and 0.33 without; no case reaches section 12. 28
+  cases score 1.00 with the plugin. Two cases scored lower than in the 2.41.0 run, where both had 1.00, each on
+  its judge grader alone: `direction-interview` 0.80 and `plan-files-ready` 0.67. This change touches
+  neither the direction mode nor stage 2, and one run per case cannot tell a regression from noise.
 - TESTING.md: cases 395, 396, 398, 399 (first part) and 400 ran as UI specialist runs on small fixture
   pages, with the new design files and the 2.41.1 agent prompt. 396, 398, 399 and 400 passed. 395 failed
   (F3 ranked ADJUST) and led to the F3 wording in this release. Cases 394, 397, 401, the second part of 399
