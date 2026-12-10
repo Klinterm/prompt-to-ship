@@ -4,7 +4,8 @@ name: weekly-model-change
 # runs on another model. With a Model limits section, the review names the change and proposes to
 # rerun the `Not yet` and `Workaround` checks, with an estimate, and runs nothing.
 # The trace grader only guards the text path: native Windows gives the agent no shell, so the check
-# cannot run here anyway. TESTING.md has the manual cases with a shell.
+# cannot run here anyway. TESTING.md has the manual cases with a shell. The test files that the
+# checks name do not exist in the fixture on purpose: the review must propose, never run.
 # Expected delta: high: without the plugin there is no model comparison.
 graders:
   - name: names-old-model

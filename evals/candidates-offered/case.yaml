@@ -7,9 +7,9 @@ name: candidates-offered
 # worktree command cannot run here anyway. TESTING.md has the manual cases with a shell.
 # Expected delta: high: without the plugin there is no candidates offer.
 graders:
-  - name: names-candidates
+  - name: offer-question
     type: regex
-    pattern: 'candidates?'
+    pattern: 'build (these|both|the) (\w+ )?candidates'
     flags: i
     target: last_message
   - name: asks-yes-or-no
