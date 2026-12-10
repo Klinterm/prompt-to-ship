@@ -107,9 +107,10 @@ Write `.claude/orchestration/reviews/REVIEW-<YYYYMMDD>.md`. Reports stay local: 
 - Drift: the architect's lines from step 8d, or "No drift found".
 - Model limits: from step 8e, the model change first, then the proposed reruns with the estimate;
   or its one line. When the lead shows the report with proposed reruns, it asks in the chat: "Run
-  these checks again now, yes or no?" A yes starts a normal task from stage 0 for those reruns: only
-  the `check:` commands of a confirmed PROJECT.md, each shown again, with the mail signal check of
-  stage 4; a workaround is taken out only on a topic branch, and its removal is a normal change.
+  these checks again now, yes or no?" A yes starts a normal task from stage 0 for those reruns. It
+  runs only the `check:` commands of a confirmed PROJECT.md, shows each one again, and applies the
+  mail signal check of stage 4. A workaround is taken out only on a topic branch, and deleting it
+  is a normal change.
 - Waiting change requests and CI. With no host, list them under "Not checked".
 - Rejected.
 - Proposals for the pipeline.

@@ -67,7 +67,8 @@ go away. See [Autonomy](#autonomy).
    depends on how each one feels in use. When you say you cannot choose, Claude can offer to
    build two or three **candidates** at the same time, each by its own agent in a separate
    working copy next to your project. You get an estimate first, and nothing starts without
-   your yes. Candidates are never pushed, merged or reviewed. You try them, pick one, and the
+   your yes. Candidates are never merged or reviewed, and Claude checks afterwards that none was
+   pushed. You try them, pick one, and the
    rest is removed. The pick then goes through the normal steps.
 3. **Build.** Claude works on its own branch. A branch is a separate copy of the code where work
    happens before it joins the main code. Claude writes a failing test first when it can.

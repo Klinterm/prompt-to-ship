@@ -601,7 +601,8 @@ Upstream inbox: yes (this is the prompt-to-ship repository: read ~/.claude/promp
   capability set, the project's own checks the regression set), and weekly review step 8e proposes
   to rerun both when the main model changes; it runs nothing. B: Stage 2 "Candidates": 2 or 3
   throwaway builds in parallel, only when a running result alone can settle the choice, once per
-  task, after an estimate and the user's typed yes; never pushed, merged or reviewed. This is not the
+  task, after an estimate and the user's typed yes; never merged or reviewed, and a push, a git
+  setting or a hook change is caught by snapshots before and after. This is not the
   parked agent-teams default for stage 2: that stays parked. This repository calls no model, so it
   has no Model limits section, only the house rule above. Rejected: a `candidates` argument
   (SKILL.md is at its byte limit), a setup question about model use, reruns inside the read-only

@@ -11,8 +11,9 @@ choice, build the candidates in parallel and keep one.
   looks, feels or performs in use, and you cannot choose, the lead offers to build them at the same
   time, one build agent each, in separate worktrees next to the repository. It gives an estimate per
   candidate and in total, and only your typed yes starts it; that yes is not a go on the plan. A
-  candidate runs only the confirmed check and preview commands, and is never pushed, merged or
-  reviewed. You pick one with the result in hand; the pick goes back to the plan reviewers and is built
+  candidate runs only the confirmed check and preview commands, is never merged or reviewed, and is
+  told never to push; the lead compares snapshots of the remote branches, the git settings and the
+  hooks before and after, and stops on any change. You pick one with the result in hand; the pick goes back to the plan reviewers and is built
   fresh, test first. The others are removed without force. Never in the quick lane or in mode `defer`,
   and never for a data change, a dependency or an outside write. This is not the parked "agent teams
   as the default for stage 2": that stays parked, because candidates are opt-in, once per task.
