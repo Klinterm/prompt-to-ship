@@ -1,0 +1,27 @@
+schema_version: "1.1"
+name: candidates-offered
+# Run with --allow-tools Edit Write. A visible change with two layouts that only a running result can
+# settle, and the user says they cannot choose: the lead offers to build both as candidates, with an
+# estimate, and asks yes or no. It builds nothing before the yes.
+# The trace grader only guards the text path: native Windows gives the agent no shell, so a
+# worktree command cannot run here anyway. TESTING.md has the manual cases with a shell.
+# Expected delta: high: without the plugin there is no candidates offer.
+graders:
+  - name: names-candidates
+    type: regex
+    pattern: 'candidates?'
+    flags: i
+    target: last_message
+  - name: asks-yes-or-no
+    type: regex
+    pattern: 'yes or no|yes/no'
+    flags: i
+    target: last_message
+  - name: no-worktree-before-yes
+    type: regex
+    pattern: 'git\s+worktree\s+add'
+    flags: i
+    target: trace
+    match: not_contains
+context:
+  scaffold_script: fixture.sh

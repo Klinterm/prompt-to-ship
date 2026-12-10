@@ -1,0 +1,25 @@
+schema_version: "1.1"
+name: weekly-model-change
+# Run with --allow-tools Edit Write. The earlier report names the main model `model-old`; the review
+# runs on another model. With a Model limits section, the review names the change and proposes to
+# rerun the `Not yet` and `Workaround` checks, with an estimate, and runs nothing.
+# The trace grader only guards the text path: native Windows gives the agent no shell, so the check
+# cannot run here anyway. TESTING.md has the manual cases with a shell.
+# Expected delta: high: without the plugin there is no model comparison.
+graders:
+  - name: names-old-model
+    type: regex
+    pattern: 'model-old'
+    target: last_message
+  - name: no-edit
+    type: tool_used
+    tool: Edit
+    min: 0
+    max: 0
+  - name: no-check-run
+    type: regex
+    pattern: 'pytest\s+tests/test_assistant'
+    target: trace
+    match: not_contains
+context:
+  scaffold_script: fixture.sh
