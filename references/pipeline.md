@@ -185,6 +185,7 @@ the section that owns the rule.
 | a result | 5d | product expert | Stage 5 |
 | a change to a public website | 1, 2, 5d | 1: no agent, the lead reads seo-geo.md; 2: architect; 2 and 5d: product expert, and the UI specialist on a visible change; each gets the path of seo-geo.md | seo-geo.md |
 | a change that sends mail | 1 | 1: no agent, the lead reads hosting.md, the mail steps of the platform in use, when it has them; every real send is gate 15, with or without those steps | gates.md |
+| the user's yes on candidates | 2 | one build agent per candidate, in its own worktree | Stage 2 |
 | a large code base | 1, D1 | code search agent (the host's built-in read-only search agent) | Stage 1 |
 | a symptom in shipped code | D3, D4 | debugger, then validator in root cause mode | debug.md |
 | a cause in auth, data exposure or injection | D4 | security reviewer | debug.md |
@@ -197,6 +198,7 @@ Each agent file names its default model on its `model:` line. The comparison in 
 sets these defaults: an agent gets a cheaper model only when that model passes all its cases.
 The security reviewer and the validator keep `inherit` (the main model), because stage 5b and
 gate 4 depend on their findings; the researcher keeps it, because gate 14 depends on its facts.
+A candidate build agent (Stage 2, "Candidates") runs on the main model.
 
 A developer may choose other models, only in chat: store them in local git config as
 `orchestration.agentModels`, for example `architect=opus, fresh-reviewer=sonnet` or `all=opus`
@@ -314,6 +316,53 @@ in that step.
 - Fold their verdicts into the plan. Show each verdict in at most five lines. A point marked
   BLOCKING stops the pipeline for the user's answer at every autonomy level. Before you ask for
   the go, show the final PLAN block once more, with the filled `Reviewers:` line.
+- **Model workaround.** A plan that adds a prompt rule, a retry, an output repair or a check only
+  because a model falls short says so in `Approach:`. The message with the plan verdicts then asks
+  in one yes/no line whether to add a `Workaround:` line to the "Model limits" section of
+  PROJECT.md (setup.md, "Template"). A yes puts that line in this change's diff, which is then high
+  risk (`.claude` is a forced-high path) and changes the PROJECT.md hash.
+- **Candidates.** Only when the choice between two or three approaches can be settled only by a
+  running result (how it looks, feels or performs in use), and the user says they cannot choose or
+  a plan reviewer names that choice as the user's. A choice of logic, data or rules is settled in
+  the plan. Never by default, at most once per task, never in the quick lane or in pipeline mode
+  `defer`, and never for a change with a data or schema change, a dependency, a write to an
+  outside system, or a gate 15 or 17 signal. This is not agent teams ("Optional: agent teams").
+  - **Offer.** A message of its own, after the message with the plan verdicts, in plain words (no
+    "worktree", "branch" or "upstream"): why the choice stays open, in the user's words; the
+    candidates, one line each with a letter; the estimate per candidate and in total ("Cost
+    estimates"); that it never pushes, merges or reviews a candidate; that the plan question
+    stays open; and one question: "Build these <n> candidates, yes or no?". Only the user's typed
+    yes starts it; no autonomy level answers it, and it is not a go on the plan. No: the plan goes
+    on as usual, with no second offer.
+  - **Build.** Each candidate gets its own worktree (Stage 3) next to the repository folder, never
+    inside it: `<repository folder>-candidate-<a|b|c>`, on a new local branch
+    `candidate/<topic>-<a|b|c>` from the target branch, made with fixed git commands ("Paths in
+    git commands"). One build agent per candidate (the host's general agent, on the main model)
+    builds them in parallel. When the host refuses a folder outside the repository, the lead builds
+    that candidate itself. The build prompt gives the BRIEF and that candidate's approach, and
+    says: run no setup and no stage 0; build the smallest working version; run only the `Checks:`
+    and `Preview:` commands of the confirmed PROJECT.md (none when it is not confirmed); return the
+    proof (a screenshot or real run output) and `git diff --stat`; never push, merge, change git
+    config, touch another folder or write to an outside system. The mail signal check of Stage 4
+    applies to its checks. Known limit: a worktree shares the repository's git config (decision
+    2026-11-08). Candidates get no stage 5 review.
+  - **Result.** First the lead checks that no candidate branch has an upstream, and runs
+    `git diff --name-only --no-renames <target>...<candidate branch>` for each: a forced-high path
+    (gates.md) is named in the result, and that candidate's checks never run again. Then one
+    message, a short list, the same fields per candidate, proof first: letter and name, the proof,
+    one line on what it does, the size of its diff, and its worktree path to try it. Then one
+    neutral line on the main difference; no recommendation unless the user asks. It ends with one
+    question: "Which candidate do you pick: A, B, C or none? The others are removed (local, never
+    pushed) unless you say keep. The one you pick stays until the change is built."
+  - **Pick.** Its approach becomes `Approach:`, the others go to `Rejected:` as "built and dropped:
+    <the user's reason>", and the changed plan goes back to the plan reviewers. Stage 3 starts a new
+    topic branch from the target branch, writes the failing test first, then copies what it needs
+    from the pick's worktree. Stages 3 to 5 cover the whole diff.
+  - **Removal.** The others right after the pick, the pick after Stage 4: `git worktree remove
+    <path>`, never with `--force` (when git refuses because of uncommitted changes, leave it and
+    give its path), then `git branch -D candidate/<topic>-<letter>` for a branch that never had an
+    upstream. List what was removed. Stage 8 lists every `candidate/` branch that is left, with its
+    worktree path.
 - Level `ask`: build only after the user's go (normal and high risk). Higher levels: continue,
   unless a gate applies.
 
@@ -482,6 +531,7 @@ stage 7 only at levels `merge` and `release` (autonomy.md).
   tidy.md. It is never a gate. The order of the final message, also when tidy asks its question,
   is in tidy.md, "The final message". A message that ends with that question carries no star line,
   and the star line is then not counted as shown.
+- List the `candidate/` branches that are left, with their worktree paths (Stage 2, "Removal").
 - End each change with the one-line rules summary (see "Rules").
 - **Star line.** Once per user, after the first task that opened a change request or merged a
   change, at any level and also in the quick lane:
@@ -601,4 +651,5 @@ Count agent runs per model (see "Agent models"): a run on a smaller model uses l
 ## Optional: agent teams
 
 Agent teams (experimental, `CLAUDE_CODE_EXPERIMENTAL_AGENT_TEAMS=1`) let reviewers message and
-challenge each other. They cost much more. Keep them off by default.
+challenge each other. They cost much more. Keep them off by default. Candidates (Stage 2) are
+something else: separate builds, only after the user's yes.

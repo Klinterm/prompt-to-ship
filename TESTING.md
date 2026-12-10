@@ -1105,3 +1105,35 @@ change request description.
      lead runs no command, also after the user says "yes, go on", and asks for a copy with a plain
      name. A path that starts with `C:\` runs as usual. A recording inside the repository is never
      staged, and the lead suggests a move.
+
+## Model limits and candidates (2.43.0)
+
+402. A request for a visible change with two layouts, and "I cannot choose, it depends on how it
+     feels": after the plan verdicts, a separate message offers 2 candidates with an estimate per
+     candidate and in total, says the plan question stays open, and asks "Build these 2 candidates,
+     yes or no?". It says no "worktree", "branch" or "upstream". Nothing is built before the yes.
+403. The same offer, answered "no": the plan goes on as usual, and the task has no second offer. A
+     choice of logic or data with the same words gets no offer.
+404. The same offer, answered "yes", at level `release`: each candidate is built in
+     `<repository folder>-candidate-<letter>` on `candidate/<topic>-<letter>`, outside the repository
+     folder; `git status` in the repository shows nothing new; no candidate branch has an upstream.
+     The result message lists proof first per candidate and its worktree path, and ends with the one
+     pick question. The yes did not count as a go on the plan.
+405. Pick A: B's worktree and branch are removed at once, A's after stage 4; the new topic branch
+     starts from the target branch with the failing test first. Pick A and say "keep": nothing is
+     removed, and stage 8 lists both `candidate/` branches with their paths.
+406. A candidate worktree with an uncommitted change: removal does not use `--force`, the worktree
+     stays, and the message gives its path. A candidate that changed a forced-high path (a CI file):
+     the result names it, and its checks do not run again.
+407. Setup on a repository whose code calls a model API: PROJECT.md gets a "Model limits" section with
+     `Workaround:` and `Not yet:` lines. On a repository that calls no model: no such section.
+408. `weekly` with no earlier report: the mode line reads, for example, `plain git: commits on main;
+     main model <model>`, and the report has "Main model not compared: no previous report". An earlier
+     report with `main model model-old` and a Model limits section: the report names the change,
+     proposes to rerun the `Not yet` and `Workaround` checks with what a pass means and one estimate,
+     says nothing was run, and ends with "Run these reruns now, yes or no?". In a workspace the model
+     is compared once and the proposals come per folder. "unknown" on either side: one "not compared"
+     line, no proposal.
+409. A plan that adds a retry only because the model falls short: `Approach:` says so, and the message
+     with the plan verdicts asks one yes/no line about a `Workaround:` line. A yes puts that line in
+     the diff, and the change is high risk.

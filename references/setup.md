@@ -345,6 +345,14 @@ rates, legal rules or standards. Otherwise:>
 - Trusted sources: <the publishers to search first, most trusted first>
 - Excluded sources: <publishers never to use, or "none">
 
+## Model limits
+<only when the code calls a language model (a model SDK or a model API address); otherwise leave
+this section out. A note, never a gate. The `Not yet` checks are the capability set: they may fail
+and never stop a change. The project's own checks are the regression set: they must pass on every
+model. The weekly review proposes to rerun both lists when the main model changes.>
+- Workaround: <path>: <what it works around> (check: <command or eval that fails without it>)
+- Not yet: <a task the model fails today> (check: <command or eval that shows it works>)
+
 ## House rules
 Autonomy limit: <ask | change-request | merge | release> (the team's maximum; each developer
 chooses up to this)

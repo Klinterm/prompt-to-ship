@@ -62,6 +62,13 @@ go away. See [Autonomy](#autonomy).
      it first gives a short layout brief, or reviews the design brief of the built-in design skill.
    - The **product expert** checks whether the change fits the product, its users and its
      business rules.
+
+   Sometimes only a working result can settle the choice, for example two layouts where it
+   depends on how each one feels in use. When you say you cannot choose, Claude can offer to
+   build two or three **candidates** at the same time, each by its own agent in a separate
+   working copy next to your project. You get an estimate first, and nothing starts without
+   your yes. Candidates are never pushed, merged or reviewed. You try them, pick one, and the
+   rest is removed. The pick then goes through the normal steps.
 3. **Build.** Claude works on its own branch. A branch is a separate copy of the code where work
    happens before it joins the main code. Claude writes a failing test first when it can.
 4. **Prove.** Claude runs the build and the tests and shows the real output. A claim without
@@ -112,6 +119,12 @@ keeps its view fresh.
 Once a week, the `weekly` command reviews the pull or merge requests of the last 7 days. It
 also checks whether your project file and business rules still match the code, and lists each
 place where they drift apart. It only reads and changes nothing.
+
+The weekly review also notes the model it runs on. When the model changed since the last review,
+and your project file has a "Model limits" section, it proposes to rerun two lists: the
+workarounds your code has only because a model fell short (a pass means the workaround can go),
+and the tasks the model could not do yet (a pass means it now can). It gives an estimate and runs
+nothing without your yes. Setup writes that section only when your code calls a language model.
 
 ## Outside facts
 
