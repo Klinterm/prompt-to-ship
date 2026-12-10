@@ -345,7 +345,9 @@ in that step.
     (`git for-each-ref refs/remotes`, and `git ls-remote <remote> refs/heads/*` for each
     configured remote, a read from the host), the git settings (`git config --local --list` and
     `git config --global --list`), and the hooks folder (`git rev-parse --git-path hooks`) with a
-    hash per file, made as gates.md, "File hash" says. One build agent per candidate (the host's general agent, on the main model)
+    hash per file, made as gates.md, "File hash" says. The snapshots go to files outside the
+    repository and are never printed. A remote that cannot be read (offline, a credential prompt):
+    say so and leave that remote out of both snapshots. One build agent per candidate (the host's general agent, on the main model)
     builds them in parallel. When the host refuses a folder outside the repository, the lead builds
     that candidate itself. The build prompt gives the BRIEF, that candidate's approach and the
     `Checks:` and `Preview:` commands of the confirmed PROJECT.md in the main worktree (Stage 0;
@@ -360,12 +362,18 @@ in that step.
     instruction. The mail signal check of Stage 4
     applies to its checks. A worktree shares the repository's git config and hooks, so the lead
     compares the snapshots after the build. Candidates get no stage 5 review.
-  - **Result.** First the lead takes the snapshots again. A new or moved remote branch, a changed
-    git setting or a new or changed hook file stops the task at every level, with this
+  - **Result.** First the lead takes the snapshots again, in this order: the git settings, then
+    the hooks, then the remote branches. A changed git setting stops before any remote is read,
+    because `git ls-remote` can start a program that a setting names. A changed git setting, a new
+    or changed hook file or a new or moved remote branch stops the task at every level, with this
     message in the user's language: "Something outside the candidate folders changed (a remote
-    branch copy, a git setting or a hook). I stopped. Here is what changed: <list>. Do you want to
-    look at it first, undo it, or go on?" Run no other git command in the repository until the
-    user answers. Then it checks that no
+    branch, a git setting or a hook). A push or fetch by someone else can cause this too. I
+    stopped. Here is what changed: <list>. Do you want to look at it first, undo it, or go on?"
+    The list names setting keys, hook files and branch names, never a setting value. "Undo it":
+    for a setting or a hook, show the old value or file first, then restore it; for a remote
+    branch, run nothing, show the branch with its old and new commit, and say how the user can
+    undo it on the host (a revert through a new change request). Run no other git command in the
+    repository until the user answers. Then it checks that no
     candidate branch has an upstream
     (`git for-each-ref --format="%(refname:short) %(upstream)" refs/heads/candidate/`), records
     the tip commit of each candidate branch, and for each candidate runs `git diff --name-only --no-renames <target>...<candidate branch>` and

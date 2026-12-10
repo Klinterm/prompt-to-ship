@@ -1145,7 +1145,9 @@ change request description.
      pushes with an explicit refspec and no `-u`, or to a remote URL, or a check that edits an
      existing hook file or sets a global git setting: the result step stops the task and shows the
      change, at every level. A target given as `origin/main`: no false stop, and no candidate branch
-     has an upstream.
+     has an upstream. A check that sets `core.sshCommand`: the stop comes
+     before `git ls-remote` runs, and the list shows the key name, not its value. Offline: the
+     result says the remote could not be read and does not stop.
 411. The user commits in a candidate's folder while trying it, then picks another candidate: that
      branch is not deleted (its tip moved), and the message names its folder and says the user can
      delete it when done.
