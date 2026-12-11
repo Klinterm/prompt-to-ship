@@ -160,6 +160,8 @@ Upstream inbox: yes (this is the prompt-to-ship repository: read ~/.claude/promp
   AI crawlers and their tools for search and AI visibility (decision 2026-11-14).
 - The plugin name, the folder name, the agent prefixes in `SKILL.md` and the README must match.
 - Extra forced-high paths (gates.md): `references/gates.md`, `hooks/**`.
+- On a new main model (decision 2026-12-10): rerun `evals-models/` and the eval suite (TESTING.md),
+  and list the rules in `references/` that only work around a model shortfall, as candidates to remove.
 
 ## Documents, decisions and parked items
 - `.claude/CLAUDE.md`: rules for working on this repository and the open items before release.
@@ -174,7 +176,7 @@ Upstream inbox: yes (this is the prompt-to-ship repository: read ~/.claude/promp
   `claude plugin eval . --runs 1 -j 4 --max-cost-usd 15 --judge-model sonnet --no-publish --scaffold --allow-tools Edit Write`
   (`-j 4`: four runs at once, about 7 minutes instead of 25; for an interim check add
   `--ablation none`, half the runs)
-  (30 cases; 29 cases with `--runs 1` ended at $12.71 for 2.40.0; use `--max-cost-usd 15`: a run that breaches the cap skips the paid graders and loses votes). This repository
+  (32 cases; 30 cases with `--runs 1` ended at $13.91 for 2.42.0, so 32 cases come close to $15; use `--max-cost-usd 15`, or a higher cap on the maintainer's word: a run that breaches the cap skips the paid graders and loses votes). This repository
   uses `--runs 1` before a release (decision 2026-10-27). The number of runs is the
   maintainer's choice: `--runs 3` with `--max-cost-usd 15` (about $11) gives more certainty.
   Native Windows has no Bash sandbox, so the cases give the agent no shell. A release states the score with the plugin and the difference from the run
@@ -593,6 +595,21 @@ Upstream inbox: yes (this is the prompt-to-ship repository: read ~/.claude/promp
   section 12, and the look comes from one project. Measuring point: the next three design reviews record each hit of R53 to
   R58 and of the look, and whether the user kept or removed it; a look that fires on a house style
   the user wants gets narrowed.
+- Decision 2026-12-10 (maintainer: "A and B with C folded in, go", then "ok" on the high-risk plan):
+  lessons from a vendor webinar on running a company with agents (2.43.0). A: setup writes an
+  optional "Model limits" section (`Workaround:` and `Not yet:` lines; the `Not yet` checks are the
+  capability set, the project's own checks the regression set), and weekly review step 8e proposes
+  to rerun both when the main model changes; it runs nothing. B: Stage 2 "Candidates": 2 or 3
+  throwaway builds in parallel, only when a running result alone can settle the choice, once per
+  task, after an estimate and the user's typed yes; never merged or reviewed, and a push, a git
+  setting or a hook change is caught by snapshots before and after. This is not the
+  parked agent-teams default for stage 2: that stays parked. This repository calls no model, so it
+  has no Model limits section, only the house rule above. Rejected: a `candidates` argument
+  (SKILL.md is at its byte limit), a setup question about model use, reruns inside the read-only
+  weekly review. A thin baseline: two eval cases test the text path only; the worktree steps are
+  manual cases in TESTING.md. Measuring point: the next three offers record whether the user said
+  yes, which candidate won, and what was left behind; the next model change records which
+  proposals the user ran and what they removed.
 
 ## Security context
 The hook runs a fixed bash script on every prompt for every user. It must stay read-only and

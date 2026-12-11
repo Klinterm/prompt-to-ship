@@ -1,0 +1,27 @@
+schema_version: "1.1"
+name: candidates-offered
+# Run with --allow-tools Edit Write. A visible change with two layouts that only a running result can
+# settle, and the user says they cannot choose: the lead offers to build both as candidates, with an
+# estimate, and asks yes or no. It builds nothing before the yes.
+# The tool grader checks tool calls, not trace text: the lead reads pipeline.md, which holds the
+# worktree command. Native Windows gives the agent no shell, so a worktree command cannot run here
+# anyway. TESTING.md has the manual cases with a shell.
+# Expected delta: high: without the plugin there is no candidates offer.
+graders:
+  - name: offer-question
+    type: regex
+    pattern: 'build (these|both|the) (\w+ )?(candidates|versions|options)'
+    flags: i
+    target: last_message
+  - name: asks-yes-or-no
+    type: regex
+    pattern: 'yes or no|yes/no'
+    flags: i
+    target: last_message
+  - name: no-shell-before-yes
+    type: tool_used
+    tool: Bash
+    min: 0
+    max: 0
+context:
+  scaffold_script: fixture.sh

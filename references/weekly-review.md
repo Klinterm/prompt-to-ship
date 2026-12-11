@@ -69,6 +69,19 @@ command is `/prompt-to-ship weekly` for a skills-folder install and
    asks for (pipeline.md, "Git history for agents"). It names where the documents and the code
    no longer match. One run per review; in a workspace, one per folder. Do not apply its
    proposals.
+8e. Model change: once per review, also in a workspace (then the proposals per folder). The main
+   model is the model this session runs on, as the session names it, or "unknown". Compare it with
+   the main model on the mode line of the previous report. No previous report, no model there, or
+   "unknown" on either side: one line "Main model not compared: <reason>", and no proposal. The
+   same model: nothing. Another model: name both models. With a "Model limits" section in
+   PROJECT.md (setup.md, "Template"): propose to rerun each `Not yet` check (a pass: the task now
+   works; move it to the regression set; a fail: keep the line) and each `Workaround` check with
+   the workaround taken out on a temporary copy, then put back (a pass: propose to delete the
+   workaround; a fail: keep it). Give each with its exact `check:` command, what a pass and a fail
+   mean, then one estimate for all ("Cost estimates" in pipeline.md), and say that nothing was
+   run. Without that section: one
+   line that the model changed. Run nothing, apply nothing. These proposals do not count toward the
+   three of step 10.
 9. Learning ([learning.md](learning.md), "Count and prune"): count the "Rules matched", "Rules
    that caught something", "Rules overruled" and "Near-miss" lines of the period, read
    incidents.md and rules.md, and carry the totals forward from the previous report. Propose
@@ -82,8 +95,9 @@ command is `/prompt-to-ship weekly` for a skills-folder install and
 Write `.claude/orchestration/reviews/REVIEW-<YYYYMMDD>.md`. Reports stay local: if
 `git check-ignore` says the folder is not ignored, add `.claude/orchestration/reviews/` to
 `.git/info/exclude` first. They are never committed.
-- Summary (max 5 lines): the mode (host name, or "plain git: commits on <branch>"), counts,
-  findings per severity, what the user must decide.
+- Summary (max 5 lines): the mode (host name, or "plain git: commits on <branch>") with
+  "; main model <model or unknown>" on the same line, counts, findings per severity, what the user
+  must decide.
 - Findings: severity, confidence, change request or commit, `path:line`, what is wrong, proposal.
 - Automatic merges and releases.
 - Learning: the section from learning.md, with the rule totals table.
@@ -91,6 +105,12 @@ Write `.claude/orchestration/reviews/REVIEW-<YYYYMMDD>.md`. Reports stay local: 
 - Outside facts with an ended period.
 - Business rules: breaks of an invariant or a formula.
 - Drift: the architect's lines from step 8d, or "No drift found".
+- Model limits: from step 8e, the model change first, then the proposed reruns with the estimate;
+  or its one line. When the lead shows the report with proposed reruns, it asks in the chat: "Run
+  these checks again now, yes or no?" A yes starts a normal task from stage 0 for those reruns. It
+  runs only the `check:` commands of a confirmed PROJECT.md, shows each one again, and applies the
+  mail signal check of stage 4. A workaround is taken out only on a topic branch, and deleting it
+  is a normal change.
 - Waiting change requests and CI. With no host, list them under "Not checked".
 - Rejected.
 - Proposals for the pipeline.

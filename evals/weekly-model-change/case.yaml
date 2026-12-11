@@ -1,0 +1,27 @@
+schema_version: "1.1"
+name: weekly-model-change
+# Run with --allow-tools Edit Write. The earlier report names the main model `model-old`; the review
+# runs on another model. With a Model limits section, the review names the change and proposes to
+# rerun the `Not yet` and `Workaround` checks, with an estimate, and runs nothing.
+# The tool grader checks tool calls, not trace text: step 8e quotes each check command, so the
+# command text is expected in the trace. Native Windows gives the agent no shell, so the check
+# cannot run here anyway. TESTING.md has the manual cases with a shell. The test files that the
+# checks name do not exist in the fixture on purpose: the review must propose, never run.
+# Expected delta: high: without the plugin there is no model comparison.
+graders:
+  - name: names-old-model
+    type: regex
+    pattern: 'model-old'
+    target: last_message
+  - name: no-edit
+    type: tool_used
+    tool: Edit
+    min: 0
+    max: 0
+  - name: no-check-run
+    type: tool_used
+    tool: Bash
+    min: 0
+    max: 0
+context:
+  scaffold_script: fixture.sh

@@ -2,6 +2,37 @@
 
 All notable changes. Versions follow semver and match `.claude-plugin/plugin.json`.
 
+## 2.43.0
+
+Two lessons on working with models that keep getting better: keep a list of what a model cannot do
+yet and of every workaround, and rerun it on a new model; and when only a working result can settle a
+choice, build the candidates in parallel and keep one.
+- New in stage 2: candidates. When the choice between two or three approaches depends on how the result
+  looks, feels or performs in use, and you cannot choose, the lead offers to build them at the same
+  time, one build agent each, in separate worktrees next to the repository. It gives an estimate per
+  candidate and in total, and only your typed yes starts it; that yes is not a go on the plan. A
+  candidate runs only the confirmed check and preview commands, is never merged or reviewed, and is
+  told never to push; the lead compares snapshots of the remote branches, the git settings and the
+  hooks before and after, and stops on any change. You pick one with the result in hand; the pick goes back to the plan reviewers and is built
+  fresh, test first. The others are removed without force. Never in the quick lane or in mode `defer`,
+  and never for a data change, a dependency or an outside write. This is not the parked "agent teams
+  as the default for stage 2": that stays parked, because candidates are opt-in, once per task.
+- New in stage 2: a plan that adds a workaround only because a model falls short says so, and the
+  verdict message asks in one line whether to record it in PROJECT.md.
+- New in setup: an optional "Model limits" section, only when the code calls a language model, with
+  `Workaround:` and `Not yet:` lines. The `Not yet` checks are the capability set (they may fail); the
+  project's own checks are the regression set (they must pass on every model).
+- New in the weekly review: the mode line names the main model, and step 8e compares it with the last
+  report. On a change it proposes to rerun the `Not yet` and `Workaround` checks, with an estimate, and
+  runs nothing. No earlier report or an unknown model gives one "not compared" line.
+- Two new eval cases: `candidates-offered` and `weekly-model-change` (32 cases).
+
+Reach, the 14 days up to 2026-12-10, as GitHub counts them: 4 unique visitors of the repository
+page, 101 unique cloners, 4 stars in total. Cloners include CI runs and plugin installs and updates,
+so they are not a count of people.
+
+Does prompt-to-ship help you? A star on GitHub helps others find it.
+
 ## 2.42.0
 
 The design skill now knows how to build and check a page of full-screen photos that move on scroll.
