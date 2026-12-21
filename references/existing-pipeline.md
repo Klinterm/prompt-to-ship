@@ -40,12 +40,13 @@ to the whole team. I never edit CLAUDE.md or AGENTS.md.
    missing role: <roles>. Yours still run too. Extra cost: up to <n> reviewer runs per change.
    I do not show a BRIEF, ask for an autonomy level or open a change request.
 2. map: my pipeline runs, with the existing names, house rules and git flow.
-   A push straight to <target branch> needs autonomy level merge or higher.
+   A push straight to <target branch> needs autonomy level merge or higher, and your yes in
+   Claude Code each time.
 3. replace: my pipeline leads. I list the lines in CLAUDE.md that you must change yourself.
    Until you change them, two processes describe the same work.
 4. none: this is not a pipeline. Ignore it.
 
-I stop before a push to <target branch> unless the autonomy level you choose next allows it. In defer there is no autonomy level: I always ask.
+I stop before a push to <target branch> unless the autonomy level you choose next allows it. Also then, Claude Code asks for your yes before each direct push to it. In defer there is no autonomy level: I always ask.
 Reply 1, 2, 3 or 4. To correct a role, add it to your reply, for example "1, security-reviewer full".
 Change it later with the argument "setup", or tell me in chat.
 ```
@@ -214,7 +215,8 @@ existing pipeline's plan step, it still shows one line: `Research: <the question
      Never `--force`. If the host refuses the push for any reason (protection, or the target
      moved), stop. Do not rebase on your own: that changes the reviewed sha. If the target
      deploys on merge (gates.md, "Deploys on merge"), this push is a release: it needs level
-     `release`.
+     `release`. The guard hook asks the user before this push, at every level (gates.md, "The
+     guard hook"). A no, or no user to ask: go to step 6.
   6. Below the needed level: stop and give the user the push command.
   Report it in one line, as for a merge (autonomy.md).
 

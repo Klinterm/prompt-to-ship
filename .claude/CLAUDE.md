@@ -11,7 +11,8 @@ it is not shipped as part of the plugin root.
 - `.claude-plugin/plugin.json`: makes the folder a plugin, so `agents/` and `hooks/` load with it.
 - `agents/`: six read-only reviewer agents, a read-only researcher for outside facts and a
   read-only debugger for shipped code. Their names get the plugin name as prefix.
-- `hooks/`: a reminder on every prompt that stays silent outside opted-in repositories.
+- `hooks/`: a reminder on every prompt, and a guard before each git, gh and glab command (references/gates.md,
+  "The guard hook"). Both stay silent outside opted-in repositories.
 - `skills/design/`: the built-in design skill (`prompt-to-ship:design`). plugin.json lists
   `"skills": ["."]` so the root SKILL.md keeps loading.
 - `references/`: pipeline, gates, setup, workspace, existing pipeline, debug, checklist, code

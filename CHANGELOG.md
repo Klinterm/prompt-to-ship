@@ -2,6 +2,28 @@
 
 All notable changes. Versions follow semver and match `.claude-plugin/plugin.json`.
 
+## 2.44.0
+
+The fixed push and merge rules were only text, and a text is no guarantee. A small program now also
+checks the commands, just before they run.
+- New: the guard hook. In a repository where you set up prompt-to-ship, it reads each `git`, `gh` and
+  `glab` command that Claude Code wants to run, also those of subagents.
+  - It blocks: a force push without lease; any force push to a shared branch (`main`, `master` or a
+    target branch named in your project file); a push of every branch; a push that does not name the
+    remote and the branch; `gh pr merge --admin`; a `gh` or `glab` merge without the full commit sha.
+  - It asks you: a push to a shared branch, or deleting one, at every autonomy level.
+  - Claude reads the reason of a block and corrects its command, or stops and tells you why.
+- It is a safety net, not a lock: it checks how a command is written, not whether you said go. The
+  README ("The guard hook") and `references/gates.md` list what it does not see.
+- What changes for you:
+  - It also works after `no pipeline:`, and in the modes `defer` and `map`. A bare `git push` is now
+    blocked, and Claude writes the branch out. In mode `map`, a direct push to your main branch asks
+    you each time, so a run without a user stops there.
+  - To turn it off for yourself: `git config --global prompt-to-ship.guard false`.
+  - On Windows it adds about a tenth of a second to each `git`, `gh` and `glab` command, and less in
+    repositories without prompt-to-ship. Other commands do not start it.
+- New: `tests/guard-test.sh`, also run in CI, with four versions of awk and on macOS.
+
 ## 2.43.0
 
 Two lessons on working with models that keep getting better: keep a list of what a model cannot do

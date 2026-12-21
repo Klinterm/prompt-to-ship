@@ -530,6 +530,35 @@ Claude stores your level in the git config of your own copy of the repository
 raise your level. A team can set a maximum for everyone with "Autonomy limit" in its project
 file.
 
+### The guard hook
+
+Rules in a text are no guarantee. So a small program also reads each `git`, `gh` and `glab`
+command that Claude Code wants to run, just before it runs, in repositories where you set up
+prompt-to-ship. A shared branch is here `main`, `master` or a target branch named in your project
+file.
+
+| Command | What happens |
+|---|---|
+| A push to a shared branch, or deleting one | Claude Code asks you, at every level. Allow or refuse. |
+| A force push that can delete the work of others, or any force push to a shared branch | blocked |
+| A push of every branch at once, or one that does not name its branch | blocked |
+| A `gh` merge that skips the branch protection | blocked |
+| A `gh` or `glab` merge that does not name the exact commit | blocked, except in mode `defer` |
+| A push to another branch, a release tag, a merge that names the commit | runs as before |
+
+After a block, Claude reads the reason and corrects its command, or stops and tells you why.
+
+It is a safety net, not a lock. It checks how a command is written. It does not check whether you
+said go, whether the tests passed, or whether the named commit is the reviewed one. It does not
+know other long-lived branches, such as `production`. It does not see a command inside a script or
+an alias, other host tools, or what you type in your own terminal. When the hook does not answer in
+time, the command runs. In a run without a user, such as CI, a question counts as a refusal.
+
+It adds about a tenth of a second to each `git`, `gh` and `glab` command on Windows, and less in
+repositories without prompt-to-ship. To turn it off for yourself, run this in your own terminal:
+`git config --global prompt-to-ship.guard false`. To turn it on again:
+`git config --global --unset prompt-to-ship.guard`.
+
 ## Code hosts
 
 | Host | What works |
@@ -550,8 +579,9 @@ plain git and tells you how to sign in.
   You do not need a repository yet: Claude asks and sets it up in your project folder.
 - Optional: the command-line tool of your host, signed in. See [Code hosts](#code-hosts).
 - Windows: Git for Windows. Claude Code runs hooks in Git Bash. A hook is a small command that
-  Claude Code runs on each message. Without Git Bash the hook stays silent, and the skill still
-  works.
+  Claude Code runs by itself. prompt-to-ship has two: a reminder on each message, and a
+  [guard](#the-guard-hook) before each git, `gh` or `glab` command. Without Git Bash both do
+  nothing: the skill still works, but no push or merge is checked by a hook.
 
 ## Install
 
@@ -606,7 +636,7 @@ Type these in the Claude Code chat. With install way B (skills folder) the comma
 | `/prompt-to-ship <your request>` | `/prompt-to-ship:prompt-to-ship <your request>` | Runs the pipeline on your request. |
 
 After setup you do not need the command for a change. Ask in plain words, for example "Fix the
-date format on the invoice page". The hook reminds Claude to use the pipeline.
+date format on the invoice page". The reminder hook reminds Claude to use the pipeline.
 
 You can also say these things in the chat:
 
@@ -636,7 +666,7 @@ Commands for install, update and removal are in [Install](#install) and
    verdicts (the quick lane has no plan verdicts).
 5. Run `/prompt-to-ship weekly` once a week, or schedule it.
 
-In a repository without `.claude/orchestration/PROJECT.md`, the hook prints nothing.
+In a repository without `.claude/orchestration/PROJECT.md`, both hooks stay silent.
 
 ### Start from an idea
 
@@ -705,8 +735,10 @@ For `defer`, setup compares each of your review agents with the matching prompt-
 reviewer. It marks each role as full, partial or missing, and tells you why. You can correct
 this in your answer.
 
-Setup never edits CLAUDE.md. A push to your main branch waits for you. In `map`, `replace` and
-`none`, autonomy level `merge` or higher can allow it. In `defer`, Claude always asks. To change
+Setup never edits CLAUDE.md. A change reaches your main branch only on your word. In `map`,
+`replace` and `none`, autonomy level `merge` or higher can allow the merge. A direct push to that
+branch always gets a question from the [guard hook](#the-guard-hook), in every mode, so in `map` a
+run without a user stops there. In `defer`, Claude always asks. To change
 the mode later, run `/prompt-to-ship setup` again, or tell Claude in the chat. The full rules are
 in [references/existing-pipeline.md](references/existing-pipeline.md).
 
@@ -798,7 +830,8 @@ as plain Claude: no brief, no agents, no reviews. Only your own typed message co
 pasted text. A few safety rules still hold: no merge, no push to a shared branch and no write to
 production without your go, and no printed secrets. A team can turn the off switch off with
 `Off switch: no` in its project file. With the prefix, prompt-to-ship does not check your project file, so a local edit can change
-this line. Keep it in the shared project file.
+this line. Keep it in the shared project file. The [guard hook](#the-guard-hook) does not see the prefix, so it stays on.
+It has its own off switch, a personal git setting.
 
 ## Why it works this way
 
@@ -863,19 +896,20 @@ in this skill.
 ```
 prompt-to-ship/
   SKILL.md                         the main instructions
-  .claude-plugin/plugin.json       makes the folder a plugin, so agents and the hook load with it
+  .claude-plugin/plugin.json       makes the folder a plugin, so agents and the hooks load with it
   .claude-plugin/marketplace.json  lets you install this repository as a plugin
   agents/                          architect, ui-specialist, product-expert,
                                    fresh-reviewer, security-reviewer, validator, and the
                                    researcher for outside facts, debugger (all read-only)
-  hooks/                           a short reminder on each message, silent in other repositories
+  hooks/                           a short reminder on each message, and the guard before git, gh and
+                                   glab commands; both silent in other repositories
   references/                      pipeline, gates, setup, workspace, existing pipeline, debug, checklist,
                                    code hosts, autonomy, learning, security rules, weekly review,
                                    research (outside facts), design (house style), update, direction, ui,
                                    states, project map, hosting, diagrams, seo-geo (search and
                                    AI visibility), tidy (leftover chats)
   skills/design/                   the built-in design skill (/prompt-to-ship:design)
-  tests/                           the hook test and the structure test, also run in CI
+  tests/                           the hook tests and the structure test, also run in CI
   docs/                            the README diagrams, and the script that draws them
   evals/                           behaviour tests for maintainers (claude plugin eval); users do
                                    not need them
