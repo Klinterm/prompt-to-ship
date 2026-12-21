@@ -637,7 +637,7 @@ The guard hook (guard.sh, guard.awk) runs before each git, gh and glab command f
 the command text, which can hold text from anyone, and compares it with PROJECT.md as text. It must
 stay read-only and offline: it never runs or expands what it reads, and never opens a path from the
 command. It opens only PROJECT.md (in a linked worktree without it, that of the main worktree, found
-through the `.git` file, never on another computer) and the user's global git config. No path is an
+through the `.git` file, never through a network path) and the user's global git config. No path is an
 argument of awk, which reads `a=b` as a setting. It starts no program but one awk, never
 answers "allow", and always exits 0, because exit code 2 blocks the command. Its work must grow in
 step with the length of its input: a hook past its limit lets the command run. Branch names in its

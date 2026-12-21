@@ -20,15 +20,16 @@ checks the commands, just before they run.
   - It also works after `no pipeline:`, and in the modes `defer` and `map`. A bare `git push` is now
     blocked, and Claude writes the remote and the branch out. In mode `map`, a push straight to your
     main branch asks you each time, so a run without a user stops there.
-  - Check the release command in your project file. A push in it must name the remote and the branch or
-    tag, as fixed text or as a placeholder that Claude fills in (`git push origin vX.Y.Z`). At
-    `git push --follow-tags`, a variable (`"v$VERSION"`) or a forced tag (`-f`), Claude now stops and
-    shows you the command. Write it out, and confirm the project file again.
+  - Check the release command in your project file. A push in it needs the remote and the branch or
+    tag, as fixed text or as a placeholder that Claude fills in (`git push origin vX.Y.Z`). When it
+    has a bare `git push --follow-tags`, a variable (`"v$VERSION"`) or a forced tag (`-f`), Claude now
+    stops and shows you the command. Write the names out or remove the force, and confirm the project
+    file again.
   - The hook needs Claude Code 2.1.147 or newer. An older version can miss a push, or start the hook
     on every command.
   - To turn it off for yourself, in all your repositories, run
     `git config --global prompt-to-ship.guard false` in your own terminal. In a repository
-    where you set up prompt-to-ship, the hook stops Claude from doing that.
+    where you set up prompt-to-ship, the hook blocks that command when Claude runs it.
   - On Windows it adds about a tenth of a second to each `git`, `gh` and `glab` command, and less in
     repositories without prompt-to-ship.
 - New: `tests/guard-test.sh`, also run in CI, with four versions of awk and on macOS.

@@ -12,7 +12,8 @@ if [ ! -f "$f" ] && [ -f "$folder/.git" ]; then
     "gitdir: "*/.git/worktrees/*)
       line="${line#gitdir: }"
       case "$line" in
-        //*) exit 0 ;; # On another computer: the hook stays offline.
+        # A network path, or a form that git does not write: the hook stays offline.
+        //* | *\\*) exit 0 ;;
         /* | ?:*) ;;
         *) line="$folder/$line" ;;
       esac

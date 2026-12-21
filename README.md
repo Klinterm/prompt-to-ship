@@ -561,7 +561,7 @@ It adds about a tenth of a second to each `git`, `gh` and `glab` command on Wind
 repositories without prompt-to-ship. To turn it off for yourself, in all your repositories, run
 this in your own terminal: `git config --global prompt-to-ship.guard false`. To turn it on again:
 `git config --global --unset prompt-to-ship.guard`. In a repository where you set up
-prompt-to-ship, the hook stops Claude from turning it off.
+prompt-to-ship, the hook blocks the command that turns it off when Claude runs it.
 
 ## Code hosts
 

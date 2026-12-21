@@ -38,9 +38,9 @@ to the whole team. I never edit CLAUDE.md or AGENTS.md.
 
 1. defer (recommended): the existing pipeline leads. I add my reviewer for each partial or
    missing role: <roles>. Yours still run too. Extra cost: up to <n> reviewer runs per change.
-   I do not show a BRIEF, ask for an autonomy level or open a change request. A check
-   before each git command (the guard hook) works here too: it blocks some risky pushes and
-   merges, and asks for your yes before a push to <target branch>.
+   I do not show a BRIEF, ask for an autonomy level or open a change request.
+   A check before each `git`, `gh` and `glab` command (the guard hook) works here too: it blocks
+   some risky pushes and merges, and asks for your yes before a push to <target branch>.
 2. map: my pipeline runs, with the existing names, house rules and git flow.
    A push straight to <target branch> needs autonomy level merge or higher. The guard hook also
    asks for your yes each time.
@@ -54,7 +54,7 @@ Change it later with the argument "setup", or tell me in chat.
 ```
 
 When no role is partial or missing, option 1 reads instead:
-`1. defer: the existing pipeline leads. Your agents cover all six roles fully, so I add no reviewers here. A check before each git command (the guard hook) works here too: it blocks some risky pushes and merges, and asks for your yes before a push to <target branch>.`
+`1. defer: the existing pipeline leads. Your agents cover all six roles fully, so I add no reviewers here. A check before each `git`, `gh` and `glab` command (the guard hook) works here too: it blocks some risky pushes and merges, and asks for your yes before a push to <target branch>.`
 Then do not mark defer as recommended.
 
 Accept the number or the mode name in any language. Any other reply: ask once more. A second

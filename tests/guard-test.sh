@@ -48,8 +48,9 @@ mkdir -p "$tmp/linked" "$tmp/linked-relative" "$tmp/submodule"
 echo "gitdir: $tmp/main/.git/worktrees/linked" > "$tmp/linked/.git"
 echo "gitdir: ../main/.git/worktrees/linked-relative" > "$tmp/linked-relative/.git"
 echo "gitdir: ../main/.git/modules/submodule" > "$tmp/submodule/.git"
-# A path on another computer is never opened.
-mkdir -p "$tmp/network"
+# A network path is never opened. Windows also reads a backslash in one.
+mkdir -p "$tmp/network" "$tmp/backslash"
+printf 'gitdir: /\\%s/.git/worktrees/x\n' "$tmp/main" > "$tmp/backslash/.git"
 echo "gitdir: /$tmp/main/.git/worktrees/network" > "$tmp/network/.git"
 
 fails() { echo "FAIL [$awk_name] $1"; fail=1; }
@@ -93,6 +94,7 @@ pass|Bash|plain||git config --global prompt-to-ship.guard false
 pass|Bash|linked||git push origin feat/x
 pass|Bash|submodule||git push
 pass|Bash|network||git push
+pass|Bash|backslash||git push
 pass|Bash|main||git push -h
 pass|Bash|main||git log --grep=push origin/main
 pass|Bash|main||git stash push -m main
@@ -189,7 +191,7 @@ ask|Bash|defer|straight to the shared branch main|git push origin main
 ask|Bash|workspace|straight to the shared branch trunk|git push origin trunk
 ask|Bash|workspace|straight to the shared branch release/next|git push origin release/next
 deny|Bash|main|only the user changes|git config --global prompt-to-ship.guard false
-deny|Bash|main|only the user changes|((git config --global prompt-to-ship.guard false); true)
+deny|Bash|main|only the user changes|((git config --global prompt-to-ship.guard false); (true))
 deny|Bash|main|only the user changes|git config set --global Prompt-To-Ship.Guard off
 deny|Bash|linked|name the remote|git push
 deny|Bash|linked-relative|name the remote|git push
@@ -229,6 +231,7 @@ deny|Bash|main|add --match-head-commit|gh pr merge 12 --match-head-commit 0123ab
 deny|Bash|main|add --match-head-commit|gh pr -R o/r merge 5 --squash
 deny|Bash|main|add --sha|glab mr merge 12 --yes
 deny|Bash|main|add --sha|glab mr accept 12
+deny|Bash|main|add --sha|((glab mr accept 12); (true))
 deny|Bash|defer|--admin skips|gh pr merge 12 --admin
 deny|Bash|defer|plain force push|git push --force origin feat/x
 deny|PowerShell|main|plain force push|git push `\n --force origin feat/x
@@ -270,21 +273,28 @@ run_cases() {
 }
 
 # A very large PROJECT.md or command must not hold up the user's commands. The limit of the hook is 30 s.
+# awk turns the \n of a text into a line break; a real one in it stops the awk of macOS.
 repeat() { awk -v n="$1" -v text="$2" 'BEGIN { for (i = 0; i < n; i++) printf "%s", text }'; }
-{ echo "- Default target branch: develop"; repeat 400000 "| a | b | c | - Default target branch |
-"; } | project many-lines
+{ echo "- Default target branch: develop"; repeat 400000 '| a | b | c | - Default target branch |\n'; } | project many-lines
 { echo "- Default target branch: develop"; echo "## Repositories"; repeat 10000000 "|"; echo; } | project long-line
+wide=$(repeat 1990 "|")
+{ echo "- Default target branch: develop"; echo "## Repositories"; repeat 5000 "$wide\n"; } | project wide-table
+in_time() { # a case, as for check
+  SECONDS=0
+  check "$@"
+  [ "$SECONDS" -le 20 ] || fails "a large input took $SECONDS s: ${5:0:40}"
+}
 run_large() {
   n=0
-  SECONDS=0
-  check ask Bash many-lines "shared branch develop" "git push origin develop"
-  check ask Bash long-line "shared branch develop" "git push origin develop"
-  check pass Bash main "" "git commit -m \\\"$(repeat 60000 'a\\\\n')\\\" && git push origin feat/x"
-  check ask Bash main "shared branch main" "cat <<EOF\\n$(repeat 25000 'a\\n')EOF\\ngit push origin main"
-  check ask Bash main "shared branch main" "$(repeat 25000 '(')git push origin main"
+  [ "$(wc -l < "$tmp/many-lines/.claude/orchestration/PROJECT.md")" -gt 400000 ] || fails "the file with many lines is not there"
+  in_time ask Bash many-lines "shared branch develop" "git push origin develop"
+  in_time ask Bash long-line "shared branch develop" "git push origin develop"
+  in_time ask Bash wide-table "shared branch develop" "git push origin develop"
+  in_time pass Bash main "" "git commit -m \\\"$(repeat 60000 'a\\\\n')\\\" && git push origin feat/x"
+  in_time ask Bash main "shared branch main" "cat <<EOF\\n$(repeat 25000 'a\\n')EOF\\ngit push origin main"
+  in_time ask Bash main "shared branch main" "$(repeat 25000 '(')git push origin main"
   # Deeper than any real command: only the time counts here.
-  check pass Bash main "" "$(repeat 5000 '$(')git push origin main"
-  [ "$SECONDS" -le 60 ] || fails "six large inputs took $SECONDS s"
+  in_time pass Bash main "" "$(repeat 5000 '$(')git push origin main"
   echo "cases $n"
 }
 

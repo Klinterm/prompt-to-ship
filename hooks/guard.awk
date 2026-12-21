@@ -35,10 +35,12 @@ function project(text,    cells, cell, i) {
   if (text ~ /^Pipeline mode: defer[ \t]*$/) defer = 1
   if (match(text, /^[-* \t]*Default target branch:/)) share(substr(text, RSTART + RLENGTH))
   if (text ~ /^#/) { repos = (text ~ /^## Repositories[ \t]*$/); column = 0 }
-  if (repos && text ~ /^[ \t]*\|/) {
+  else if (repos && text ~ /^[ \t]*\|/) {
+    if (repos == 2 && !column) return
     cells = split(text, cell, "|")
-    if (column) { if (text !~ /^[-:| \t]*$/) share(cell[column]) }
+    if (repos == 2) { if (text !~ /^[-:| \t]*$/) share(cell[column]) }
     else for (i = 2; i < cells; i++) if (cell[i] ~ /^[ \t]*Target branch[ \t]*$/) column = i
+    repos = 2
   }
 }
 
@@ -157,7 +159,7 @@ function inner() {
 function arithmetic(    e) {
   if (depth >= 100) return 0
   e = index(substr(s, p), "))")
-  if (!e || tolower(substr(s, p, e)) ~ /push|merge|guard/) return 0
+  if (!e || tolower(substr(s, p, e)) ~ /push|merge|accept|guard/) return 0
   p += e + 1
   return 1
 }
