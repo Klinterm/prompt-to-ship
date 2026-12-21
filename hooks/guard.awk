@@ -1,28 +1,19 @@
-# The rules of the guard hook. guard.sh starts it with PROJECT.md and then the hook input. It prints
-# one JSON answer, deny or ask, or nothing. It never answers "allow", and it never runs or opens
-# what it reads: the command and PROJECT.md are only compared as text.
+# The rules of the guard hook. guard.sh starts it, with the hook input on standard input and the path
+# of PROJECT.md in GUARD_PROJECT. It prints one JSON answer, deny or ask, or nothing. It never answers
+# "allow". It opens only PROJECT.md, and it runs nothing: the command is only compared as text.
 # Works in every awk (gawk, mawk, the awk of macOS): no gensub, no {n} in a pattern.
 
-# PROJECT.md: the pipeline mode and the shared branches. In a workspace the branches are in the
-# column "Target branch" of the table under "Repositories".
-# A file far longer than a real one is cut off, so it cannot hold up the user's commands.
-FILENAME == ARGV[1] && FNR > 5000 { nextfile; next }
-FILENAME == ARGV[1] {
-  sub(/\r$/, "")
-  if ($0 ~ /^Pipeline mode: defer[ \t]*$/) defer = 1
-  if (match($0, /^[-* \t]*Default target branch:/)) share(substr($0, RSTART + RLENGTH))
-  if ($0 ~ /^#/) { repos = ($0 ~ /^## Repositories[ \t]*$/); column = 0 }
-  if (repos && $0 ~ /^[ \t]*\|/) {
-    cells = split($0, cell, "|")
-    if (column) { if ($0 !~ /^[-:| \t]*$/) share(cell[column]) }
-    else for (i = 2; i < cells; i++) if (cell[i] ~ /^[ \t]*Target branch[ \t]*$/) column = i
-  }
-  next
+# The path is not an argument of awk: awk reads an argument like a=b as a setting, not as a file. A
+# file or a line far longer than a real one is cut off, so it cannot hold up the user's commands.
+BEGIN {
+  file = ENVIRON["GUARD_PROJECT"]
+  while (++lines <= 5000 && (getline line < file) > 0) if (length(line) <= 2000) project(line)
+  shared["main"] = 1; shared["master"] = 1
 }
 { input = input (input == "" ? "" : "\n") $0 }
 
 END {
-  shared["main"] = 1; shared["master"] = 1
+  answer = ""; reason = ""
   if (length(input) > 400000) exit 0
   powershell = (input ~ /"tool_name"[ \t]*:[ \t]*"PowerShell"/)
   s = json_command(input)
@@ -32,9 +23,23 @@ END {
   p = 1
   while (p <= L) parse("")
   if (answer == "ask") reason = question()
-  if (answer != "")
+  if (answer == "deny" || answer == "ask")
     printf "{\"hookSpecificOutput\":{\"hookEventName\":\"PreToolUse\",\"permissionDecision\":\"%s\",\"permissionDecisionReason\":\"prompt-to-ship guard hook: %s\"}}\n", answer, reason
   exit 0
+}
+
+# One line of PROJECT.md: the pipeline mode and the shared branches. In a workspace the branches are
+# in the column "Target branch" of the table under "Repositories".
+function project(text,    cells, cell, i) {
+  sub(/\r$/, "", text)
+  if (text ~ /^Pipeline mode: defer[ \t]*$/) defer = 1
+  if (match(text, /^[-* \t]*Default target branch:/)) share(substr(text, RSTART + RLENGTH))
+  if (text ~ /^#/) { repos = (text ~ /^## Repositories[ \t]*$/); column = 0 }
+  if (repos && text ~ /^[ \t]*\|/) {
+    cells = split(text, cell, "|")
+    if (column) { if (text !~ /^[-:| \t]*$/) share(cell[column]) }
+    else for (i = 2; i < cells; i++) if (cell[i] ~ /^[ \t]*Target branch[ \t]*$/) column = i
+  }
 }
 
 # Add the first word of a PROJECT.md value to the shared branches.
@@ -91,7 +96,10 @@ function at(i) {
 
 # Read commands from position p up to the closing sign end (")", a backtick, or "" for the end of
 # the text), and check each one. A part that the shell fills in, such as a variable, becomes a "$".
+# Below 100 levels it does not go deeper, and the caller reads on.
 function parse(end,    w, n, cur, has, drop, c, d) {
+  if (depth >= 100) return
+  depth++
   n = 0; cur = ""; has = 0; drop = 0
   while (p <= L) {
     c = at(p); d = at(p + 1)
@@ -135,6 +143,7 @@ function parse(end,    w, n, cur, has, drop, c, d) {
   }
   if (has && !drop) w[++n] = cur
   check(w, n)
+  depth--
 }
 
 # At "$(": check the command inside.
@@ -144,10 +153,11 @@ function inner() {
 }
 
 # At the second "(" of "((": skip arithmetic, where << is no heredoc. Two subshells look the same, so
-# never skip a text with a push or a merge in it.
+# never skip a text with a word that check looks for.
 function arithmetic(    e) {
+  if (depth >= 100) return 0
   e = index(substr(s, p), "))")
-  if (!e || substr(s, p, e) ~ /push|merge/) return 0
+  if (!e || tolower(substr(s, p, e)) ~ /push|merge|guard/) return 0
   p += e + 1
   return 1
 }
@@ -248,9 +258,9 @@ function check_git(w, i, n) {
   while (i <= n && w[i] ~ /^-/) i += (w[i] ~ /^(-C|-c|--git-dir|--work-tree|--namespace|--config-env|--attr-source)$/) ? 2 : 1
   if (i > n) return
   if (w[i] == "push") check_push(w, i + 1, n)
-  # Reading the off switch or removing it is fine; the name with a value after it sets it.
+  # The off switch. Reading or removing it is fine; the name with a value after it sets it.
   else if (w[i] == "config")
-    for (i++; i < n; i++) if (tolower(w[i]) == "prompt-to-ship.guard") deny("only the user turns the guard hook off.")
+    for (i++; i < n; i++) if (tolower(w[i]) == "prompt-to-ship.guard") deny("only the user changes the setting of the guard hook.")
 }
 
 # Is a the option full, or the start of it? Git accepts a start of at least min characters.
@@ -352,5 +362,5 @@ function question(    q) {
   q = "if you allow this, "
   if (count["push"]) q = q "your commits go straight to the shared branch" many["push"] " " names["push"] ", without a change request. Others get them, and the change may go live. "
   if (count["delete"]) q = q (count["push"] ? "Also, " : "") "the shared branch" many["delete"] " " names["delete"] (count["delete"] > 1 ? " are" : " is") " deleted on the server, for everyone. "
-  return q "If you refuse, nothing in this command runs. Allow only if you " (count["delete"] ? "asked to delete it." : "want this now.")
+  return q "If you refuse, nothing in this command runs. Allow only if you want " (count["push"] + count["delete"] > 1 ? "all of this now." : "this now.")
 }

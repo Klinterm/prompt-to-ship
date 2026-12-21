@@ -9,7 +9,14 @@ if [ ! -f "$f" ] && [ -f "$folder/.git" ]; then
   IFS= read -r line < "$folder/.git"
   line="${line%$'\r'}"
   case "$line" in
-    "gitdir: "*/.git/worktrees/*) line="${line#gitdir: }"; f="${line%/.git/worktrees/*}/.claude/orchestration/PROJECT.md" ;;
+    "gitdir: "*/.git/worktrees/*)
+      line="${line#gitdir: }"
+      case "$line" in
+        //*) exit 0 ;; # On another computer: the hook stays offline.
+        /* | ?:*) ;;
+        *) line="$folder/$line" ;;
+      esac
+      f="${line%/.git/worktrees/*}/.claude/orchestration/PROJECT.md" ;;
   esac
 fi
 [ -f "$f" ] || exit 0
@@ -34,5 +41,5 @@ done
 
 # Always exit 0. Exit code 2 of a hook blocks the command, and a broken awk exits 2: then every git
 # command would stop. The answer is only in the output.
-LC_ALL=C awk -f "${CLAUDE_PLUGIN_ROOT}/hooks/guard.awk" "$f" - 2>/dev/null
+GUARD_PROJECT="$f" LC_ALL=C awk -f "${CLAUDE_PLUGIN_ROOT}/hooks/guard.awk" 2>/dev/null
 exit 0

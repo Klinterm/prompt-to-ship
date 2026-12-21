@@ -247,15 +247,15 @@ under the rules in this file, not a replacement.
 - **No go:** a command that passes the hook, or a yes on its question, passes no gate. Check the
   gates first.
 - **Off switch:** `git config --global prompt-to-ship.guard false`, only by the user, in their own
-  terminal. Never run it (the hook blocks it), never edit that file for it, and never propose it as
-  the way past a block.
+  terminal. Never run it, never edit that file for it, and never propose it as the way past a
+  block. In a repository with PROJECT.md the hook also blocks the command.
 - **Limits.** It checks the form of a command: not the go, the level, CI or the reviews, and not
   that the sha is the reviewed one. It does not check a rebase merge, an auto-merge, skip CI or an
   approval of your own change request. It does not know the other branches in "Branches and
   environments". It does not see an alias, a script, `sh -c`, a command inside a heredoc, another
   git command that pushes (`git subtree push`), `gh api`, another host tool, a connector, a program
   called by its full path, or a command over 60,000 characters. Without PROJECT.md in the working
-  copy (or, in a linked worktree, in the main one), without bash or awk, or when the hook takes longer
+  copy (or, in a linked worktree, in the main one on this computer), without bash or awk, or when the hook takes longer
   than its limit, the command runs. A repository whose settings the user trusted can switch hooks off.
 
 ## Every merge and release

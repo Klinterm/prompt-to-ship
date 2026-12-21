@@ -549,19 +549,19 @@ project file.
 After a block, Claude reads the reason and corrects its command, or stops and tells you why.
 
 It is a safety net, not a lock. It checks how a command is written. It does not check whether you
-said go, whether the tests passed, or whether the named commit is the reviewed one. It lets a
-rebase merge, an automatic merge and an approval of its own change request through: only the
+said go, whether the tests passed, or whether the named commit is the reviewed one. It does not
+stop a rebase merge, an automatic merge, or Claude approving its own change request: only the
 written rules forbid those. It does not know other long-lived branches, such as `production`. It
 does not see a command inside a script or an alias, a program called by its full path, a change
 through `gh api` or another host tool, or what you type in your own terminal. When the hook does
-not answer in time, or your working copy has no project file, the command runs. In a run without a
-user, such as CI, a question counts as a refusal.
+not answer in time, or finds no project file, the command runs. In a run without a user, such as
+CI, a question counts as a refusal.
 
 It adds about a tenth of a second to each `git`, `gh` and `glab` command on Windows, and less in
 repositories without prompt-to-ship. To turn it off for yourself, in all your repositories, run
 this in your own terminal: `git config --global prompt-to-ship.guard false`. To turn it on again:
-`git config --global --unset prompt-to-ship.guard`. The hook blocks the first command when Claude
-tries it.
+`git config --global --unset prompt-to-ship.guard`. In a repository where you set up
+prompt-to-ship, the hook stops Claude from turning it off.
 
 ## Code hosts
 

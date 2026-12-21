@@ -44,8 +44,13 @@ project workspace <<'P'
 P
 
 # A linked worktree without the file: git leaves out PROJECT.md there when it is excluded from git.
-mkdir -p "$tmp/linked"
+mkdir -p "$tmp/linked" "$tmp/linked-relative" "$tmp/submodule"
 echo "gitdir: $tmp/main/.git/worktrees/linked" > "$tmp/linked/.git"
+echo "gitdir: ../main/.git/worktrees/linked-relative" > "$tmp/linked-relative/.git"
+echo "gitdir: ../main/.git/modules/submodule" > "$tmp/submodule/.git"
+# A path on another computer is never opened.
+mkdir -p "$tmp/network"
+echo "gitdir: /$tmp/main/.git/worktrees/network" > "$tmp/network/.git"
 
 fails() { echo "FAIL [$awk_name] $1"; fail=1; }
 
@@ -86,6 +91,8 @@ pass|Bash|main||git config unset --global prompt-to-ship.guard
 pass|Bash|main||git config --global prompt-to-ship.versionCheck false
 pass|Bash|plain||git config --global prompt-to-ship.guard false
 pass|Bash|linked||git push origin feat/x
+pass|Bash|submodule||git push
+pass|Bash|network||git push
 pass|Bash|main||git push -h
 pass|Bash|main||git log --grep=push origin/main
 pass|Bash|main||git stash push -m main
@@ -168,6 +175,8 @@ ask|PowerShell|main|straight to the shared branch main|if ($x) {git push origin 
 ask|Bash|main|straight to the shared branch main|(( mask = 1<<2 ))\ngit push origin main
 ask|Bash|main|straight to the shared branch main|((cd a; git push origin main); true)
 ask|Bash|main|straight to the shared branch main|x=$((1<<2)); git push origin main
+ask|Bash|main|want all of this now|git push origin main :master
+ask|Bash|main|if you want this now|git push origin :main
 ask|Bash|main|branches main and master,|git push origin main master
 ask|Bash|main|master is deleted|git push origin main && git push origin --delete master
 ask|Bash|main|straight to the shared branch main|git push origin --delete master; git push origin main
@@ -179,9 +188,11 @@ ask|Bash|map|straight to the shared branch main|git push origin SHA:refs/heads/m
 ask|Bash|defer|straight to the shared branch main|git push origin main
 ask|Bash|workspace|straight to the shared branch trunk|git push origin trunk
 ask|Bash|workspace|straight to the shared branch release/next|git push origin release/next
-deny|Bash|main|only the user turns|git config --global prompt-to-ship.guard false
-deny|Bash|main|only the user turns|git config set --global Prompt-To-Ship.Guard off
+deny|Bash|main|only the user changes|git config --global prompt-to-ship.guard false
+deny|Bash|main|only the user changes|((git config --global prompt-to-ship.guard false); true)
+deny|Bash|main|only the user changes|git config set --global Prompt-To-Ship.Guard off
 deny|Bash|linked|name the remote|git push
+deny|Bash|linked-relative|name the remote|git push
 deny|Bash|main|name the remote|git push
 deny|Bash|main|name the remote|git push origin
 deny|Bash|main|name the remote|git push -u origin HEAD
@@ -243,17 +254,38 @@ run_part() {
   echo "cases $n"
 }
 
-# The cases in four parts at the same time: each case starts two programs, which is slow on Windows.
+# The cases in four parts and the large inputs, all at the same time: each case starts two programs,
+# which is slow on Windows.
 run_cases() {
   local part count
   for part in 0 1 2 3; do run_part "$part" > "$tmp/part-$part" 2>&1 & done
+  run_large > "$tmp/part-large" 2>&1 &
   wait
-  for part in 0 1 2 3; do
+  for part in 0 1 2 3 large; do
     grep -v '^cases ' "$tmp/part-$part" && fail=1
     count=$(sed -n 's/^cases \([0-9][0-9]*\)$/\1/p' "$tmp/part-$part")
     [ -n "$count" ] || fails "part $part of the cases did not finish"
     n=$((n + ${count:-0}))
   done
+}
+
+# A very large PROJECT.md or command must not hold up the user's commands. The limit of the hook is 30 s.
+repeat() { awk -v n="$1" -v text="$2" 'BEGIN { for (i = 0; i < n; i++) printf "%s", text }'; }
+{ echo "- Default target branch: develop"; repeat 400000 "| a | b | c | - Default target branch |
+"; } | project many-lines
+{ echo "- Default target branch: develop"; echo "## Repositories"; repeat 10000000 "|"; echo; } | project long-line
+run_large() {
+  n=0
+  SECONDS=0
+  check ask Bash many-lines "shared branch develop" "git push origin develop"
+  check ask Bash long-line "shared branch develop" "git push origin develop"
+  check pass Bash main "" "git commit -m \\\"$(repeat 60000 'a\\\\n')\\\" && git push origin feat/x"
+  check ask Bash main "shared branch main" "cat <<EOF\\n$(repeat 25000 'a\\n')EOF\\ngit push origin main"
+  check ask Bash main "shared branch main" "$(repeat 25000 '(')git push origin main"
+  # Deeper than any real command: only the time counts here.
+  check pass Bash main "" "$(repeat 5000 '$(')git push origin main"
+  [ "$SECONDS" -le 60 ] || fails "six large inputs took $SECONDS s"
+  echo "cases $n"
 }
 
 awk_name=awk
@@ -288,12 +320,16 @@ printf '#!/bin/sh\necho broken >&2\nexit 2\n' > "$tmp/broken/awk"
 chmod +x "$tmp/broken/awk"
 PATH="$tmp/broken:$PATH" check pass Bash main "" "git push origin main"
 
-# A very large PROJECT.md or command must not hold up the user's commands. The limit of the hook is 30 s.
-{ echo "- Default target branch: develop"; awk 'BEGIN { for (i = 0; i < 400000; i++) print "| a | b | c | - Default target branch |" }'; } | project large
-SECONDS=0
-check ask Bash large "straight to the shared branch develop" "git push origin develop"
-check pass Bash main "" "git commit -m \\\"$(awk 'BEGIN { for (i = 0; i < 60000; i++) printf "a\\\\n" }')\\\" && git push origin feat/x"
-[ "$SECONDS" -le 10 ] || fails "large input took $SECONDS s"
+# awk reads an argument like answer=x as a setting, not as a file. No folder name may reach the answer.
+mkdir -p "$tmp/setting"
+( cd "$tmp/setting" && echo "gitdir: answer=allow/.git/worktrees/x" > .git && mkdir -p "answer=allow/.claude/orchestration" &&
+  echo "Pipeline mode: none" > "answer=allow/.claude/orchestration/PROJECT.md" )
+n=$((n + 1))
+out=$(cd "$tmp/setting" && printf '{"tool_name":"Bash","tool_input":{"command":"git status"}}' | CLAUDE_PROJECT_DIR="$tmp/setting" "$BASH" "$root/hooks/guard.sh" 2>&1)
+[ -z "$out" ] || fails "a folder name reached the answer: $out"
+n=$((n + 1))
+out=$(cd "$tmp/setting" && printf '{"tool_name":"Bash","tool_input":{"command":"git push"}}' | CLAUDE_PROJECT_DIR="answer=allow" "$BASH" "$root/hooks/guard.sh" 2>&1)
+[[ "$out" == *'"permissionDecision":"deny"'* ]] || fails "a folder name like a setting: no block, got: $out"
 
 # Input that is no command: no answer.
 n=$((n + 1))

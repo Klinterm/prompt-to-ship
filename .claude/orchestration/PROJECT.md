@@ -628,7 +628,7 @@ Upstream inbox: yes (this is the prompt-to-ship repository: read ~/.claude/promp
   file with the user's go (Claude could write it). Measured with Claude Code 2.1.354 on Windows: a
   block holds in bypass mode, in subagents and in PowerShell; a question holds with an allow rule, in auto
   mode and in bypass mode; a hook past its limit lets the command run; the hook does not start for
-  `/usr/bin/git`. Of 239 real push and merge commands from earlier chats about this repository, 223 passed,
+  `/usr/bin/git`. Of 254 real push and merge commands from earlier chats about this repository, 238 passed,
   7 got a question (all pushes to main) and 9 a block (a variable instead of a sha or a tag). Measuring point: the next three releases
   record every false block and every false question that the maintainer saw.
 
@@ -637,7 +637,8 @@ The guard hook (guard.sh, guard.awk) runs before each git, gh and glab command f
 the command text, which can hold text from anyone, and compares it with PROJECT.md as text. It must
 stay read-only and offline: it never runs or expands what it reads, and never opens a path from the
 command. It opens only PROJECT.md (in a linked worktree without it, that of the main worktree, found
-through the `.git` file) and the user's global git config. It starts no program but one awk, never
+through the `.git` file, never on another computer) and the user's global git config. No path is an
+argument of awk, which reads `a=b` as a setting. It starts no program but one awk, never
 answers "allow", and always exits 0, because exit code 2 blocks the command. Its work must grow in
 step with the length of its input: a hook past its limit lets the command run. Branch names in its
 message are reduced to safe characters.
