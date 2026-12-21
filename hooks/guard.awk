@@ -5,6 +5,8 @@
 
 # PROJECT.md: the pipeline mode and the shared branches. In a workspace the branches are in the
 # column "Target branch" of the table under "Repositories".
+# A file far longer than a real one is cut off, so it cannot hold up the user's commands.
+FILENAME == ARGV[1] && FNR > 5000 { nextfile; next }
 FILENAME == ARGV[1] {
   sub(/\r$/, "")
   if ($0 ~ /^Pipeline mode: defer[ \t]*$/) defer = 1
@@ -21,6 +23,7 @@ FILENAME == ARGV[1] {
 
 END {
   shared["main"] = 1; shared["master"] = 1
+  if (length(input) > 400000) exit 0
   powershell = (input ~ /"tool_name"[ \t]*:[ \t]*"PowerShell"/)
   s = json_command(input)
   L = length(s)
@@ -28,8 +31,9 @@ END {
   if (L == 0 || L > 60000) exit 0
   p = 1
   while (p <= L) parse("")
+  if (answer == "ask") reason = question()
   if (answer != "")
-    printf "{\"hookSpecificOutput\":{\"hookEventName\":\"PreToolUse\",\"permissionDecision\":\"%s\",\"permissionDecisionReason\":\"%s\"}}\n", answer, reason
+    printf "{\"hookSpecificOutput\":{\"hookEventName\":\"PreToolUse\",\"permissionDecision\":\"%s\",\"permissionDecisionReason\":\"prompt-to-ship guard hook: %s\"}}\n", answer, reason
   exit 0
 }
 
@@ -41,24 +45,29 @@ function share(b) {
 }
 
 # The text of tool_input.command, with the JSON escapes undone. A key inside another text cannot
-# match: its quotes are escaped there.
-function json_command(j,    r, out, c) {
+# match: its quotes are escaped there. The text is cut at each backslash and read once, because
+# copying the rest at each escape takes a minute on a long text.
+function json_command(j,    r, cut, n, k, out, part, c, e) {
   if (!match(j, /"tool_input"[ \t]*:/)) return ""
   r = substr(j, RSTART + RLENGTH)
   if (!match(r, /"command"[ \t]*:[ \t]*"/)) return ""
-  r = substr(r, RSTART + RLENGTH)
-  out = ""
-  while (match(r, /["\\]/)) {
-    out = out substr(r, 1, RSTART - 1)
-    c = substr(r, RSTART, 1)
-    if (c == "\"") return out
-    c = substr(r, RSTART + 1, 1)
-    r = substr(r, RSTART + 2)
-    if (c == "n") out = out "\n"
-    else if (c == "t") out = out "\t"
-    else if (c == "r" || c == "b" || c == "f") out = out " "
-    else if (c == "u") { out = out unicode(substr(r, 1, 4)); r = substr(r, 5) }
-    else out = out c
+  n = split(substr(r, RSTART + RLENGTH), cut, /\\/)
+  out = ""; part = ""
+  for (k = 1; k <= n; k++) {
+    r = cut[k]
+    if (k > 1 && r == "") { part = part "\\"; r = cut[++k] }
+    else if (k > 1) {
+      c = substr(r, 1, 1); r = substr(r, 2)
+      if (c == "n") c = "\n"
+      else if (c == "t") c = "\t"
+      else if (c == "r" || c == "b" || c == "f") c = " "
+      else if (c == "u") { c = unicode(substr(r, 1, 4)); r = substr(r, 5) }
+      part = part c
+    }
+    e = index(r, "\"")
+    if (e) return out part substr(r, 1, e - 1)
+    part = part r
+    if (length(part) > 2000) { out = out part; part = "" }
   }
   return ""
 }
@@ -76,8 +85,8 @@ function unicode(h) {
 # The character at position i. It reads from a small copy, because substr on a long text is slow in
 # some awks.
 function at(i) {
-  if (i < from || i >= from + 512 || !from) { from = i; part = substr(s, i, 512) }
-  return substr(part, i - from + 1, 1)
+  if (i < from || i >= from + 512 || !from) { from = i; near = substr(s, i, 512) }
+  return substr(near, i - from + 1, 1)
 }
 
 # Read commands from position p up to the closing sign end (")", a backtick, or "" for the end of
@@ -102,8 +111,9 @@ function parse(end,    w, n, cur, has, drop, c, d) {
       else { cur = cur c; p++ }
       continue
     }
-    # The word ends here. The target of a redirect, and the number before one, are no words.
-    if ((c == ">" || c == "<") && cur ~ /^[0-9]+$/) { cur = ""; has = 0 }
+    # The word ends here. The target of a redirect is no word, nor the number before one, nor the *
+    # of PowerShell (*>&1).
+    if ((c == ">" || c == "<") && (cur ~ /^[0-9]+$/ || (powershell && cur == "*"))) { cur = ""; has = 0 }
     if (has) { if (drop) drop = 0; else w[++n] = cur; cur = ""; has = 0 }
     if (c == " " || c == "\t") { p++; continue }
     if (c == "<" && d == "<" && !powershell) {
@@ -121,17 +131,25 @@ function parse(end,    w, n, cur, has, drop, c, d) {
     p++
     if (c == "\n") heredocs()
     check(w, n); n = 0; drop = 0
-    if (c == "(") parse(")")
+    if (c == "(" && !(at(p) == "(" && arithmetic())) parse(")")
   }
   if (has && !drop) w[++n] = cur
   check(w, n)
 }
 
-# At "$(": arithmetic is skipped, a command inside is checked.
-function inner(    e) {
-  e = at(p + 2) == "(" ? index(substr(s, p), "))") : 0
-  if (e) p += e + 1
-  else { p += 2; parse(")") }
+# At "$(": check the command inside.
+function inner() {
+  p += 2
+  if (at(p) != "(" || !arithmetic()) parse(")")
+}
+
+# At the second "(" of "((": skip arithmetic, where << is no heredoc. Two subshells look the same, so
+# never skip a text with a push or a merge in it.
+function arithmetic(    e) {
+  e = index(substr(s, p), "))")
+  if (!e || substr(s, p, e) ~ /push|merge/) return 0
+  p += e + 1
+  return 1
 }
 
 function single(    a, c) {
@@ -212,6 +230,8 @@ function check(w, n,    i, name) {
   i = 1
   while (i <= n) {
     if (w[i] ~ /^[A-Za-z_][A-Za-z0-9_]*=/) i++
+    else if (powershell && w[i] ~ /^\$/ && w[i + 1] ~ /^[+]?=$/) i += 2
+    else if (powershell && w[i] ~ /^\$[A-Za-z0-9_:]*[+]?=./) sub(/^[^=]*=/, "", w[i])
     else if (w[i] ~ /^(if|then|else|elif|do|while|until|!|\{|time|command|builtin|exec|nohup|env|sudo|nice|xargs|timeout)$/) {
       i++
       while (i <= n && w[i] ~ /^(-.*|[0-9.]+[smhd]?)$/) i++
@@ -226,7 +246,11 @@ function check(w, n,    i, name) {
 
 function check_git(w, i, n) {
   while (i <= n && w[i] ~ /^-/) i += (w[i] ~ /^(-C|-c|--git-dir|--work-tree|--namespace|--config-env|--attr-source)$/) ? 2 : 1
-  if (i <= n && w[i] == "push") check_push(w, i + 1, n)
+  if (i > n) return
+  if (w[i] == "push") check_push(w, i + 1, n)
+  # Reading the off switch or removing it is fine; the name with a value after it sets it.
+  else if (w[i] == "config")
+    for (i++; i < n; i++) if (tolower(w[i]) == "prompt-to-ship.guard") deny("only the user turns the guard hook off.")
 }
 
 # Is a the option full, or the start of it? Git accepts a start of at least min characters.
@@ -238,7 +262,7 @@ function check_push(w, i, n,    a, k, c, pos, np, force, lease, del, all, tags, 
     a = w[i]
     if (ended || a !~ /^-./) pos[++np] = a
     else if (a == "--") ended = 1
-    else if (option(a, "--dry-run", 4)) return
+    else if (option(a, "--dry-run", 4) || a == "--help" || a == "-h") return
     else if (a == "--force") force = 1
     else if (a ~ /^--force-w/) lease = 1
     else if (option(a, "--delete", 4)) del = 1
@@ -273,8 +297,7 @@ function check_push(w, i, n,    a, k, c, pos, np, force, lease, del, all, tags, 
       sub(/^(refs\/)?heads\//, "", dst)
       if (dst in shared) {
         if (force || plus || lease) shared_force(dst)
-        else if (del || colon == 1) say("ask", "if you allow this, the shared branch " safe(dst) " is deleted on the server, for everyone. If you refuse, the command does not run. Allow only if you asked to delete it.")
-        else say("ask", "if you allow this, your commits go straight to " safe(dst) ", a shared branch, without a change request. Others get them, and the change may go live. If you refuse, the command does not run. Allow only if you want this now.")
+        else ask(del || colon == 1 ? "delete" : "push", dst)
       }
       else if (force || plus) plain_force()
     }
@@ -295,21 +318,39 @@ function check_merge(tool, w, i, n,    a, pos, np, admin, sha) {
   }
   if (np < 2) return
   if (tool == "gh" ? pos[1] != "pr" || pos[2] != "merge" : pos[1] != "mr" || pos[2] !~ /^(merge|accept)$/) return
-  if (admin) say("deny", "--admin skips the branch protection. Merge without --admin, with --match-head-commit <full sha of the reviewed commit>.")
-  else if (!defer && !full_sha(sha)) say("deny", "tie the merge to the reviewed commit: add " (tool == "gh" ? "--match-head-commit" : "--sha") " with its full sha, written out, not a variable. Do not take the sha from the host's current head.")
+  if (admin) deny("--admin skips the branch protection. Merge without --admin, with --match-head-commit <full sha of the reviewed commit>.")
+  else if (!defer && !full_sha(sha)) deny("tie the merge to the reviewed commit: add " (tool == "gh" ? "--match-head-commit" : "--sha") " with its full sha, written out, not a variable. Do not take the sha from the host's current head.")
 }
 
 function full_sha(x) { return (length(x) == 40 || length(x) == 64) && x !~ /[^0-9a-fA-F]/ }
+# Letters, digits and . _ / - only, so a branch name cannot break the answer or add text to it.
 function safe(x) { gsub(/[^A-Za-z0-9._\/-]/, "?", x); return x }
 
-function every_branch() { say("deny", "this push can send every branch, and --mirror can also delete branches on the server. Push one branch: git push <remote> <branch>:refs/heads/<branch>.") }
-function not_named() { say("deny", "name the remote and the branch in plain text (not HEAD, @ or a variable), so this check can see where the push goes: git push <remote> <branch>:refs/heads/<branch>.") }
-function plain_force() { say("deny", "a plain force push can delete the work of others. Remove --force, -f and the leading +. On a topic branch use --force-with-lease.") }
-function shared_force(b) { say("deny", "never force push to " safe(b) ", a shared branch. Put your commits on a topic branch and open a change request.") }
+function every_branch() { deny("this push can send every branch, and --mirror can also delete branches on the server. Push one branch: git push <remote> <branch>:refs/heads/<branch>.") }
+function not_named() { deny("name the remote and the branch in plain text (not HEAD, @ or a variable), so the guard hook can see where the push goes: git push <remote> <branch>:refs/heads/<branch>.") }
+function plain_force() { deny("a plain force push can delete the work of others. Remove --force, -f and the leading +. On a topic branch use --force-with-lease. To move a tag, stop and ask the user.") }
+function shared_force(b) { deny("never force push to " safe(b) ", a shared branch. Put your commits on a topic branch and open a change request.") }
 
-# A block wins over a question, and the first one of a kind is kept.
-function say(kind, text) {
-  if (answer == "deny" || answer == kind) return
-  answer = kind
-  reason = kind == "ask" ? "prompt-to-ship: " text : "prompt-to-ship guard: " text " Do not run it another way. If you cannot follow this, stop and tell the user why. Running it in their own terminal is their own decision."
+# The first block is kept. A block wins over a question.
+function deny(text) {
+  if (answer == "deny") return
+  answer = "deny"
+  reason = text " Do not run it another way. If you cannot follow this, stop and tell the user why. Running it in their own terminal is their own decision."
+}
+
+# Remember each shared branch that the command pushes to or deletes: the user answers once, for the
+# whole command, so the question must name them all.
+function ask(what, b) {
+  if (answer == "") answer = "ask"
+  if ((what, b) in asked) return
+  asked[what, b] = 1
+  names[what] = names[what] (names[what] == "" ? "" : " and ") safe(b)
+  if (++count[what] == 2) many[what] = "es"
+}
+
+function question(    q) {
+  q = "if you allow this, "
+  if (count["push"]) q = q "your commits go straight to the shared branch" many["push"] " " names["push"] ", without a change request. Others get them, and the change may go live. "
+  if (count["delete"]) q = q (count["push"] ? "Also, " : "") "the shared branch" many["delete"] " " names["delete"] (count["delete"] > 1 ? " are" : " is") " deleted on the server, for everyone. "
+  return q "If you refuse, nothing in this command runs. Allow only if you " (count["delete"] ? "asked to delete it." : "want this now.")
 }

@@ -10,18 +10,26 @@ checks the commands, just before they run.
   `glab` command that Claude Code wants to run, also those of subagents.
   - It blocks: a force push without lease; any force push to a shared branch (`main`, `master` or a
     target branch named in your project file); a push of every branch; a push that does not name the
-    remote and the branch; `gh pr merge --admin`; a `gh` or `glab` merge without the full commit sha.
+    remote and the branch; `gh pr merge --admin`; and, except in mode `defer`, a `gh` or `glab` merge
+    without the full commit sha.
   - It asks you: a push to a shared branch, or deleting one, at every autonomy level.
   - Claude reads the reason of a block and corrects its command, or stops and tells you why.
 - It is a safety net, not a lock: it checks how a command is written, not whether you said go. The
   README ("The guard hook") and `references/gates.md` list what it does not see.
 - What changes for you:
   - It also works after `no pipeline:`, and in the modes `defer` and `map`. A bare `git push` is now
-    blocked, and Claude writes the branch out. In mode `map`, a direct push to your main branch asks
-    you each time, so a run without a user stops there.
-  - To turn it off for yourself: `git config --global prompt-to-ship.guard false`.
+    blocked, and Claude writes the remote and the branch out. In mode `map`, a push straight to your
+    main branch asks you each time, so a run without a user stops there.
+  - Check the release command in your project file. When it has a push without the remote and the
+    branch or tag, for example `git push --follow-tags`, Claude now stops there and does not change
+    the command. Write them out, and confirm the project file again.
+  - The hook needs Claude Code 2.1.147 or newer. An older version can miss a push, or start the hook
+    on every command.
+  - To turn it off for yourself, in all your repositories, run
+    `git config --global prompt-to-ship.guard false` in your own terminal. The hook blocks that
+    command when Claude tries it.
   - On Windows it adds about a tenth of a second to each `git`, `gh` and `glab` command, and less in
-    repositories without prompt-to-ship. Other commands do not start it.
+    repositories without prompt-to-ship.
 - New: `tests/guard-test.sh`, also run in CI, with four versions of awk and on macOS.
 
 ## 2.43.0

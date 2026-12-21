@@ -1,6 +1,7 @@
 #!/usr/bin/env bash
 # Checks hooks/guard.sh with a fake home folder and fake projects. It runs no git, gh or glab: each
-# command is only text for the hook. Run: bash tests/guard-test.sh
+# command is only text for the hook. It starts guard.sh itself, so it does not test the "if" filter in
+# hooks.json that Claude Code applies first. Run: bash tests/guard-test.sh
 # GUARD_AWKS="gawk mawk" also runs every case with those awks. A named awk that is missing fails.
 root="$(cd "$(dirname "$0")/.." && pwd)"
 tmp=$(mktemp -d) && [ -d "$tmp" ] || { echo "FAIL: no temp folder"; exit 1; }
@@ -42,6 +43,10 @@ project workspace <<'P'
 | x | not a repository | feat/other |
 P
 
+# A linked worktree without the file: git leaves out PROJECT.md there when it is excluded from git.
+mkdir -p "$tmp/linked"
+echo "gitdir: $tmp/main/.git/worktrees/linked" > "$tmp/linked/.git"
+
 fails() { echo "FAIL [$awk_name] $1"; fail=1; }
 
 # ask: the hook asks. deny: it blocks. pass: no output. The exit code is always 0: exit code 2 would
@@ -56,8 +61,8 @@ check() { # expected answer, tool, project, words that the reason must have, the
   case "$out" in
     "") got=pass ;;
     *$'\n'*) got="more than one line" ;;
-    '{"hookSpecificOutput":{"hookEventName":"PreToolUse","permissionDecision":"deny","permissionDecisionReason":"prompt-to-ship guard: '*'"}}') got=deny ;;
-    '{"hookSpecificOutput":{"hookEventName":"PreToolUse","permissionDecision":"ask","permissionDecisionReason":"prompt-to-ship: '*'"}}') got=ask ;;
+    '{"hookSpecificOutput":{"hookEventName":"PreToolUse","permissionDecision":"deny","permissionDecisionReason":"prompt-to-ship guard hook: '*'"}}') got=deny ;;
+    '{"hookSpecificOutput":{"hookEventName":"PreToolUse","permissionDecision":"ask","permissionDecisionReason":"prompt-to-ship guard hook: '*'"}}') got=ask ;;
     *) got="other output" ;;
   esac
   [ "$got" = "$want" ] || { fails "expected $want, got $got: $command"; return; }
@@ -73,6 +78,15 @@ sha=0123456789abcdef0123456789abcdef01234567
 cases() {
   cat <<'C'
 pass|Bash|main||git status
+pass|Bash|main||git push --help
+pass|Bash|main||git config --global --get prompt-to-ship.guard
+pass|Bash|main||git config --global prompt-to-ship.guard
+pass|Bash|main||git config --global --unset prompt-to-ship.guard
+pass|Bash|main||git config unset --global prompt-to-ship.guard
+pass|Bash|main||git config --global prompt-to-ship.versionCheck false
+pass|Bash|plain||git config --global prompt-to-ship.guard false
+pass|Bash|linked||git push origin feat/x
+pass|Bash|main||git push -h
 pass|Bash|main||git log --grep=push origin/main
 pass|Bash|main||git stash push -m main
 pass|Bash|main||git push origin feat/x
@@ -115,45 +129,59 @@ pass|Bash|main||glab mr merge --help
 pass|Bash|main||glab ci status --branch main
 pass|PowerShell|main||git -C C:\\repo\\ push origin feat/x
 pass|PowerShell|main||git commit -m @'\ngit push --force\n'@; git push origin feat/x
+pass|PowerShell|main||git push origin feat/x *>&1 | Out-Null
+pass|PowerShell|main||git push origin feat/x *> $null
+pass|PowerShell|main||$out = git push origin feat/x 2>&1; $out
 pass|PowerShell|main||Write-Output 'it''s; git push origin main'
 pass|Bash|plain||git push --force origin main
 pass|Bash|develop||git push origin feat/develop
 pass|Bash|defer||gh pr merge 12 --merge
 pass|Bash|defer||git push origin feat/x
 pass|Bash|workspace||git push origin feat/other
-ask|Bash|main|straight to main|git push origin main
-ask|Bash|main|straight to main|git push origin HEAD:main
-ask|Bash|main|straight to main|git push origin SHA:refs/heads/main
-ask|Bash|main|straight to main|git push origin feat/x:heads/main
-ask|Bash|main|straight to master|git push origin master
-ask|Bash|main|straight to main|cd x && git -C . push origin feat/x:refs/heads/main
-ask|Bash|main|straight to main|git push origin feat/x main
-ask|Bash|main|straight to main|git push --follow-tags origin main
-ask|Bash|main|straight to main|X=1 git push origin \"main\"
-ask|Bash|main|straight to main|git push origin ma\\in
-ask|Bash|main|straight to main|git push origin \\\n  main
-ask|Bash|main|straight to main|(cd a; git push origin main)
-ask|Bash|main|straight to main|echo \"$(git push origin main 2>&1)\"
-ask|Bash|main|straight to main|echo `git push origin main`
-ask|Bash|main|straight to main|if true; then git push origin main; fi
-ask|Bash|main|straight to main|timeout 60 git push origin main
-ask|Bash|main|straight to main|/usr/bin/git push origin main
-ask|Bash|main|straight to main|git commit -m \"it's\" && git push origin main
-ask|Bash|main|straight to main|true \u0026\u0026 git push origin main
-ask|Bash|main|straight to main|cat <<EOF\ntext\nEOF\ngit push origin main
+ask|Bash|main|straight to the shared branch main|git push origin main
+ask|Bash|main|straight to the shared branch main|git push origin HEAD:main
+ask|Bash|main|straight to the shared branch main|git push origin SHA:refs/heads/main
+ask|Bash|main|straight to the shared branch main|git push origin feat/x:heads/main
+ask|Bash|main|straight to the shared branch master|git push origin master
+ask|Bash|main|straight to the shared branch main|cd x && git -C . push origin feat/x:refs/heads/main
+ask|Bash|main|straight to the shared branch main|git push origin feat/x main
+ask|Bash|main|straight to the shared branch main|git push --follow-tags origin main
+ask|Bash|main|straight to the shared branch main|X=1 git push origin \"main\"
+ask|Bash|main|straight to the shared branch main|git push origin ma\\in
+ask|Bash|main|straight to the shared branch main|git push origin \\\n  main
+ask|Bash|main|straight to the shared branch main|(cd a; git push origin main)
+ask|Bash|main|straight to the shared branch main|echo \"$(git push origin main 2>&1)\"
+ask|Bash|main|straight to the shared branch main|echo `git push origin main`
+ask|Bash|main|straight to the shared branch main|if true; then git push origin main; fi
+ask|Bash|main|straight to the shared branch main|timeout 60 git push origin main
+ask|Bash|main|straight to the shared branch main|/usr/bin/git push origin main
+ask|Bash|main|straight to the shared branch main|git commit -m \"it's\" && git push origin main
+ask|Bash|main|straight to the shared branch main|true \u0026\u0026 git push origin main
+ask|Bash|main|straight to the shared branch main|cat <<EOF\ntext\nEOF\ngit push origin main
 ask|Bash|main|main is deleted|git push origin --delete main
 ask|Bash|main|main is deleted|git push -d origin main
 ask|Bash|main|main is deleted|git push origin :main
-ask|PowerShell|main|straight to main|git push origin main; Write-Output x
-ask|PowerShell|main|straight to main|& git push origin main
-ask|PowerShell|main|straight to main|& \"C:\\Program Files\\Git\\cmd\\git.exe\" push origin main
-ask|PowerShell|main|straight to main|if ($x) {git push origin main}
-ask|Bash|develop|straight to develop|git push origin develop
-ask|Bash|develop|straight to main|git push origin main
-ask|Bash|map|straight to main|git push origin SHA:refs/heads/main
-ask|Bash|defer|straight to main|git push origin main
-ask|Bash|workspace|straight to trunk|git push origin trunk
-ask|Bash|workspace|straight to release/next|git push origin release/next
+ask|PowerShell|main|straight to the shared branch main|git push origin main; Write-Output x
+ask|PowerShell|main|straight to the shared branch main|& git push origin main
+ask|PowerShell|main|straight to the shared branch main|& \"C:\\Program Files\\Git\\cmd\\git.exe\" push origin main
+ask|PowerShell|main|straight to the shared branch main|if ($x) {git push origin main}
+ask|Bash|main|straight to the shared branch main|(( mask = 1<<2 ))\ngit push origin main
+ask|Bash|main|straight to the shared branch main|((cd a; git push origin main); true)
+ask|Bash|main|straight to the shared branch main|x=$((1<<2)); git push origin main
+ask|Bash|main|branches main and master,|git push origin main master
+ask|Bash|main|master is deleted|git push origin main && git push origin --delete master
+ask|Bash|main|straight to the shared branch main|git push origin --delete master; git push origin main
+ask|PowerShell|main|straight to the shared branch main|$out = git push origin main 2>&1
+ask|PowerShell|main|straight to the shared branch main|$out=git push origin main
+ask|Bash|develop|straight to the shared branch develop|git push origin develop
+ask|Bash|develop|straight to the shared branch main|git push origin main
+ask|Bash|map|straight to the shared branch main|git push origin SHA:refs/heads/main
+ask|Bash|defer|straight to the shared branch main|git push origin main
+ask|Bash|workspace|straight to the shared branch trunk|git push origin trunk
+ask|Bash|workspace|straight to the shared branch release/next|git push origin release/next
+deny|Bash|main|only the user turns|git config --global prompt-to-ship.guard false
+deny|Bash|main|only the user turns|git config set --global Prompt-To-Ship.Guard off
+deny|Bash|linked|name the remote|git push
 deny|Bash|main|name the remote|git push
 deny|Bash|main|name the remote|git push origin
 deny|Bash|main|name the remote|git push -u origin HEAD
@@ -193,18 +221,39 @@ deny|Bash|main|add --sha|glab mr accept 12
 deny|Bash|defer|--admin skips|gh pr merge 12 --admin
 deny|Bash|defer|plain force push|git push --force origin feat/x
 deny|PowerShell|main|plain force push|git push `\n --force origin feat/x
+deny|PowerShell|main|never force push to main|$null = git push --force origin main
+deny|Bash|main|To move a tag|git push -f origin v1.2.3
 deny|PowerShell|main|name the remote|git push origin $branch
 C
 }
 
-run_cases() {
-  local want tool dir words command long
+# Every fourth case, from case $1 on.
+run_part() {
+  local want tool dir words command long i=0
+  n=0
   while IFS='|' read -r want tool dir words command; do
-    check "$want" "$tool" "$dir" "$words" "${command//SHA/$sha}"
+    i=$((i + 1))
+    [ $((i % 4)) = "$1" ] && check "$want" "$tool" "$dir" "$words" "${command//SHA/$sha}"
   done < <(cases)
-  # A long text must not hide the push after it, and must stay fast.
-  long=$(printf 'push it; %.0s' {1..3000})
-  check ask Bash main "straight to main" "git commit -m \\\"$long\\\" && git push origin main"
+  if [ "$1" = 0 ]; then
+    # A long text must not hide the push after it, and must stay fast.
+    long=$(printf 'push it; %.0s' {1..3000})
+    check ask Bash main "straight to the shared branch main" "git commit -m \\\"$long\\\" && git push origin main"
+  fi
+  echo "cases $n"
+}
+
+# The cases in four parts at the same time: each case starts two programs, which is slow on Windows.
+run_cases() {
+  local part count
+  for part in 0 1 2 3; do run_part "$part" > "$tmp/part-$part" 2>&1 & done
+  wait
+  for part in 0 1 2 3; do
+    grep -v '^cases ' "$tmp/part-$part" && fail=1
+    count=$(sed -n 's/^cases \([0-9][0-9]*\)$/\1/p' "$tmp/part-$part")
+    [ -n "$count" ] || fails "part $part of the cases did not finish"
+    n=$((n + ${count:-0}))
+  done
 }
 
 awk_name=awk
@@ -238,6 +287,13 @@ mkdir -p "$tmp/broken"
 printf '#!/bin/sh\necho broken >&2\nexit 2\n' > "$tmp/broken/awk"
 chmod +x "$tmp/broken/awk"
 PATH="$tmp/broken:$PATH" check pass Bash main "" "git push origin main"
+
+# A very large PROJECT.md or command must not hold up the user's commands. The limit of the hook is 30 s.
+{ echo "- Default target branch: develop"; awk 'BEGIN { for (i = 0; i < 400000; i++) print "| a | b | c | - Default target branch |" }'; } | project large
+SECONDS=0
+check ask Bash large "straight to the shared branch develop" "git push origin develop"
+check pass Bash main "" "git commit -m \\\"$(awk 'BEGIN { for (i = 0; i < 60000; i++) printf "a\\\\n" }')\\\" && git push origin feat/x"
+[ "$SECONDS" -le 10 ] || fails "large input took $SECONDS s"
 
 # Input that is no command: no answer.
 n=$((n + 1))

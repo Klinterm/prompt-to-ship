@@ -38,21 +38,22 @@ to the whole team. I never edit CLAUDE.md or AGENTS.md.
 
 1. defer (recommended): the existing pipeline leads. I add my reviewer for each partial or
    missing role: <roles>. Yours still run too. Extra cost: up to <n> reviewer runs per change.
-   I do not show a BRIEF, ask for an autonomy level or open a change request.
+   I do not show a BRIEF, ask for an autonomy level or open a change request. The guard hook works
+   here too: it blocks some push forms, and asks for your yes before a push to <target branch>.
 2. map: my pipeline runs, with the existing names, house rules and git flow.
-   A push straight to <target branch> needs autonomy level merge or higher, and your yes in
-   Claude Code each time.
+   A push straight to <target branch> needs autonomy level merge or higher. The guard hook also
+   asks for your yes each time.
 3. replace: my pipeline leads. I list the lines in CLAUDE.md that you must change yourself.
    Until you change them, two processes describe the same work.
 4. none: this is not a pipeline. Ignore it.
 
-I stop before a push to <target branch> unless the autonomy level you choose next allows it. Also then, Claude Code asks for your yes before each direct push to it. In defer there is no autonomy level: I always ask.
+I stop before a push to <target branch> unless the autonomy level you choose next allows it. Even then, the guard hook makes Claude Code ask you before each push straight to it. In defer there is no autonomy level: I always ask.
 Reply 1, 2, 3 or 4. To correct a role, add it to your reply, for example "1, security-reviewer full".
 Change it later with the argument "setup", or tell me in chat.
 ```
 
 When no role is partial or missing, option 1 reads instead:
-`1. defer: the existing pipeline leads. Your agents cover all six roles fully, so I add no reviewers here.`
+`1. defer: the existing pipeline leads. Your agents cover all six roles fully, so I add no reviewers here. The guard hook works here too: it blocks some push forms, and asks for your yes before a push to <target branch>.`
 Then do not mark defer as recommended.
 
 Accept the number or the mode name in any language. Any other reply: ask once more. A second
@@ -186,8 +187,8 @@ existing pipeline's plan step, it still shows one line: `Research: <the question
   playbook and case log updates are proposals for the user.
 - Stage 8 does not run in this mode: the existing pipeline does its own learning. The reviewers
   that prompt-to-ship adds still get their rules from rules.md (learning.md).
-- Still in force: the standing rules, the forced-high paths, and the "Never" list in
-  gates.md. prompt-to-ship merges nothing in this mode. A push or merge into a shared branch,
+- Still in force: the standing rules, the forced-high paths, and the "Never" list and the guard hook
+  in gates.md. prompt-to-ship merges nothing in this mode. A push or merge into a shared branch,
   because the existing pipeline says so, needs the user's word each time.
 
 **map.** The prompt-to-ship pipeline runs, in the existing pipeline's words.

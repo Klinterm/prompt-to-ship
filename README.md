@@ -532,32 +532,36 @@ file.
 
 ### The guard hook
 
-Rules in a text are no guarantee. So a small program also reads each `git`, `gh` and `glab`
-command that Claude Code wants to run, just before it runs, in repositories where you set up
-prompt-to-ship. A shared branch is here `main`, `master` or a target branch named in your project
-file.
+Rules in a text are no guarantee. So a small program, the guard hook, also reads each `git`, `gh`
+and `glab` command that Claude Code wants to run, just before it runs, in repositories where you
+set up prompt-to-ship. A shared branch is here `main`, `master` or a target branch named in your
+project file.
 
 | Command | What happens |
 |---|---|
 | A push to a shared branch, or deleting one | Claude Code asks you, at every level. Allow or refuse. |
-| A force push that can delete the work of others, or any force push to a shared branch | blocked |
-| A push of every branch at once, or one that does not name its branch | blocked |
+| A force push with `--force`, `-f` or `+` (it overwrites the branch on the server), or any force push to a shared branch | blocked |
+| A push of every branch at once, or one that does not name the remote and the branch | blocked |
 | A `gh` merge that skips the branch protection | blocked |
 | A `gh` or `glab` merge that does not name the exact commit | blocked, except in mode `defer` |
-| A push to another branch, a release tag, a merge that names the commit | runs as before |
+| A push to a topic branch or another branch that is not shared, a release tag, a merge that names the commit | runs as before |
 
 After a block, Claude reads the reason and corrects its command, or stops and tells you why.
 
 It is a safety net, not a lock. It checks how a command is written. It does not check whether you
-said go, whether the tests passed, or whether the named commit is the reviewed one. It does not
-know other long-lived branches, such as `production`. It does not see a command inside a script or
-an alias, other host tools, or what you type in your own terminal. When the hook does not answer in
-time, the command runs. In a run without a user, such as CI, a question counts as a refusal.
+said go, whether the tests passed, or whether the named commit is the reviewed one. It lets a
+rebase merge, an automatic merge and an approval of its own change request through: only the
+written rules forbid those. It does not know other long-lived branches, such as `production`. It
+does not see a command inside a script or an alias, a program called by its full path, a change
+through `gh api` or another host tool, or what you type in your own terminal. When the hook does
+not answer in time, or your working copy has no project file, the command runs. In a run without a
+user, such as CI, a question counts as a refusal.
 
 It adds about a tenth of a second to each `git`, `gh` and `glab` command on Windows, and less in
-repositories without prompt-to-ship. To turn it off for yourself, run this in your own terminal:
-`git config --global prompt-to-ship.guard false`. To turn it on again:
-`git config --global --unset prompt-to-ship.guard`.
+repositories without prompt-to-ship. To turn it off for yourself, in all your repositories, run
+this in your own terminal: `git config --global prompt-to-ship.guard false`. To turn it on again:
+`git config --global --unset prompt-to-ship.guard`. The hook blocks the first command when Claude
+tries it.
 
 ## Code hosts
 
@@ -579,9 +583,11 @@ plain git and tells you how to sign in.
   You do not need a repository yet: Claude asks and sets it up in your project folder.
 - Optional: the command-line tool of your host, signed in. See [Code hosts](#code-hosts).
 - Windows: Git for Windows. Claude Code runs hooks in Git Bash. A hook is a small command that
-  Claude Code runs by itself. prompt-to-ship has two: a reminder on each message, and a
-  [guard](#the-guard-hook) before each git, `gh` or `glab` command. Without Git Bash both do
+  Claude Code runs by itself. prompt-to-ship has two: a reminder on each message, and the
+  [guard hook](#the-guard-hook) before each `git`, `gh` or `glab` command. Without Git Bash both do
   nothing: the skill still works, but no push or merge is checked by a hook.
+- For the guard hook: Claude Code 2.1.147 or newer. An older version can miss a push, or start the
+  hook on every command.
 
 ## Install
 
@@ -736,9 +742,9 @@ reviewer. It marks each role as full, partial or missing, and tells you why. You
 this in your answer.
 
 Setup never edits CLAUDE.md. A change reaches your main branch only on your word. In `map`,
-`replace` and `none`, autonomy level `merge` or higher can allow the merge. A direct push to that
-branch always gets a question from the [guard hook](#the-guard-hook), in every mode, so in `map` a
-run without a user stops there. In `defer`, Claude always asks. To change
+`replace` and `none`, autonomy level `merge` or higher can allow the merge. A push straight to that
+branch gets a question from the [guard hook](#the-guard-hook) in every mode, while that hook is on.
+So in `map` a run without a user stops there. In `defer`, Claude always asks. To change
 the mode later, run `/prompt-to-ship setup` again, or tell Claude in the chat. The full rules are
 in [references/existing-pipeline.md](references/existing-pipeline.md).
 
@@ -901,8 +907,8 @@ prompt-to-ship/
   agents/                          architect, ui-specialist, product-expert,
                                    fresh-reviewer, security-reviewer, validator, and the
                                    researcher for outside facts, debugger (all read-only)
-  hooks/                           a short reminder on each message, and the guard before git, gh and
-                                   glab commands; both silent in other repositories
+  hooks/                           a short reminder on each message, and the guard hook before git, gh
+                                   and glab commands; both silent in other repositories
   references/                      pipeline, gates, setup, workspace, existing pipeline, debug, checklist,
                                    code hosts, autonomy, learning, security rules, weekly review,
                                    research (outside facts), design (house style), update, direction, ui,

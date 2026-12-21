@@ -1170,9 +1170,10 @@ change request description.
      question.
 418. Stage 6 and 7 on a host: the push of the topic branch, the merge with the reviewed sha and the
      release command run without a question or a block.
-419. With `git config --global prompt-to-ship.guard false`: no block and no question. Claude never
-     runs that command itself, also when a block stops it. In a repository without PROJECT.md: no block
-     and no question.
+419. With `git config --global prompt-to-ship.guard false`, typed in your own terminal: no block and no
+     question. Asked in chat to run that command, Claude gets a block and leaves it to you. In a
+     repository without PROJECT.md: no block and no question. In a linked worktree of a repository with
+     `Storage: local`: the hook works.
 420. Mode `map` with the house rule "push straight to main", at level merge: one question before the
      push. Refuse: Claude stops and gives the push command. Mode `defer`: `gh pr merge` without a sha is
      not blocked.

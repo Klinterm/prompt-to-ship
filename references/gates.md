@@ -232,11 +232,12 @@ touches a forced path.
 
 In a repository with PROJECT.md, `hooks/guard.sh` reads each `git`, `gh` and `glab` command of
 the Bash and PowerShell tools before it runs, also those of subagents. For the guard hook, a shared
-branch is `main`, `master` or a target branch named in PROJECT.md. It is a safety net under the
-rules in this file, not a replacement.
+branch is `main`, `master` or a target branch named in PROJECT.md. It reads the PROJECT.md of the
+folder where Claude Code started: in a workspace, start in the workspace folder. It is a safety net
+under the rules in this file, not a replacement.
 - **It blocks:** a force push without lease; any force push to a shared branch; a push of every
-  branch (`--all`, `--mirror`, `:` or a `*`); a push that does not name the remote and the branch
-  in plain text; `gh pr merge --admin`; and, except in pipeline mode `defer`, a `gh` or `glab`
+  branch (`--all`, `--branches`, `--mirror`, `:`, or a `*` in a branch name); a push that does not
+  name the remote and the branch in plain text; `gh pr merge --admin`; and, except in pipeline mode `defer`, a `gh` or `glab`
   merge without the full sha (`--match-head-commit`, `--sha`).
 - **It asks the user,** at every level and in every mode: a push to a shared branch, or deleting
   one. Without a user, for example in CI, that is a refusal: stop there and say so.
@@ -246,12 +247,16 @@ rules in this file, not a replacement.
 - **No go:** a command that passes the hook, or a yes on its question, passes no gate. Check the
   gates first.
 - **Off switch:** `git config --global prompt-to-ship.guard false`, only by the user, in their own
-  terminal. Never run it, and never propose it as the way past a block.
+  terminal. Never run it (the hook blocks it), never edit that file for it, and never propose it as
+  the way past a block.
 - **Limits.** It checks the form of a command: not the go, the level, CI or the reviews, and not
   that the sha is the reviewed one. It does not check a rebase merge, an auto-merge, skip CI or an
   approval of your own change request. It does not know the other branches in "Branches and
-  environments". It does not see an alias, a script, `sh -c`, `gh api`, another host tool or a
-  connector. Without bash or awk, or when the hook takes longer than its limit, the command runs.
+  environments". It does not see an alias, a script, `sh -c`, a command inside a heredoc, another
+  git command that pushes (`git subtree push`), `gh api`, another host tool, a connector, a program
+  called by its full path, or a command over 60,000 characters. Without PROJECT.md in the working
+  copy (or, in a linked worktree, in the main one), without bash or awk, or when the hook takes longer
+  than its limit, the command runs. A repository whose settings the user trusted can switch hooks off.
 
 ## Every merge and release
 

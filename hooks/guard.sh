@@ -2,7 +2,16 @@
 # The guard before a git, gh or glab command, only in a repository that opted in (references/gates.md,
 # "The guard hook"). Read-only and offline: it reads the command as text and runs none of it. It
 # prints a block or a question, or nothing. Besides one awk it starts no program.
-f="${CLAUDE_PROJECT_DIR:-.}/.claude/orchestration/PROJECT.md"
+folder="${CLAUDE_PROJECT_DIR:-.}"
+f="$folder/.claude/orchestration/PROJECT.md"
+# A linked worktree has no PROJECT.md when git excludes that file: use the one of the main worktree.
+if [ ! -f "$f" ] && [ -f "$folder/.git" ]; then
+  IFS= read -r line < "$folder/.git"
+  line="${line%$'\r'}"
+  case "$line" in
+    "gitdir: "*/.git/worktrees/*) line="${line#gitdir: }"; f="${line%/.git/worktrees/*}/.claude/orchestration/PROJECT.md" ;;
+  esac
+fi
 [ -f "$f" ] || exit 0
 
 # Off switch, for the user only: prompt-to-ship.guard = false in the user's global git config.

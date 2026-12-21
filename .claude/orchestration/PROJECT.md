@@ -626,16 +626,21 @@ Upstream inbox: yes (this is the prompt-to-ship repository: read ~/.claude/promp
   needs the matcher that decision 2026-12-06 rejected), permission rules in the user's settings (a plugin
   cannot ship them), a hook that blocks when it fails (without bash every git command would stop), a
   file with the user's go (Claude could write it). Measured with Claude Code 2.1.354 on Windows: a
-  block holds in bypass mode, in subagents and in PowerShell; a question holds with an allow rule and in auto
-  mode; a hook past its limit lets the command run. Measuring point: the next three releases
+  block holds in bypass mode, in subagents and in PowerShell; a question holds with an allow rule, in auto
+  mode and in bypass mode; a hook past its limit lets the command run; the hook does not start for
+  `/usr/bin/git`. Of 239 real push and merge commands from earlier chats about this repository, 223 passed,
+  7 got a question (all pushes to main) and 9 a block (a variable instead of a sha or a tag). Measuring point: the next three releases
   record every false block and every false question that the maintainer saw.
 
 ## Security context
 The guard hook (guard.sh, guard.awk) runs before each git, gh and glab command for every user. It gets
 the command text, which can hold text from anyone, and compares it with PROJECT.md as text. It must
-stay read-only and offline: it never runs, opens or expands what it reads, starts no program but
-one awk, never answers "allow", and always exits 0, because exit code 2 blocks the command. Branch
-names in its message are reduced to safe characters.
+stay read-only and offline: it never runs or expands what it reads, and never opens a path from the
+command. It opens only PROJECT.md (in a linked worktree without it, that of the main worktree, found
+through the `.git` file) and the user's global git config. It starts no program but one awk, never
+answers "allow", and always exits 0, because exit code 2 blocks the command. Its work must grow in
+step with the length of its input: a hook past its limit lets the command run. Branch names in its
+message are reduced to safe characters.
 The reminder hook runs a fixed bash script on every prompt for every user. It must stay read-only and
 offline: it prints fixed text and, from the local version cache, one line with checked numbers
 only. It starts no program but grep, cat and at most one date. The reviewer agents have no shell. Reviewers must never execute project code.
