@@ -83,7 +83,7 @@ command is `/prompt-to-ship weekly` for a skills-folder install and
    line that the model changed. In both cases, also propose these two, in the user's language: try the
    effort setting (how long the model thinks before it answers) again, because the old choice was made
    on another model; and check the instruction files (`CLAUDE.md`, `AGENTS.md`) for old rules about
-   writing style, such as "leave out articles", that make answers hard to read. Run nothing, apply nothing. These proposals do not count toward the
+   writing style, such as "leave out articles", that can make answers hard to read. Run nothing, apply nothing. These proposals do not count toward the
    three of step 10.
 9. Learning ([learning.md](learning.md), "Count and prune"): count the "Rules matched", "Rules
    that caught something", "Rules overruled" and "Near-miss" lines of the period, read

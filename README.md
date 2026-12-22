@@ -75,7 +75,7 @@ go away. See [Autonomy](#autonomy).
    You change your mind halfway? Say what is different. What you do not mention stays as it was. Claude
    updates the brief and the plan, and proves every "done when" point again.
    When Claude sees another problem, such as a second bug, it does not fix it now. It lists it for you
-   at the end. A security or data-loss bug it tells you at once. Signs of a hack or a leaked secret
+   at the end. It tells you about a security or data-loss bug at once. Signs of a hack or a leaked secret
    still stop the work at once.
 4. **Prove.** Claude runs the build and the tests and shows the real output. A claim without
    output does not count.

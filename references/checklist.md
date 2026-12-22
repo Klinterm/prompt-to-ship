@@ -2,7 +2,7 @@
 
 Read at stage 4, and use section 4 at stage 6. PROJECT.md adds the commands and
 rules for this repository; they win. A line that names something the project does not have (a
-database, translations, CI) does not apply. The risk table and the gates are in gates.md.
+database, translations, CI) does not apply.
 
 ## 1. Before you start
 
@@ -12,11 +12,10 @@ database, translations, CI) does not apply. The risk table and the gates are in 
 
 ## 2. Build, with proof
 
-- [ ] The build and the checks from PROJECT.md pass. Paste the last lines.
+- [ ] The build and the checks from PROJECT.md pass.
 - [ ] Bug fix (a change the BRIEF calls a fix): the first line of the test's failing output from
       before the fix, or one line why there is none, for example no test harness.
-- [ ] Compiler or analyzer errors about arguments, types or unresolved names are real errors,
-      never "noise".
+- [ ] Compiler or analyzer errors about arguments, types or unresolved names are real errors.
 - [ ] If CI does not run for this branch, build locally.
 - [ ] If the project has a database: a schema change has a migration with a rollback, checked
       against the real schema.
@@ -44,7 +43,8 @@ database, translations, CI) does not apply. The risk table and the gates are in 
       Low fix that no reviewer re-read; `-` when no verdict applies (DECLINE, ESCALATE, NOT RUN, or
       no follow-up round). A row of severity Medium or higher
       without FIXED or CONTEST ACCEPTED is gate 4. Summary is one line: what the finding is, plus
-      the evidence for CONTEST or the reason for DECLINE. No findings: one line "No findings". A
+      the evidence for CONTEST or the reason for DECLINE; for a security finding that is not fixed,
+      only `security, ask the author for details`. No findings: one line "No findings". A
       reviewer that did not run: a row `<prefix> | - | NOT RUN | - | <reason>`.
 - [ ] Below the table, the `Set aside:` lines of the fresh reviewer from every round, copied without
       rewording and without duplicates, at most 5 in total, then "more in the review"; only when
