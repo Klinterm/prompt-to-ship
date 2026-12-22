@@ -2,9 +2,28 @@
 # The reminder on every prompt, only in a repository that opted in. Read-only and offline: it
 # prints fixed text, and one line from the local version cache (references/update.md). Besides
 # grep and cat it starts no program, except date on bash older than 4.2.
-f="${CLAUDE_PROJECT_DIR:-.}/.claude/orchestration/PROJECT.md"
+# The lines from folder= to the blank line are the same as in guard.sh (tests/reminder-test.sh checks it).
+folder="${CLAUDE_PROJECT_DIR:-.}"
+f="$folder/.claude/orchestration/PROJECT.md"
+# A linked worktree has no PROJECT.md when git excludes that file: use the one of the main worktree.
+if [ ! -f "$f" ] && [ -f "$folder/.git" ]; then
+  IFS= read -r line < "$folder/.git"
+  line="${line%$'\r'}"
+  case "$line" in
+    "gitdir: "*/.git/worktrees/*)
+      line="${line#gitdir: }"
+      case "$line" in
+        # A network path, or a form that git does not write: the hook stays offline.
+        //* | *\\*) exit 0 ;;
+        /* | ?:*) ;;
+        *) line="$folder/$line" ;;
+      esac
+      f="${line%/.git/worktrees/*}/.claude/orchestration/PROJECT.md" ;;
+  esac
+fi
 [ -f "$f" ] || exit 0
-if grep -q '^Pipeline mode: defer[[:space:]]*$' "$f"; then
+
+if grep -q '^Pipeline mode: defer[[:space:]]*$' -- "$f"; then
   cat "${CLAUDE_PLUGIN_ROOT}/hooks/reminder-defer.txt"
 else
   cat "${CLAUDE_PLUGIN_ROOT}/hooks/reminder.txt"

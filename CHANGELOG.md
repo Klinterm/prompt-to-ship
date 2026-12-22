@@ -2,6 +2,28 @@
 
 All notable changes. Versions follow semver and match `.claude-plugin/plugin.json`.
 
+## 2.44.1
+
+The reminder on every prompt was silently off in a linked worktree (a second working folder of the same
+repository, made with `git worktree add`) when git excludes your project file, as with `Storage: local`.
+- Fixed: the reminder now finds the project file of the main worktree, in the same way as the guard
+  hook. So in such a folder Claude is now also told to start a request with a BRIEF and the pipeline, and
+  to show the line about a newer version.
+- It stays silent, as before, when the main worktree is on a network path or its path has a backslash,
+  and in a worktree of a bare repository or of a clone with a separate git folder. There, call the
+  skill yourself. Repositories without a project file still get no text.
+- `tests/reminder-test.sh` could fail when it ran across midnight. It now sets its own time zone, so the
+  date cannot change during the run. It also checks that both hooks find the project file with the
+  same lines.
+- No eval run for this version: the text of the reminder did not change, and no eval case uses a linked
+  worktree.
+
+Reach, the 14 days up to 2026-12-22, as GitHub counts them: 4 unique visitors of the repository
+page, 70 unique cloners, 4 stars in total. Cloners include CI runs and plugin installs and updates,
+so they are not a count of people.
+
+Does prompt-to-ship help you? A star on GitHub helps others find it.
+
 ## 2.44.0
 
 The fixed push and merge rules were only text, and a text is no guarantee. A small program now also

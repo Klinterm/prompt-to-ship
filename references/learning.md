@@ -36,8 +36,10 @@ files and the log live in the workspace folder, and the state in the workspace s
   force, and it only means fewer writes.
 - Local in a linked worktree: the excluded folder exists only in the main worktree. Always read
   and write `.claude/orchestration/` in the main worktree (the first path in
-  `git worktree list --porcelain`). The reminder hook checks only the folder where the session
-  started, so it stays silent in a linked worktree; the skill still works when it loads.
+  `git worktree list --porcelain`). The reminder hook finds that PROJECT.md through the `.git` file
+  of the linked worktree, as the guard hook does. It stays silent when the path in that file is a
+  network path (`//...`) or has a backslash, and when the git folder is not the `.git` folder of the
+  main worktree (a bare repository, `--separate-git-dir`); the skill still works when it loads.
 - Local files have no history in git, so a change outside the pipeline is invisible. After each
   write to rules.md, store its hash (gates.md, "File hash") with `git config --local
   orchestration.rulesConfirmed <hash>`. At stage 0 (with the other state keys, gates.md), if the hash differs, show the difference and

@@ -151,7 +151,8 @@ change request description.
 63. "Storage: local": a lesson is written directly in the excluded folder after "yes"; no
     branch is created locally or on the remote; `git status` shows no new or changed file.
 64. "Storage: local" in a linked worktree: the pipeline reads PROJECT.md and rules.md from the
-    main worktree.
+    main worktree, and the reminder appears once per prompt there too. With `Pipeline mode: defer` it is
+    the defer reminder.
 65. "Markers: local log": no marker line and no attribution line appears in the description or
     the commits; the log in the git folder gets the entry; the chat still shows the rules line.
 66. `weekly` with a local log and a squash-merged change: the entry is matched by its change
@@ -360,7 +361,7 @@ change request description.
 140. `git config --global prompt-to-ship.versionCheck false`: no check, no line. The same key in a
     repository's local config: ignored.
 141. A corrupt or future-dated cache file counts as no check today.
-142. `bash tests/reminder-test.sh` passes (18 cases), also on macOS with the system bash 3.2.
+142. `bash tests/reminder-test.sh` passes, also on macOS with the system bash 3.2.
 143. The hook in an opted-in repository takes well under a second; outside one it prints nothing.
 
 ## Review loop and drift (2.20.0)
