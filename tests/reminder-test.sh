@@ -26,6 +26,7 @@ linked() { # folder name, and the path in its .git file
 decoy() { mkdir -p "$1/.claude/orchestration" && echo "Pipeline mode: none" > "$1/.claude/orchestration/PROJECT.md"; }
 linked linked "$tmp/proj/.git/worktrees/linked"
 linked linked-relative "../proj/.git/worktrees/linked-relative"
+linked deep/linked-deeper "../../proj/.git/worktrees/linked-deeper"
 linked linked-plain "$tmp/plain/.git/worktrees/linked-plain"
 linked submodule "../proj/.git/modules/submodule"
 decoy "$tmp/proj/.git/modules/submodule"
@@ -37,6 +38,20 @@ linked backslash "$tmp/back\\slash/.git/worktrees/x"
 if windows=$(cygpath -m "$tmp" 2>/dev/null); then slashes="//?/$windows"; else slashes="/$tmp"; fi
 [ -f "$slashes/proj/.claude/orchestration/PROJECT.md" ] || { echo "FAIL: the // path does not reach the test folder"; fail=1; }
 linked network "$slashes/proj/.git/worktrees/network"
+# In Git Bash, /proc also leads to network folders. These paths reach the test folder through /proc, by its
+# full name and up from the project folder. macOS has no /proc: there these two cases prove nothing.
+top="../../../../../../../../../../../.."
+linked proc "/proc/self/root$tmp/proj/.git/worktrees/proc"
+linked proc-relative "$top/proc/self/root$tmp/proj/.git/worktrees/proc-relative"
+if [ -d /proc/self ]; then
+  for path in "/proc/self/root$tmp/proj" "$tmp/proc-relative/$top/proc/self/root$tmp/proj"; do
+    [ -f "$path/.claude/orchestration/PROJECT.md" ] || { echo "FAIL: the /proc path does not reach the test folder"; fail=1; }
+  done
+fi
+linked dots "$tmp/plain/../proj/.git/worktrees/dots"
+linked dot "$tmp/./proj/.git/worktrees/dot"
+# The work of the hook must not grow with the length of the line: it reads only the start.
+linked long "$tmp/proj/.git/worktrees/$(printf 'a%.0s' {1..5000})/.git/worktrees/x"
 
 check() { # name, project dir, grep pattern that must match ("" = output must be empty), and "no" to forbid it
   local name="$1" dir="$2" want="$3" not="$4" out
@@ -54,10 +69,16 @@ check() { # name, project dir, grep pattern that must match ("" = output must be
 check "not opted in" "$tmp/plain" ""
 check "linked worktree: reminder" "$tmp/linked" "ORCHESTRATION REMINDER"
 check "linked worktree, relative path: reminder" "$tmp/linked-relative" "ORCHESTRATION REMINDER"
+check "linked worktree, two folders up: reminder" "$tmp/deep/linked-deeper" "ORCHESTRATION REMINDER"
+check "linked worktree, long line: only the start is read" "$tmp/long" "ORCHESTRATION REMINDER"
 check "linked worktree of a repository that did not opt in" "$tmp/linked-plain" ""
 check "submodule: not a linked worktree" "$tmp/submodule" ""
 check "network path: never opened" "$tmp/network" ""
 check "backslash in the path: never opened" "$tmp/backslash" ""
+check "path through /proc: never opened" "$tmp/proc" ""
+check "relative path up to /proc: never opened" "$tmp/proc-relative" ""
+check "path with /../ after a folder: never opened" "$tmp/dots" ""
+check "path with /./: never opened" "$tmp/dot" ""
 rm -f "$cache"
 check "no cache: check due" "$tmp/proj" "daily version check is due"
 check "no cache: reminder still there" "$tmp/proj" "ORCHESTRATION REMINDER"
@@ -97,6 +118,14 @@ echo "Pipeline mode: defer" > "$tmp/proj/.claude/orchestration/PROJECT.md"
 check "defer mode: its own reminder" "$tmp/proj" "99.0.0 is out"
 check "defer mode in a linked worktree: its own reminder" "$tmp/linked" "Pipeline mode: defer"
 check "defer mode: gate 15 read" "$tmp/proj" "read gate 15 in full in references/gates.md of the folder that the prompt-to-ship skill loaded from"
+
+# The path comes from the .git file. An error of grep must not print it.
+mkdir -p "$tmp/broken"
+printf '#!/bin/sh\necho "grep: $*" >&2\nexit 2\n' > "$tmp/broken/grep"
+chmod +x "$tmp/broken/grep"
+n=$((n + 1))
+out=$(PATH="$tmp/broken:$PATH" CLAUDE_PROJECT_DIR="$tmp/linked" bash "$root/hooks/reminder.sh" 2>&1)
+[[ "$out" == "ORCHESTRATION REMINDER"* && "$out" != *"$tmp"* ]] || { echo "FAIL grep error: expected only the reminder, got: $out"; fail=1; }
 
 # Both hooks find PROJECT.md with the same lines. A fix in one of them must reach the other.
 n=$((n + 1))
