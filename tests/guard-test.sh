@@ -61,7 +61,8 @@ fails() { echo "FAIL [$awk_name] $1"; fail=1; }
 # block the command without a reason.
 check() { # expected answer, tool, project, words that the reason must have, the command as JSON text
   local want="$1" tool="$2" dir="$3" words="$4" command="$5" out status got
-  out=$(printf '{"session_id":"x","tool_name":"%s","tool_input":{"description":"a \\"command\\": \\"git push -f\\"","command":"%s","timeout":5}}' "$tool" "$command" |
+  # The hook may stop before it reads its input. Then printf can report a broken pipe: that is no failure.
+  out=$(printf '{"session_id":"x","tool_name":"%s","tool_input":{"description":"a \\"command\\": \\"git push -f\\"","command":"%s","timeout":5}}' "$tool" "$command" 2>/dev/null |
     CLAUDE_PROJECT_DIR="$tmp/$dir" "$BASH" "$root/hooks/guard.sh" 2>&1)
   status=$?
   n=$((n + 1))

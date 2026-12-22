@@ -26,6 +26,7 @@ a branch with a `/` (`origin/main`, `feat/x`) together with a path that starts w
 - On Windows, did a review cover files or folders whose name starts with a dot, such as `.github/` or
   `.claude/`? Ask for that review again if you relied on it. There is nothing to set up or change.
 - `tests/structure-test.sh` now fails on a rule that reads a file with `git show` by branch name.
+- `tests/guard-test.sh` could fail by chance, when the hook stopped before the test had written its input.
 - No eval run for this version: no eval case exports files from a branch with a `/` in its name.
 
 Reach, the 14 days up to 2026-12-22, as GitHub counts them: 4 unique visitors of the repository
