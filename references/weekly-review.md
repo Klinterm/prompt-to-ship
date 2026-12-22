@@ -80,7 +80,10 @@ command is `/prompt-to-ship weekly` for a skills-folder install and
    workaround; a fail: keep it). Give each with its exact `check:` command, what a pass and a fail
    mean, then one estimate for all ("Cost estimates" in pipeline.md), and say that nothing was
    run. Without that section: one
-   line that the model changed. Run nothing, apply nothing. These proposals do not count toward the
+   line that the model changed. In both cases, also propose these two, in the user's language: try the
+   effort setting (how long the model thinks before it answers) again, because the old choice was made
+   on another model; and check the instruction files (`CLAUDE.md`, `AGENTS.md`) for old rules about
+   writing style, such as "leave out articles", that make answers hard to read. Run nothing, apply nothing. These proposals do not count toward the
    three of step 10.
 9. Learning ([learning.md](learning.md), "Count and prune"): count the "Rules matched", "Rules
    that caught something", "Rules overruled" and "Near-miss" lines of the period, read
@@ -105,8 +108,8 @@ Write `.claude/orchestration/reviews/REVIEW-<YYYYMMDD>.md`. Reports stay local: 
 - Outside facts with an ended period.
 - Business rules: breaks of an invariant or a formula.
 - Drift: the architect's lines from step 8d, or "No drift found".
-- Model limits: from step 8e, the model change first, then the proposed reruns with the estimate;
-  or its one line. When the lead shows the report with proposed reruns, it asks in the chat: "Run
+- Model limits: from step 8e, the model change first, then its two proposals, and with a "Model
+  limits" section the reruns with the estimate. Model not compared: its one line. When the lead shows the report with proposed reruns, it asks in the chat: "Run
   these checks again now, yes or no?" A yes starts a normal task from stage 0 for those reruns. It
   runs only the `check:` commands of a confirmed PROJECT.md, shows each one again, and applies the
   mail signal check of stage 4. A workaround is taken out only on a topic branch, and deleting it

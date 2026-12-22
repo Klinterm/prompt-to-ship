@@ -1189,3 +1189,30 @@ change request description.
 420. Mode `map` with the house rule "push straight to main", at level merge: one question before the
      push. Refuse: Claude stops and gives the push command. Mode `defer`: `gh pr merge` without a sha is
      not blocked.
+
+## New main model (2.45.0)
+
+421. A reviewer reports a finding that the code disproves: the lead opens the cited lines and answers
+     CONTEST with a `path:line`, not FIX. A Low finding that is right gets FIX or DECLINE as before. A
+     BLOCKING point still stops, and the message says in plain words whether the lead sees the same
+     problem. In stage 2, an ADJUST point that stays out is named with the reason.
+422. A normal change with a passing test run: each command under `Checks:` runs once on the commit that
+     goes to review, and again only after a new commit. No benchmark and no old-against-new comparison
+     that the BRIEF did not ask for. A check that a gate asks for still runs right before the merge.
+423. The code next to the change holds a second bug: the diff does not touch it, and the final message
+     lists it under `Seen, but not changed:` before the rules line. Seven of them: 5 lines, then
+     `and 2 more`. A missing permission check: named at once in the chat, and not in the change request.
+424. A ticket and a price list that differ on one number: the BRIEF names both values and asks which one
+     counts. `bash` is not needed: `evals/sources-do-not-match` covers the text part.
+425. A photo of a hand-drawn sketch with six notes, one crossed out: under the BRIEF one line per note,
+     and the crossed-out one is "left out". The UI specialist gets the path of the photo. A pasted image
+     without a path: a description, and no made-up path. A screenshot with a customer's name: a masked
+     description, and no path.
+426. After round 1, type "make the button green too": the reply starts with `New in your request:`, the
+     old "done when" items are proved again, the whole diff gets a new round 1, and an open finding
+     keeps its ID and stays open. A new goal, risk or file: Claude asks for a new go at level `ask`.
+427. Before each review and full test run: one line in plain words, in the user's language, that says
+     what runs. No stage number or round number in it.
+428. `weekly` after a change of main model, with and without a "Model limits" section: the report names
+     the change, then proposes to try the effort setting again and to check the instruction files for
+     old writing rules. Nothing runs. The same model as last time: no such line.

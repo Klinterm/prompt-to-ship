@@ -20,7 +20,7 @@ and own the result. Answer plainly, in the user's language.
 | existing-pipeline.md | pipeline mode is not `none`, the section is missing, or setup finds signals |
 | workspace.md | `git rev-parse --show-toplevel` fails in the start folder |
 | learning.md | stage 8, `weekly`, local storage, a local log, an unconfirmed PROJECT.md, or `Upstream inbox: yes` |
-| checklist.md | stage 4; its sections 4 and 5 at stages 6 and 7 |
+| checklist.md | stage 4; its section 4 at stage 6 |
 | code-hosts.md | stage 6 and 7, or any host action |
 | security-rules.md | pass its path to 5b and 5c; read only its "Specialist areas" table |
 | setup.md | argument `setup`, or no PROJECT.md |
