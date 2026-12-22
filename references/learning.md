@@ -41,7 +41,8 @@ files and the log live in the workspace folder, and the state in the workspace s
   can lead to another computer (`//...`, or a folder `net` or `proc` at the root or right after the
   `../` of a relative path) or has a form that git does not write (a backslash, `/./`, a later `/../`).
   They also stay silent when the git folder is not the `.git` folder of the main worktree (a bare
-  repository, `--separate-git-dir`). The skill still works when it loads.
+  repository, `--separate-git-dir`). The skill still works when it loads. Limit: the hooks do not
+  recognise a mapped drive, a link, or another folder than `/net` where the system mounts other computers.
 - Local files have no history in git, so a change outside the pipeline is invisible. After each
   write to rules.md, store its hash (gates.md, "File hash") with `git config --local
   orchestration.rulesConfirmed <hash>`. At stage 0 (with the other state keys, gates.md), if the hash differs, show the difference and

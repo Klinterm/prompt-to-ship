@@ -14,12 +14,12 @@ if [ ! -f "$f" ] && [ -f "$folder/.git" ]; then
     "gitdir: "*/.git/worktrees/*)
       line="${line#gitdir: }"
       # The hook stays offline. In the root folder, //, /net and /proc (in Git Bash) can lead to another
-      # computer. Git writes ../ only at the start, and no backslash.
+      # computer. macOS ignores the case of /net. Git writes ../ only at the start, and no backslash.
       rest="$line"
       while [ "$rest" != "${rest#../}" ]; do rest="${rest#../}"; done
       [ "$rest" = "$line" ] || rest="/$rest"
       case "$rest" in
-        /proc/* | /net/* | *//* | */./* | */../* | *\\*) exit 0 ;;
+        /proc/* | /[Nn][Ee][Tt]/* | *//* | */./* | */../* | *\\*) exit 0 ;;
       esac
       case "$line" in
         /* | ?:*) ;;

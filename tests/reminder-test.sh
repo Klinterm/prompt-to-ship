@@ -2,6 +2,8 @@
 # Checks hooks/reminder.sh with a fake home folder and a fake project. Run: bash tests/reminder-test.sh
 root="$(cd "$(dirname "$0")/.." && pwd)"
 tmp=$(mktemp -d) && [ -d "$tmp" ] || { echo "FAIL: no temp folder"; exit 1; }
+# The hooks refuse a path with a double slash, and the name of a temp folder can hold one: pwd removes it.
+tmp=$(cd "$tmp" && pwd) || exit 1
 trap 'rm -rf "$tmp"' EXIT
 fail=0
 n=0
@@ -34,17 +36,23 @@ decoy "$tmp/proj/.git/modules/submodule"
 mkdir -p "$tmp/back"
 decoy "$tmp/back\\slash"
 linked backslash "$tmp/back\\slash/.git/worktrees/x"
-# A path that starts with // and still reaches the test folder without the network. Windows needs //?/.
-if windows=$(cygpath -m "$tmp" 2>/dev/null); then slashes="//?/$windows"; else slashes="/$tmp"; fi
+# Two paths that a hook must not open, and that still reach the test folder without the network: one that
+# starts with //, and one through /proc, which in Git Bash also leads to network folders. macOS has no
+# /proc: there the two cases with it prove nothing.
+if windows=$(cygpath -m "$tmp" 2>/dev/null); then
+  slashes="//?/$windows"
+  proc="/proc/cygdrive/${windows%%:*}${windows#*:}"
+else
+  slashes="/$tmp"
+  proc="/proc/self/root$tmp"
+fi
 [ -f "$slashes/proj/.claude/orchestration/PROJECT.md" ] || { echo "FAIL: the // path does not reach the test folder"; fail=1; }
 linked network "$slashes/proj/.git/worktrees/network"
-# In Git Bash, /proc also leads to network folders. These paths reach the test folder through /proc, by its
-# full name and up from the project folder. macOS has no /proc: there these two cases prove nothing.
-top="../../../../../../../../../../../.."
-linked proc "/proc/self/root$tmp/proj/.git/worktrees/proc"
-linked proc-relative "$top/proc/self/root$tmp/proj/.git/worktrees/proc-relative"
+top="..$(printf '/..%.0s' {1..30})" # deeper than any temp folder; an extra step up stays in the root folder
+linked proc "$proc/proj/.git/worktrees/proc"
+linked proc-relative "$top$proc/proj/.git/worktrees/proc-relative"
 if [ -d /proc/self ]; then
-  for path in "/proc/self/root$tmp/proj" "$tmp/proc-relative/$top/proc/self/root$tmp/proj"; do
+  for path in "$proc/proj" "$tmp/proc-relative/$top$proc/proj"; do
     [ -f "$path/.claude/orchestration/PROJECT.md" ] || { echo "FAIL: the /proc path does not reach the test folder"; fail=1; }
   done
 fi

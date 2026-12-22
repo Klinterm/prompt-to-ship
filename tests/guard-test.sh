@@ -5,6 +5,8 @@
 # GUARD_AWKS="gawk mawk" also runs every case with those awks. A named awk that is missing fails.
 root="$(cd "$(dirname "$0")/.." && pwd)"
 tmp=$(mktemp -d) && [ -d "$tmp" ] || { echo "FAIL: no temp folder"; exit 1; }
+# The hooks refuse a path with a double slash, and the name of a temp folder can hold one: pwd removes it.
+tmp=$(cd "$tmp" && pwd) || exit 1
 trap 'rm -rf "$tmp"' EXIT
 fail=0
 n=0
