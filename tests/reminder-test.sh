@@ -10,8 +10,33 @@ export HOME="$tmp/home"
 mkdir -p "$HOME/.claude/prompt-to-ship" "$tmp/plain" "$tmp/proj/.claude/orchestration"
 echo "Pipeline mode: none" > "$tmp/proj/.claude/orchestration/PROJECT.md"
 mine=$(sed -n 's/.*"version": *"\([0-9.]*\)".*/\1/p' "$root/.claude-plugin/plugin.json" | head -n 1)
+# The hook compares dates. In this time zone it is now between 12:00 and 13:00, so midnight never falls
+# inside the run.
+hour=$(date -u +%H)
+export TZ="TEST$((10#$hour - 12))"
 today=$(date +%F)
 cache="$HOME/.claude/prompt-to-ship/version-check"
+
+# A linked worktree without the file: git leaves out PROJECT.md there when it is excluded from git.
+linked() { # folder name, and the path in its .git file
+  mkdir -p "$tmp/$1"
+  printf 'gitdir: %s\n' "$2" > "$tmp/$1/.git"
+}
+# A PROJECT.md that the hook must not use. It has to exist, or its case passes without the rule.
+decoy() { mkdir -p "$1/.claude/orchestration" && echo "Pipeline mode: none" > "$1/.claude/orchestration/PROJECT.md"; }
+linked linked "$tmp/proj/.git/worktrees/linked"
+linked linked-relative "../proj/.git/worktrees/linked-relative"
+linked linked-plain "$tmp/plain/.git/worktrees/linked-plain"
+linked submodule "../proj/.git/modules/submodule"
+decoy "$tmp/proj/.git/modules/submodule"
+# On Windows back\slash is the folder back/slash; elsewhere the backslash is part of the name.
+mkdir -p "$tmp/back"
+decoy "$tmp/back\\slash"
+linked backslash "$tmp/back\\slash/.git/worktrees/x"
+# A path that starts with // and still reaches the test folder without the network. Windows needs //?/.
+if windows=$(cygpath -m "$tmp" 2>/dev/null); then slashes="//?/$windows"; else slashes="/$tmp"; fi
+[ -f "$slashes/proj/.claude/orchestration/PROJECT.md" ] || { echo "FAIL: the // path does not reach the test folder"; fail=1; }
+linked network "$slashes/proj/.git/worktrees/network"
 
 check() { # name, project dir, grep pattern that must match ("" = output must be empty), and "no" to forbid it
   local name="$1" dir="$2" want="$3" not="$4" out
@@ -27,6 +52,12 @@ check() { # name, project dir, grep pattern that must match ("" = output must be
 }
 
 check "not opted in" "$tmp/plain" ""
+check "linked worktree: reminder" "$tmp/linked" "ORCHESTRATION REMINDER"
+check "linked worktree, relative path: reminder" "$tmp/linked-relative" "ORCHESTRATION REMINDER"
+check "linked worktree of a repository that did not opt in" "$tmp/linked-plain" ""
+check "submodule: not a linked worktree" "$tmp/submodule" ""
+check "network path: never opened" "$tmp/network" ""
+check "backslash in the path: never opened" "$tmp/backslash" ""
 rm -f "$cache"
 check "no cache: check due" "$tmp/proj" "daily version check is due"
 check "no cache: reminder still there" "$tmp/proj" "ORCHESTRATION REMINDER"
@@ -64,7 +95,15 @@ check "key in another section: no off switch" "$tmp/proj" "99.0.0 is out"
 rm -f "$HOME/.gitconfig"
 echo "Pipeline mode: defer" > "$tmp/proj/.claude/orchestration/PROJECT.md"
 check "defer mode: its own reminder" "$tmp/proj" "99.0.0 is out"
+check "defer mode in a linked worktree: its own reminder" "$tmp/linked" "Pipeline mode: defer"
 check "defer mode: gate 15 read" "$tmp/proj" "read gate 15 in full in references/gates.md of the folder that the prompt-to-ship skill loaded from"
+
+# Both hooks find PROJECT.md with the same lines. A fix in one of them must reach the other.
+n=$((n + 1))
+lookup() { sed -n '/^folder=/,/^\[ -f "\$f" \] || exit 0$/p' "$root/hooks/$1"; }
+guard=$(lookup guard.sh)
+[[ "$guard" == *worktrees* && "$guard" == *"|| exit 0" ]] || { echo "FAIL lookup: not found in guard.sh"; fail=1; }
+[ "$guard" = "$(lookup reminder.sh)" ] || { echo "FAIL lookup: reminder.sh and guard.sh differ"; fail=1; }
 
 # A slow bash start on Windows took over 10 s, so the hook was cancelled and the prompt got no
 # reminder. A missing key falls back to the host default; decide that on purpose, not by accident.
