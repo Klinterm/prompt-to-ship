@@ -255,6 +255,7 @@ if [ -z "$1" ]; then
   printf 'Run `git show origin/main:.github/x`.\n' >> "$tmp/references/states.md"
   printf 'Run `git show "$ref:$p"`.\n' >> "$tmp/references/ui.md"
   printf 'Run `git -C <folder> show <sha>:<path>`, not `<ref>:<path>`.\n' >> "$tmp/references/tidy.md"
+  printf 'Run `git show "${sha}:${p}"` or `git show <target sha>:<path>`.\n' >> "$tmp/references/tidy.md"
   printf 'Run `git show "$sha:$p"`, never `git show ":$p"`: `git show --format=%%h:%%s`.\n' >> "$tmp/references/tidy.md"
   planted=$(bash "$0" "$tmp" 2>&1)
   for p in debug learning setup; do
@@ -494,7 +495,7 @@ for f in "$root/SKILL.md" "$root"/references/*.md "$root"/agents/*.md "$root"/sk
   [ -f "$f" ] || continue
   while IFS= read -r hit; do
     [ -n "$hit" ] && err "shows a ref by name: ${f#$root/}:$hit. Use <sha>:<path> (pipeline.md, Paths in git commands)."
-  done <<< "$(sed -e 's/<sha>:/<sha> /g' -e 's/\$sha:/$sha /g' "$f" \
+  done <<< "$(sed -e 's/\(<[^<>]*sha>\):/\1 /g' -e 's/\$sha:/$sha /g' -e 's/\${sha}:/$sha /g' "$f" \
     | grep -nE 'git( [^`]*)? show [^`]*[^ "`]:[^ %`]')"
 done
 

@@ -28,6 +28,8 @@ that pipeline.md, "Follow-up rounds" allows, and the local checks ran on it. `--
 lists both the old and the new path of a moved file; without it, moving a file out of a forced
 path hides it. `<target>` is the commit sha of the target branch, from pipeline.md, "Git history for
 agents" (the bullet "Paths in git commands"), because a tag can have the short name of a branch.
+Without a sha, run no diff: the risk is high. In a new repository, as that bullet defines it, every
+path of the reviewed sha counts as changed.
 Any match makes the risk high. PROJECT.md may add paths, never remove them.
 
 How a pattern matches:
@@ -94,8 +96,9 @@ Follow the imports in the targets too, with a visited list, at most 5 levels dee
 included), 200 lines and 20 KB each. When a cap cuts the scan, tell the user in one line:
 `Import scan cut at <cap>: imports after that point were not checked.`
 - A branch without a sha, as that bullet defines it, makes the risk high. Tell the user in one line:
-  `Import scan not run on <branch>: <cause>.` Its exception for a new repository holds here too: no
-  line, and no higher risk.
+  `Import scan not run on <branch>: <cause>.`, with the name in the `?` form of that bullet. In a new
+  repository, as that bullet defines it, there is nothing to scan on the target: no line, and no higher
+  risk for that.
 - A target that the diff touches makes the risk high.
 - A file that the diff touches (an instruction file or a target) makes the risk high when it cannot
   be read as text, is a link (mode 120000), is cut by a cap, or names a target that fails the checks

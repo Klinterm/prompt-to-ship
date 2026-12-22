@@ -58,8 +58,7 @@ runs." Draw nothing before the answer.
    which gives the `<sha>` of each branch for the next two,
    `git ls-tree -r -z --full-name --name-only <sha>` and
    `git --literal-pathspecs show --no-textconv --no-ext-diff <sha>:<path>`.
-   - A ref name uses only letters, digits and `. / _ - : = @ ^ ~ , + %`, and starts with no `-`,
-     `~` or `/`. Pass it as one single-quoted value. Never use `eval` or a built command string.
+   - A branch name goes into no command, only its `<sha>`. Never use `eval` or a built command string.
    - Every path follows the path parts of pipeline.md, "Git history for agents" (the bullet "Paths
      in git commands"): which shell and which `git` it uses (never a `.cmd` or `.bat` file), a branch
      without a sha, where a path comes from, how it stays out of the command text, the skip list, and

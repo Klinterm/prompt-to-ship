@@ -15,11 +15,13 @@ a branch with a `/` (`origin/main`, `feat/x`) together with a path that starts w
   a workspace folder's own rules on its target branch. In Git Bash, the lead could never read those
   rules from `origin/<branch>`, so a stricter limit that was only there did not count.
 - When git does not know a branch, or cannot list its files, the lead now says so. A change is then high
-  risk, and a workspace folder stays at level `ask`. A new repository without a commit is no problem.
+  risk, and a workspace folder stays at level `ask`. In a new repository without a commit, every file
+  counts as changed.
 - A history search for a word that starts with `/`, such as `/api/users`, found nothing in Git Bash, also
   without a warning. The same went for the history of a file in a folder such as `@/`. Both now work.
 - Safer: a tag with the name of a branch, such as `origin/main`, can no longer stand in for that branch
-  in the reviewers' files, the check for high-risk files or a workspace folder's rules.
+  in the reviewers' files, the check for high-risk files or a workspace folder's rules. A branch name
+  always stands between quotes in a command.
 - On Windows, did a review cover files or folders whose name starts with a dot, such as `.github/` or
   `.claude/`? Ask for that review again if you relied on it. There is nothing to set up or change.
 - `tests/structure-test.sh` now fails on a rule that reads a file with `git show` by branch name.

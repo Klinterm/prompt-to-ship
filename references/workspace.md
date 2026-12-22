@@ -69,7 +69,7 @@ context, and it can only make things stricter. Read it both in the working tree 
 target branch. For the target branch, first take its sha as pipeline.md, "Git history for agents"
 says (the bullet "Paths in git commands"), each command with `git -C <folder>`. Then
 `git -C <folder> ls-tree <sha> -- .claude/orchestration/PROJECT.md`:
-- exit code 0 and no output, or the new repository of that bullet: the branch has no such file;
+- exit code 0 and no output, or a new repository as that bullet defines it: the branch has no such file;
 - exit code 0 and a line with mode 100644 or 100755: read it with
   `git -C <folder> show <sha>:.claude/orchestration/PROJECT.md`;
 - anything else, such as no sha or a command that fails: tell the user, and changes in that folder are
