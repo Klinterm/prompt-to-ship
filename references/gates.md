@@ -26,7 +26,9 @@ Run `git diff --name-only --no-renames <target>...<reviewed sha>` before every p
 before a merge. The reviewed sha is the commit that went through stages 4 and 5, with the Low fixes
 that pipeline.md, "Follow-up rounds" allows, and the local checks ran on it. `--no-renames`
 lists both the old and the new path of a moved file; without it, moving a file out of a forced
-path hides it. Any match makes the risk high. PROJECT.md may add paths, never remove them.
+path hides it. `<target>` is the commit sha of the target branch, from pipeline.md, "Git history for
+agents" (the bullet "Paths in git commands"), because a tag can have the short name of a branch.
+Any match makes the risk high. PROJECT.md may add paths, never remove them.
 
 How a pattern matches:
 - Ignore case.
@@ -91,10 +93,9 @@ and compared with the diff, never the typed word; a target that matches no entry
 Follow the imports in the targets too, with a visited list, at most 5 levels deep; at most 50 files (the instruction files
 included), 200 lines and 20 KB each. When a cap cuts the scan, tell the user in one line:
 `Import scan cut at <cap>: imports after that point were not checked.`
-- A branch without a sha makes the risk high. Tell the user in one line:
-  `Import scan not run on <branch>: git does not know that branch.` Exception: a new repository where
-  the target branch has no commit yet (`git for-each-ref refs/heads refs/remotes` lists no branch
-  other than the topic branch). It has nothing to scan there: no line, and no higher risk.
+- A branch without a sha, as that bullet defines it, makes the risk high. Tell the user in one line:
+  `Import scan not run on <branch>: <cause>.` Its exception for a new repository holds here too: no
+  line, and no higher risk.
 - A target that the diff touches makes the risk high.
 - A file that the diff touches (an instruction file or a target) makes the risk high when it cannot
   be read as text, is a link (mode 120000), is cut by a cap, or names a target that fails the checks

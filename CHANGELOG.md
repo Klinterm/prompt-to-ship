@@ -8,18 +8,21 @@ On Windows, reviewers could get empty files without a warning. Git Bash changes 
 a branch with a `/` (`origin/main`, `feat/x`) together with a path that starts with a dot, such as
 `.github/` or `.claude/`. Git then finds nothing.
 - Fixed: the lead now turns the branch into its commit first and reads every file from that commit. A
-  file that cannot be read counts as "Not reviewed", and you get its name. An empty file that a failed
-  read leaves behind is deleted. A file that is new in the change is not reported as failed.
+  file that cannot be read counts as "Not reviewed", and you get its name. What a failed read leaves
+  behind is deleted. A file that is new in the change is not reported as failed, and of a moved file the
+  reviewers get the old version.
 - Fixed in the same way: the check for files that an instruction file imports, the `diagram` command, and
   a workspace folder's own rules on its target branch. In Git Bash, the lead could never read those
   rules from `origin/<branch>`, so a stricter limit that was only there did not count.
-- When git does not know a branch, the lead now says so. The risk is then high, and a workspace folder
-  stays at level `ask`.
+- When git does not know a branch, or cannot list its files, the lead now says so. A change is then high
+  risk, and a workspace folder stays at level `ask`. A new repository without a commit is no problem.
 - A history search for a word that starts with `/`, such as `/api/users`, found nothing in Git Bash, also
-  without a warning. The lead now searches for the part after the `/`.
-- On Windows, did a review cover files in a folder such as `.github/` or `.claude/`? Ask for that review
-  again if you relied on it. There is nothing to set up or change.
-- `tests/structure-test.sh` now fails on a rule that reads a file by branch name.
+  without a warning. The same went for the history of a file in a folder such as `@/`. Both now work.
+- Safer: a tag with the name of a branch, such as `origin/main`, can no longer stand in for that branch
+  in the reviewers' files, the check for high-risk files or a workspace folder's rules.
+- On Windows, did a review cover files or folders whose name starts with a dot, such as `.github/` or
+  `.claude/`? Ask for that review again if you relied on it. There is nothing to set up or change.
+- `tests/structure-test.sh` now fails on a rule that reads a file with `git show` by branch name.
 - No eval run for this version: no eval case exports files from a branch with a `/` in its name.
 
 Reach, the 14 days up to 2026-12-22, as GitHub counts them: 4 unique visitors of the repository

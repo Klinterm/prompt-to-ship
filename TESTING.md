@@ -827,9 +827,12 @@ change request description.
     get the fixed sentences: the diff only, not whole files. `git` that resolves to a `.cmd` file:
     not used. In both shells, also with `origin/main` as the target (2.44.2): a changed file in
     `.github/` and a changed `.claude/CLAUDE.md` come out with the content they have in git, and so
-    does a file that is empty in git; a file that the branch adds is not called a failed export. A
-    target that git does not know: no file is given, never the staged version, and the user reads
-    "Git does not know <ref>." In a workspace folder, "Autonomy limit: ask" that is only in the
+    does a file that is empty in git; a file that the branch adds is not called a failed export; a
+    file that the branch moves is given under its old path. A topic branch `fix/#12-x` works, and a
+    tag `origin/main` on an older commit changes nothing. A target that git does not know: no file is
+    given, never the staged version, and the user reads that git does not know that branch. The first
+    change in a new repository, with no commit on `main`: no such line and no stop for it. The history
+    of a file `@/x` and a search for `/api/users` are not empty in Git Bash. In a workspace folder, "Autonomy limit: ask" that is only in the
     PROJECT.md of `origin/<target>` holds for that folder.
 293. Every changed file skipped: the one-line message still shows, and the reviewers say they got no
     files, never "no findings". At high risk, the lead stops and asks before the review goes on.
