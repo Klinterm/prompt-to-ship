@@ -26,7 +26,11 @@ Run `git diff --name-only --no-renames <target>...<reviewed sha>` before every p
 before a merge. The reviewed sha is the commit that went through stages 4 and 5, with the Low fixes
 that pipeline.md, "Follow-up rounds" allows, and the local checks ran on it. `--no-renames`
 lists both the old and the new path of a moved file; without it, moving a file out of a forced
-path hides it. Any match makes the risk high. PROJECT.md may add paths, never remove them.
+path hides it. `<target>` is the commit sha of the target branch, from pipeline.md, "Git history for
+agents" (the bullet "Paths in git commands"), because a tag can have the short name of a branch.
+Without a sha, run no diff: the risk is high. Only in a new repository, as that bullet defines it, take
+the changed files from there, and let them set the risk.
+Any match makes the risk high. PROJECT.md may add paths, never remove them.
 
 How a pattern matches:
 - Ignore case.
@@ -81,16 +85,20 @@ risk table judges a folder `tokens` that holds access tokens.
 
 Imports. On the target branch and on the reviewed sha (before a merge again, on the current
 tip of the target branch and on the reviewed sha), list the tree with
-`git ls-tree -r -z --full-name <ref>`, which shows each mode, and keep the instruction files. Read
-each with `git show --no-textconv <ref>:<path>`, using the exact path of its tree entry in the bash
-NUL loop of pipeline.md, "Git history for agents" (the bullet "Paths in git commands"). Take every
-`@<path>` word; only a closed code block or a matching pair of backtick runs hides one. A target is
+`git ls-tree -r -z --full-name <sha>`, which shows each mode, and keep the instruction files. Read
+each with `git show --no-textconv <sha>:<path>`, using the exact path of its tree entry in the bash
+NUL loop of pipeline.md, "Git history for agents" (the bullet "Paths in git commands", which also
+says how a branch gives its sha). Take every `@<path>` word; only a closed code block or a matching pair of backtick runs hides one. A target is
 relative to the file that names it, normalised, and compared with the tree entries after Unicode
 NFC and case folding, without trailing dots or spaces. Every entry that matches is read, followed
 and compared with the diff, never the typed word; a target that matches no entry is never read.
 Follow the imports in the targets too, with a visited list, at most 5 levels deep; at most 50 files (the instruction files
 included), 200 lines and 20 KB each. When a cap cuts the scan, tell the user in one line:
 `Import scan cut at <cap>: imports after that point were not checked.`
+- A branch without a sha, as that bullet defines it, makes the risk high. Tell the user in one line:
+  `Import scan not run on <branch>: <cause>.`, with the name in the `?` form of that bullet. In a new
+  repository, as that bullet defines it, there is nothing to scan on the target: no line, and no higher
+  risk for that.
 - A target that the diff touches makes the risk high.
 - A file that the diff touches (an instruction file or a target) makes the risk high when it cannot
   be read as text, is a link (mode 120000), is cut by a cap, or names a target that fails the checks
@@ -255,8 +263,9 @@ under the rules in this file, not a replacement.
   environments". It does not see an alias, a script, `sh -c`, a command inside a heredoc, another
   git command that pushes (`git subtree push`), `gh api`, another host tool, a connector, a program
   called by its full path, or a command over 60,000 characters. Without PROJECT.md in the working
-  copy (or, in a linked worktree, in the main one, not on a network path), without bash or awk, or when the hook takes longer
-  than its limit, the command runs. A repository whose settings the user trusted can switch hooks off.
+  copy (or, in a linked worktree, in the main one, unless its path has a form that the hook refuses:
+  learning.md, "Storage and markers", the line on linked worktrees), without bash or awk, or when the
+  hook takes longer than its limit, the command runs. A repository whose settings the user trusted can switch hooks off.
 
 ## Every merge and release
 

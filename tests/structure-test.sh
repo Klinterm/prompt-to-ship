@@ -22,6 +22,9 @@
 #    table of setup.md is forced high. In those bullets each backticked word is a pattern, so an
 #    example in backticks fails on purpose; only "Access and secrets" may hold examples.
 # k. Every row of a markdown table has as many cells as its header.
+# l. No `git show` command has a branch or ref before the colon, by name, placeholder or variable: only
+#    `<sha>:<path>` or "$sha:$p". Git Bash rewrites origin/main:.github/x, and the export is then empty.
+#    A command split over two lines is not seen.
 # Without a root argument it first proves itself: planted defects in a temp copy must make it fail.
 root="${1:-$(cd "$(dirname "$0")/.." && pwd)}"
 fail=0
@@ -245,11 +248,26 @@ if [ -z "$1" ]; then
   printf 'Store `git hash-object planted.md`.\n' >> "$tmp/references/debug.md"
   printf 'Use `git hash-object --stdin-paths`.\n' >> "$tmp/references/learning.md"
   printf 'Use `git hash-object --stdin --path=x`.\n' >> "$tmp/references/setup.md"
+  # The forms of l, and next to them the right forms and the warning in the rule, which must stay quiet.
+  printf 'Run `git show --no-textconv <ref>:<path>`.\n' >> "$tmp/references/debug.md"
+  printf 'Run `git -C <folder> show <remote>/<target>:x`.\n' >> "$tmp/references/learning.md"
+  printf 'Run `git --literal-pathspecs show <branch>:<path>`.\n' >> "$tmp/references/setup.md"
+  printf 'Run `git show origin/main:.github/x`.\n' >> "$tmp/references/states.md"
+  printf 'Run `git show "$ref:$p"`.\n' >> "$tmp/references/ui.md"
+  printf 'Run `git -C <folder> show <sha>:<path>`, not `<ref>:<path>`.\n' >> "$tmp/references/tidy.md"
+  printf 'Run `git show "${sha}:${p}"` or `git show <target sha>:<path>`.\n' >> "$tmp/references/tidy.md"
+  printf 'Run `git show "$sha:$p"`, never `git show ":$p"`: `git show --format=%%h:%%s`.\n' >> "$tmp/references/tidy.md"
   planted=$(bash "$0" "$tmp" 2>&1)
   for p in debug learning setup; do
     printf '%s\n' "$planted" | grep -Fq "hashes by path: references/$p.md" \
       || err "self-check: a planted hash by path in $p.md was not caught"
   done
+  for p in debug learning setup states ui; do
+    printf '%s\n' "$planted" | grep -Fq "shows a ref by name: references/$p.md" \
+      || err "self-check: a planted git show with a ref in $p.md was not caught"
+  done
+  printf '%s\n' "$planted" | grep -Fq 'shows a ref by name: references/tidy.md' \
+    && err "self-check: a git show with a sha was reported"
 fi
 
 # a. References to sections.
@@ -470,6 +488,16 @@ done <<< "$(cd "$root" && find SKILL.md README.md references agents skills -name
     n = gsub(/[|]/, "", row) + 1
     if (!want) want = n
     else if (n != want) print FILENAME ":" FNR ": cells in this row: " n ", in its header: " want ". Make them equal." }' {} +)"
+
+# l. A ref before the colon of git show.
+for f in "$root/SKILL.md" "$root"/references/*.md "$root"/agents/*.md "$root"/skills/*/SKILL.md \
+  "$root"/skills/*/references/*.md; do
+  [ -f "$f" ] || continue
+  while IFS= read -r hit; do
+    [ -n "$hit" ] && err "shows a ref by name: ${f#$root/}:$hit. Use <sha>:<path> (pipeline.md, Paths in git commands)."
+  done <<< "$(sed -e 's/\(<[^<>]*sha>\):/\1 /g' -e 's/\$sha:/$sha /g' -e 's/\${sha}:/$sha /g' "$f" \
+    | grep -nE 'git( [^`]*)? show [^`]*[^ "`]:[^ %`]')"
+done
 
 [ "$fail" = 0 ] && echo "structure-test: all checks pass"
 exit "$fail"

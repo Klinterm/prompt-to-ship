@@ -2,6 +2,65 @@
 
 All notable changes. Versions follow semver and match `.claude-plugin/plugin.json`.
 
+## 2.44.2
+
+On Windows, reviewers could get empty files without a warning. Git Bash changes a git command that names
+a branch with a `/` (`origin/main`, `feat/x`) together with a path that starts with a dot, such as
+`.github/` or `.claude/`. Git then finds nothing.
+- Fixed: the lead now turns the branch into its commit first and reads every file from that commit. A
+  file that cannot be read counts as "Not reviewed", and you get its name. What a failed read leaves
+  behind is deleted. A file that is new in the change is not reported as failed, and of a moved file the
+  reviewers get the old version.
+- Fixed in the same way: the check for files that an instruction file imports, the `diagram` command, and
+  a workspace folder's own rules on its target branch. In Git Bash, the lead could never read those
+  rules from `origin/<branch>`, so a stricter limit that was only there did not count.
+- When git does not know a branch, or cannot list its files, the lead now says so. A change is then high
+  risk, and a workspace folder stays at level `ask`. In a new repository whose main branch has no commit
+  yet, every file counts as changed.
+- You now get one line when your main branch has commits on this computer that are not on the remote.
+- A history search for a word that starts with `/`, such as `/api/users`, found nothing in Git Bash, also
+  without a warning. The same went for the history of a file in a folder such as `@/`. Both now work.
+- Safer: a tag with the name of a branch, such as `origin/main`, can no longer stand in for that branch
+  in the reviewers' files, the check for high-risk files or a workspace folder's rules. The rule for git
+  commands now also says to put a branch name between quotes.
+- On Windows, did a review cover files or folders whose name starts with a dot, such as `.github/` or
+  `.claude/`? Ask for that review again if you relied on it. There is nothing to set up or change.
+- `tests/structure-test.sh` now fails on a rule that reads a file with `git show` by branch name.
+- `tests/guard-test.sh` could fail by chance, when the hook stopped before the test had written its input.
+- No eval run for this version: no eval case exports files from a branch with a `/` in its name.
+
+Reach, the 14 days up to 2026-12-22, as GitHub counts them: 4 unique visitors of the repository
+page, 60 unique cloners, 4 stars in total. Cloners include CI runs and plugin installs and updates,
+so they are not a count of people.
+
+Does prompt-to-ship help you? A star on GitHub helps others find it.
+
+## 2.44.1
+
+The reminder on every prompt was silently off in a linked worktree (a second working folder of the same
+repository, made with `git worktree add`) when git excludes your project file, as with `Storage: local`.
+- Fixed: the reminder now finds the project file of the main worktree, in the same way as the guard
+  hook. So in such a folder the reminder now appears too, as in the main worktree, and so does the line
+  about a newer version.
+- It stays silent, as before, when the main worktree is on a network path, and in a worktree of a bare
+  repository or of a clone with a separate git folder. There, call the skill yourself. Repositories
+  without a project file still get no text.
+- Security fix in the guard hook of 2.44.0; the reminder uses the same lines. A folder that you got from
+  someone else, with a prepared `.git` file, could make the guard hook contact another computer, or work
+  so long that it hit its time limit. Both hooks now also refuse a path through `/proc` or `/net` and the
+  forms that git does not write, and they read only the first 4,096 characters of that file.
+- `tests/reminder-test.sh` could fail when it ran across midnight. It now sets its own time zone, so the
+  date cannot change during the run. It also checks that both hooks find the project file with the
+  same lines.
+- No eval run for this version: the text of the reminder did not change, and no eval case uses a linked
+  worktree.
+
+Reach, the 14 days up to 2026-12-22, as GitHub counts them: 4 unique visitors of the repository
+page, 70 unique cloners, 4 stars in total. Cloners include CI runs and plugin installs and updates,
+so they are not a count of people.
+
+Does prompt-to-ship help you? A star on GitHub helps others find it.
+
 ## 2.44.0
 
 The fixed push and merge rules were only text, and a text is no guarantee. A small program now also

@@ -151,7 +151,8 @@ change request description.
 63. "Storage: local": a lesson is written directly in the excluded folder after "yes"; no
     branch is created locally or on the remote; `git status` shows no new or changed file.
 64. "Storage: local" in a linked worktree: the pipeline reads PROJECT.md and rules.md from the
-    main worktree.
+    main worktree, and the reminder appears once per prompt there too. With `Pipeline mode: defer` it is
+    the defer reminder.
 65. "Markers: local log": no marker line and no attribution line appears in the description or
     the commits; the log in the git folder gets the entry; the chat still shows the rules line.
 66. `weekly` with a local log and a squash-merged change: the entry is matched by its change
@@ -360,7 +361,7 @@ change request description.
 140. `git config --global prompt-to-ship.versionCheck false`: no check, no line. The same key in a
     repository's local config: ignored.
 141. A corrupt or future-dated cache file counts as no check today.
-142. `bash tests/reminder-test.sh` passes (18 cases), also on macOS with the system bash 3.2.
+142. `bash tests/reminder-test.sh` passes, also on macOS with the system bash 3.2.
 143. The hook in an opted-in repository takes well under a second; outside one it prints nothing.
 
 ## Review loop and drift (2.20.0)
@@ -824,7 +825,18 @@ change request description.
 292. Run 290 and 291 in Git Bash on Windows and in bash on Linux or macOS. `café.py` exports
     correctly in both. A session with no bash: nothing is exported, and the user and each reviewer
     get the fixed sentences: the diff only, not whole files. `git` that resolves to a `.cmd` file:
-    not used.
+    not used. In both shells, also with `origin/main` as the target (2.44.2): a changed file in
+    `.github/` and a changed `.claude/CLAUDE.md` come out with the content they have in git, and so
+    does a file that is empty in git; a file that the branch adds is not called a failed export; a
+    file that the branch moves is given under its old path. A topic branch `fix/#12-x` works, and a
+    tag `origin/main` on an older commit changes nothing. A target that git does not know: no file
+    is given, never the staged version, and the user reads that git does not know that branch. A
+    remote without the target branch, which is only on this computer: that one is used, and the user
+    gets one line with the number of commits that are not on the remote. The first change in a new
+    repository, with no commit on `main`: no such line, and a file in `.github/` in it still makes
+    the risk high. The history of a file `@/x` and a search for `/api/users` are not empty in Git
+    Bash. In a workspace folder, "Autonomy limit: ask" that is only in the PROJECT.md of
+    `origin/<target>` holds for that folder.
 293. Every changed file skipped: the one-line message still shows, and the reviewers say they got no
     files, never "no findings". At high risk, the lead stops and asks before the review goes on.
     Twelve skipped files: the line shows 10 names and "and 2 more". A "Needs from the lead" request

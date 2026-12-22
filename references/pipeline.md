@@ -65,17 +65,17 @@ Never the chat. Always:
   that is not on it is a Low finding, unless the plan was updated; and, for a bug fix, the line
   from checklist.md, section 2 (the failing output from before the fix, or why there is none);
 - the list of changed or planned files, exported from the target branch into a scratch folder
-  (`git show --no-textconv <branch>:<path>`, each path checked as "Git history for agents" says),
+  (`git show --no-textconv <sha>:<path>`, the sha and each path as "Git history for agents" says),
   because a working copy is often on another branch;
 - the path to PROJECT.md, and to `domain.md` when it exists, with "confirmed" or "not confirmed";
 - the rules from `rules.md` whose stage and paths match (see "Rules");
 - for the fresh reviewer in 5a, the instruction files that apply to the changed paths: at the
   repository root and in each folder above a changed file, only the fixed names `CLAUDE.md`,
   `AGENTS.md` and `.claude/CLAUDE.md`. Use a name only when it equals a path of
-  `git ls-tree -r -z --full-name <ref>` byte for byte, with mode 100644 or 100755 (never a link
-  or a submodule), and export it with `git show --no-textconv <ref>:<path>`, never from the
-  working tree ("Paths in git commands"). The ref is the target branch when the diff changes the
-  file (`git diff --name-only --no-renames`), otherwise the topic branch. A file missing on the
+  `git ls-tree -r -z --full-name <sha>` byte for byte, with mode 100644 or 100755 (never a link
+  or a submodule), and export it with `git show --no-textconv <sha>:<path>`, never from the
+  working tree ("Paths in git commands"). The sha is that of the target branch when the diff changes
+  the file (`git diff --name-only --no-renames`), otherwise that of the topic branch. A file missing on the
   target branch counts as added: it is not given, and it is not a skipped path. No file in the
   user's home folder, no import followed. Nearest folder first, then the root; at most 6 files,
   200 lines and 20 KB each; say when cut. These names are not on the secret files list; any
@@ -106,19 +106,48 @@ The agents have no shell, so the lead runs git for them. This holds for every ag
   can steer it. Run it only when it is `git log`, `git show` or `git blame` with plain words
   (letters, digits and `. / _ - : = @ ^ ~ , + %`), only the options `--oneline -n<n> -<n> -S<word>
   -G<word> -L<range> -p --stat --follow --since= --until= --author= --`, and paths that pass
-  "Paths in git commands" below. Add `--no-textconv`, so no diff driver runs. Any other command:
-  show it to the user and wait for the go.
+  "Paths in git commands" below. Add `--no-textconv`, so no diff driver runs, and the prefix that
+  the same bullet gives. Any other command: show it to the user and wait for the go.
 - **Paths in git commands.** The one rule for every file path the lead puts into a git command or a
-  scratch export, also in stage 1. The word set above is for refs and words; this rule is for paths.
+  scratch export, also in stage 1. The word set above is for the refs and words in such a request; this
+  rule is for paths and for the branches they come from.
   - Shell: bash (Git Bash on Windows). Use `git` only when `type -a git` shows an executable file,
     not a `.cmd` or `.bat` file. Without bash, export nothing and run no history command with a path:
     the reviewers get the diff only. Tell the user, in their language: "No bash found: the reviewers
     get the diff only, not whole files." Give each reviewer: "You got the diff only, not whole files
     or their history."
+  - **Commit sha first.** Turn each branch into its commit, in the same script, and use that sha in
+    every command that compares or reads the branch: the diff, `ls-tree` and `git show "$sha:$p"`.
+    `sha=$(git show-ref --verify --hash 'refs/remotes/<remote>/<name>')` for a branch on the remote,
+    `refs/heads/<name>` for one on this computer. Two reasons: Git Bash rewrites
+    `origin/main:.github/...`, and git then finds nothing; and a tag that someone named `origin/main`
+    wins from the branch in every other form.
+  - **Target branch.** The one on the remote, as last fetched. Take the one on this computer only when
+    there is no remote, or when the remote one gives no sha and `git ls-remote --heads <remote>` exits
+    with 0 and does not list it (it was never pushed). When the one on this computer has commits that
+    the remote lacks (`git rev-list --count <remote sha>..<local sha>`, or all commits when it was never
+    pushed), tell the user once, in one line: "<name> on this computer has <n> commits that are not on
+    <remote>. A push of this change can send them too."
+  - **Branch names.** In every command, a branch name stands between single quotes. A name with a `'`
+    or a typographic quote (U+2018 to U+201F) goes into no command.
+  - **No sha.** Git gives none; or a diff or `ls-tree` with that sha does not exit with 0 (write its
+    output to a file in the scratch folder first, and check the exit code); or the name goes into no
+    command. Then run no diff and no `git show` for that branch. With an empty sha, `git diff`
+    compares with `HEAD` and `git show ":$p"` reads the index, both without an error. Every file wanted
+    from it is a failed export. The line to the user then has the cause in place of "Rename them, or
+    read them yourself.", for example "Git does not know the branch <name>.", with the name in the `?`
+    form below.
+  - **New repository**, the exception to "No sha": the target branch has no commit yet. Take it only when
+    both hold: (1) `git for-each-ref refs/heads refs/remotes` lists no branch other than the topic
+    branch; (2) there is no remote, or `git ls-remote --heads <remote>` exits with 0 and lists no
+    branch other than the topic branch. The target then has no files: no failed export and no line. The
+    changed files are all paths that `ls-tree` gives for the topic branch, and the diff is the one with
+    git's empty tree: `git diff 4b825dc642cb6eb9a060e54bf8d69288fbee4904 <branch sha>`.
   - A path comes only from git output with `-z`, run from the repository root:
-    `git diff --name-only -z <target>...<branch>` for changed files, and
-    `git ls-tree -r -z --full-name --name-only <ref>` for planned files that exist. A planned file
-    that does not exist yet is not exported.
+    `git diff --name-only --no-renames -z <target sha>...<branch sha>` for changed files (a moved file
+    gives its old and its new path), and `git ls-tree -r -z --full-name --name-only <sha>` for the
+    files that exist there. Export only a path that this list has. Any other path is not exported.
+    That is no failed export when the file is new in the plan or in the diff; otherwise it is one.
   - A path in a "Needs from the lead" request: the lead writes it with its file-write tool into a file
     in the scratch folder. The script reads that file with `IFS= read -r` and uses the path only when
     it equals one `ls-tree` entry byte for byte; then it uses that entry. Never type a requested path
@@ -142,6 +171,12 @@ The agents have no shell, so the lead runs git for them. This holds for every ag
   - Run `git show`, `git log` and `git blame` as `git --literal-pathspecs`, with `--no-textconv` and
     `--no-ext-diff`, so a bracket is never a pattern and no driver or diff program runs. Put a path
     after `--` where the command allows it.
+  - In Git Bash, put `MSYS_NO_PATHCONV=1` before these three, in the same command. Without it, Git Bash
+    rewrites a word or path such as `-S/api/users`, `@/x` or `a=/x`, and the history is empty without
+    an error. With `git -C`, then write the folder as a relative path or as `C:/...`: git cannot find
+    `/c/...`. Other systems do not need it.
+  - An export succeeded only when `git show` exits with 0. After any other exit code, delete the file
+    that the redirect left: that is a failed export. An empty file with exit code 0 is right.
   - An export writes only inside the scratch folder, in a new folder per task and ref. Check each
     target before writing, and never overwrite a file that is already there. Never run git with its
     working folder inside an export folder: exported files can form a repository.
@@ -258,7 +293,7 @@ in that step.
 - Read the participating code end to end; follow the call chain across files. In a large code
   base, give a wide search to a read-only code search agent and keep only its conclusion.
 - `git log -S<symbol>`, `git log -G<word>`, `git blame -L` for the reasons behind the code; each
-  path as "Paths in git commands" says.
+  word and path as "Paths in git commands" says.
 - If the project has a database: the live schema is the truth, not the models in code.
 - Read the decisions and parked items that PROJECT.md points to.
 - If there is a remote: fetch, and check what others pushed since you last looked.
@@ -376,7 +411,7 @@ in that step.
     repository until the user answers. Then it checks that no
     candidate branch has an upstream
     (`git for-each-ref --format="%(refname:short) %(upstream)" refs/heads/candidate/`), records
-    the tip commit of each candidate branch, and for each candidate runs `git diff --name-only --no-renames <target>...<candidate branch>` and
+    the tip commit of each candidate branch, and for each candidate runs `git diff --name-only --no-renames <target sha>...<that commit>` and
     `git -C <worktree> status --porcelain`: a forced-high path (gates.md) in either output is named
     in the result as one plain line ("This candidate changes <file>. Its checks ran once and will
     not run again."), and they never run again; uncommitted work gets one line too ("This

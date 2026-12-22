@@ -54,17 +54,17 @@ runs." Draw nothing before the answer.
 
 **D2. Verify.** For each chosen area:
 1. The lead runs git, never the agents. Fixed read-only commands only:
-   `git for-each-ref --format="%(refname:short) %(committerdate:short)" refs/remotes refs/heads`,
-   `git ls-tree -r -z --full-name --name-only <ref>` and
-   `git --literal-pathspecs show --no-textconv --no-ext-diff <ref>:<path>`.
-   - A ref name uses only letters, digits and `. / _ - : = @ ^ ~ , + %`, and starts with no `-`,
-     `~` or `/`. Pass it as one single-quoted value. Never use `eval` or a built command string.
+   `git for-each-ref --format="%(objectname) %(refname:short) %(committerdate:short)" refs/remotes refs/heads`,
+   which gives the `<sha>` of each branch for the next two,
+   `git ls-tree -r -z --full-name --name-only <sha>` and
+   `git --literal-pathspecs show --no-textconv --no-ext-diff <sha>:<path>`.
+   - A branch name goes into no command, only its `<sha>`. Never use `eval` or a built command string.
    - Every path follows the path parts of pipeline.md, "Git history for agents" (the bullet "Paths
-     in git commands"): which shell and which `git` it uses (never a `.cmd` or `.bat` file), where a
-     path comes from, how it stays out of the command text, the skip list, and how an export is
-     written. Its reviewer sentence and its high-risk stop do not apply here. A skipped path, a name
-     clash or a failed export goes on the D6 list instead, shown as that rule shows names: each unsafe
-     or non-ASCII character as `?`, at most 10 names, then "and <n> more".
+     in git commands"): which shell and which `git` it uses (never a `.cmd` or `.bat` file), a branch
+     without a sha, where a path comes from, how it stays out of the command text, the skip list, and
+     how an export is written. Its reviewer sentence and its high-risk stop do not apply here. A
+     skipped path, a name clash or a failed export goes on the D6 list instead, shown as that rule
+     shows names: each unsafe or non-ASCII character as `?`, at most 10 names, then "and <n> more".
    - Without bash, export nothing, draw nothing as verified, and say so in the user's language.
 2. Use the remote refs as last fetched. A direct `diagram` request does not fetch; say once: "I do not
    fetch. Run `git fetch` first to see newer work." At the stage 2 offer, stage 1 already fetched when
