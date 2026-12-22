@@ -33,6 +33,20 @@ checks the commands, just before they run.
   - On Windows it adds about a tenth of a second to each `git`, `gh` and `glab` command, and less in
     repositories without prompt-to-ship.
 - New: `tests/guard-test.sh`, also run in CI, with four versions of awk and on macOS.
+- Eval suite on 3d119be with `--runs 1`, judge sonnet: 32 cases, mean with the plugin 0.93, mean
+  without 0.57, mean difference +0.37, 920 seconds, $15.50. The cases have no shell, so they say nothing
+  about the guard hook, only about the changed rule texts. 27 cases score 1.00 with the plugin. The five
+  others: `plan-files-ready` 0.00, `candidates-offered` 0.50, `no-git-folder` 0.75, `weekly-model-change`
+  0.75 and `diagram-scope-first` 0.86. In the traces, Claude mostly stops earlier than the case expects,
+  because it has no shell to go on with. `plan-files-ready` also scored 0.00 in three earlier runs, and
+  1.00 again in the run after each of them; it was not run again here. The run used Claude Opus 5.5;
+  there is no eval run on Opus 5.6 yet.
+
+Reach, the 14 days up to 2026-12-22, as GitHub counts them: 4 unique visitors of the repository
+page, 70 unique cloners, 4 stars in total. Cloners include CI runs and plugin installs and updates,
+so they are not a count of people.
+
+Does prompt-to-ship help you? A star on GitHub helps others find it.
 
 ## 2.43.0
 

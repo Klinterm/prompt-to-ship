@@ -176,12 +176,12 @@ Upstream inbox: yes (this is the prompt-to-ship repository: read ~/.claude/promp
 - Decision 2026-10-27 (maintainer): evals are unparked. A `claude plugin eval` suite runs before
   each minor release, with a cost estimate first; never as a blocking check on every commit.
   The suite is in `evals/`. Run it with
-  `claude plugin eval . --runs 1 -j 4 --max-cost-usd 15 --judge-model sonnet --no-publish --scaffold --allow-tools Edit Write`
+  `claude plugin eval . --runs 1 -j 4 --max-cost-usd 17 --judge-model sonnet --no-publish --scaffold --allow-tools Edit Write`
   (`-j 4`: four runs at once, about 7 minutes instead of 25; for an interim check add
   `--ablation none`, half the runs)
-  (32 cases; 30 cases with `--runs 1` ended at $13.91 for 2.42.0, so 32 cases come close to $15; use `--max-cost-usd 15`, or a higher cap on the maintainer's word: a run that breaches the cap skips the paid graders and loses votes). This repository
+  (32 cases; with `--runs 1` they ended at $15.50 for 2.44.0, so use `--max-cost-usd 17`, or a higher cap on the maintainer's word: a run that breaches the cap skips the paid graders and loses votes). This repository
   uses `--runs 1` before a release (decision 2026-10-27). The number of runs is the
-  maintainer's choice: `--runs 3` with `--max-cost-usd 15` (about $11) gives more certainty.
+  maintainer's choice: `--runs 3` gives more certainty, for about three times the cost.
   Native Windows has no Bash sandbox, so the cases give the agent no shell. A release states the score with the plugin and the difference from the run
   without it, or "no eval run". An llm judge checks visible text in the final message
   (`focus: last_message`, literal criteria); judges that read the whole trace gave false fails.
@@ -268,7 +268,7 @@ Upstream inbox: yes (this is the prompt-to-ship repository: read ~/.claude/promp
   high-risk diff still waits for the maintainer's diff read. A merge to main deploys (marketplace
   installs follow main); the tag runs right after it when the version is higher. A minor version
   shows the eval cost in the BRIEF (tokens and agent runs on a subscription; the dollar amount is
-  only the `--max-cost-usd` cap: 12 then, 15 since 2026-12-06), stops there for the maintainer's own typed go, and puts the
+  only the `--max-cost-usd` cap: 12 then, 15 since 2026-12-06, 17 since 2026-12-22), stops there for the maintainer's own typed go, and puts the
   eval result in the CHANGELOG before the diff read. A run that hits the cap stops; a failed or
   noisy case is reported as it is, with no silent retry.
 - Decision 2026-11-05 (maintainer; replaced by the decision of 2026-11-09 on the public repository): keep the repository private for now ("Ja, privé houden"); the
