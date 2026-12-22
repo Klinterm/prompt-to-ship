@@ -19,7 +19,8 @@ Success, as checks:
    the skill.
 3. The pipeline works with GitHub, GitLab, Bitbucket, Azure DevOps, Gitea or Forgejo, Gerrit, and
    with plain git without a code host.
-4. Outside opted-in repositories the hook adds no text and no cost; the skill itself runs only when
+4. Outside opted-in repositories the hooks add no text and no model cost. The guard hook starts bash there
+   before each git, gh and glab command (0.03 to 0.07 s, measured on Windows); the skill itself runs only when
    the user calls it or the repository opted in (its daily version check runs only then).
 5. No file in the shipped skill names a company, product, customer or stack of a user. The recorded
    exceptions are in House rules.
@@ -66,10 +67,11 @@ https://github.com/Klinterm/prompt-to-ship, public. The README is the home page.
 - `SKILL.md`: the orchestrator. Short.
 - `agents/`: six read-only reviewers, a read-only researcher for outside facts and a read-only
   debugger for shipped code.
-- `hooks/`: the opt-in reminder (reminder.sh), with the version line from the local cache.
-- `tests/reminder-test.sh`: the hook test. `tests/structure-test.sh`: references, the Read-when
+- `hooks/`: the opt-in reminder (reminder.sh), with the version line from the local cache, and the
+  guard before git, gh and glab commands (guard.sh, with its rules in guard.awk).
+- `tests/reminder-test.sh` and `tests/guard-test.sh`: the hook tests. `tests/structure-test.sh`: references, the Read-when
   table, agent frontmatter, skills in `skills/`, the case count, table cells, and the forced-high list
-  against `tests/forced-high-paths.txt` and setup.md. Both run in CI.
+  against `tests/forced-high-paths.txt` and setup.md. All three run in CI; the guard test also on macOS.
 - `.github/workflows/checks.yml`: CI for this repository.
 - `references/`: pipeline, gates, setup, workspace, existing pipeline, debug, checklist, security
   rules, code hosts, autonomy, learning, weekly review, research, design, update, direction, ui, states, project map, hosting, diagrams, seo-geo, tidy.
@@ -88,7 +90,8 @@ to a file may need a paid Figma seat). Optional: a hosting platform the user pic
 (Cloudflare has written steps); its account, plan and payment are the user's own.
 
 ## Architecture and stack
-Markdown and JSON, plus one bash script for the hook (hooks/reminder.sh). No build step.
+Markdown and JSON, plus the scripts of the two hooks (hooks/reminder.sh; hooks/guard.sh and guard.awk). No
+build step. The scripts work with bash 3.2 and every awk (gawk, mawk, the awk of macOS).
 
 ## Existing pipeline
 Pipeline mode: none
@@ -108,7 +111,7 @@ Pipeline mode: none
 
 ## Commands
 - Build: none.
-- Checks: `claude plugin validate .`, `bash tests/reminder-test.sh`, `bash tests/structure-test.sh`
+- Checks: `claude plugin validate .`, `bash tests/reminder-test.sh`, `bash tests/guard-test.sh`, `bash tests/structure-test.sh`
 - Style check: no em dashes, en dashes or curly quotes in any file
   (`rg -n "[\x{2013}\x{2014}\x{2018}\x{2019}\x{201C}\x{201D}]" .` must print nothing).
 - Release test: `TESTING.md`.
@@ -173,12 +176,12 @@ Upstream inbox: yes (this is the prompt-to-ship repository: read ~/.claude/promp
 - Decision 2026-10-27 (maintainer): evals are unparked. A `claude plugin eval` suite runs before
   each minor release, with a cost estimate first; never as a blocking check on every commit.
   The suite is in `evals/`. Run it with
-  `claude plugin eval . --runs 1 -j 4 --max-cost-usd 15 --judge-model sonnet --no-publish --scaffold --allow-tools Edit Write`
+  `claude plugin eval . --runs 1 -j 4 --max-cost-usd 17 --judge-model sonnet --no-publish --scaffold --allow-tools Edit Write`
   (`-j 4`: four runs at once, about 7 minutes instead of 25; for an interim check add
   `--ablation none`, half the runs)
-  (32 cases; 30 cases with `--runs 1` ended at $13.91 for 2.42.0, so 32 cases come close to $15; use `--max-cost-usd 15`, or a higher cap on the maintainer's word: a run that breaches the cap skips the paid graders and loses votes). This repository
+  (32 cases; with `--runs 1` they ended at $15.50 for 2.44.0, so use `--max-cost-usd 17`, or a higher cap on the maintainer's word: a run that breaches the cap skips the paid graders and loses votes). This repository
   uses `--runs 1` before a release (decision 2026-10-27). The number of runs is the
-  maintainer's choice: `--runs 3` with `--max-cost-usd 15` (about $11) gives more certainty.
+  maintainer's choice: `--runs 3` gives more certainty, for about three times the cost.
   Native Windows has no Bash sandbox, so the cases give the agent no shell. A release states the score with the plugin and the difference from the run
   without it, or "no eval run". An llm judge checks visible text in the final message
   (`focus: last_message`, literal criteria); judges that read the whole trace gave false fails.
@@ -265,7 +268,7 @@ Upstream inbox: yes (this is the prompt-to-ship repository: read ~/.claude/promp
   high-risk diff still waits for the maintainer's diff read. A merge to main deploys (marketplace
   installs follow main); the tag runs right after it when the version is higher. A minor version
   shows the eval cost in the BRIEF (tokens and agent runs on a subscription; the dollar amount is
-  only the `--max-cost-usd` cap: 12 then, 15 since 2026-12-06), stops there for the maintainer's own typed go, and puts the
+  only the `--max-cost-usd` cap: 12 then, 15 since 2026-12-06, 17 since 2026-12-22), stops there for the maintainer's own typed go, and puts the
   eval result in the CHANGELOG before the diff read. A run that hits the cap stops; a failed or
   noisy case is reported as it is, with no silent retry.
 - Decision 2026-11-05 (maintainer; replaced by the decision of 2026-11-09 on the public repository): keep the repository private for now ("Ja, privé houden"); the
@@ -611,8 +614,35 @@ Upstream inbox: yes (this is the prompt-to-ship repository: read ~/.claude/promp
   yes, which candidate won, and what was left behind; the next model change records which
   proposals the user ran and what they removed.
 
+- Decision 2026-12-21 (maintainer: "Do this task here", "Build the hook", then "Build with both"): a
+  guard hook (2.44.0) before each git, gh and glab command, in opted-in repositories. It blocks the
+  forms that the "Never" list and code-hosts.md forbid, and asks before a push to a shared branch.
+  An earlier guard hook was dropped (decision 2026-10-31): it had to be watertight, because it
+  replaced taking the shell away from the reviewers. This one is a safety net under rules that stay in
+  force, so a way around it is a listed limit (gates.md, "The guard hook"), not a new round of fixes. A
+  false block, or a wrong answer on a normal command, is a bug. The maintainer's choices: mode `map`
+  gets the question too, and the hook stays on after `no pipeline:`, with a personal off switch.
+  Rejected: a question before a push that touches a forced-high path (it asks again after the diff go, and
+  needs the matcher that decision 2026-12-06 rejected), permission rules in the user's settings (a plugin
+  cannot ship them), a hook that blocks when it fails (without bash every git command would stop), a
+  file with the user's go (Claude could write it). Measured with Claude Code 2.1.354 on Windows: a
+  block holds in bypass mode, in subagents and in PowerShell; a question holds with an allow rule, in auto
+  mode and in bypass mode; a hook past its limit lets the command run; the hook does not start for
+  `/usr/bin/git`. Of 254 real push and merge commands from earlier chats about this repository, 238 passed,
+  7 got a question (all pushes to main) and 9 a block (a variable instead of a sha or a tag). Measuring point: the next three releases
+  record every false block and every false question that the maintainer saw.
+
 ## Security context
-The hook runs a fixed bash script on every prompt for every user. It must stay read-only and
+The guard hook (guard.sh, guard.awk) runs before each git, gh and glab command for every user. It gets
+the command text, which can hold text from anyone, and compares it with PROJECT.md as text. It must
+stay read-only and offline: it never runs or expands what it reads, and never opens a path from the
+command. It opens only PROJECT.md (in a linked worktree without it, that of the main worktree, found
+through the `.git` file, never through a network path) and the user's global git config. No path is an
+argument of awk, which reads `a=b` as a setting. It starts no program but one awk, never
+answers "allow", and always exits 0, because exit code 2 blocks the command. Its work must grow in
+step with the length of its input: a hook past its limit lets the command run. Branch names in its
+message are reduced to safe characters.
+The reminder hook runs a fixed bash script on every prompt for every user. It must stay read-only and
 offline: it prints fixed text and, from the local version cache, one line with checked numbers
 only. It starts no program but grep, cat and at most one date. The reviewer agents have no shell. Reviewers must never execute project code.
 The daily version check and the update fetch (references/update.md) run no credential helper and

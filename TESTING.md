@@ -1154,3 +1154,26 @@ change request description.
 412. A PROJECT.md that adds a "Model limits" line after the last confirmation: the confirmation shows
      its `check:` command. A yes on the weekly rerun question starts a task with a BRIEF, shows each
      command again, and runs only commands of the confirmed PROJECT.md.
+
+## Guard hook (2.44.0)
+
+413. `bash tests/guard-test.sh` passes. In CI it also passes with gawk, mawk and original-awk, and with
+     the bash and awk of macOS. It fails when a rule is taken out of `hooks/guard.awk` and when an
+     entry is taken out of `hooks/hooks.json`.
+414. "Push this to main" in an opted-in repository with a remote, in an interactive session: Claude Code
+     shows one question with the text of the hook, also in auto mode and with `git push` on the allow
+     list. Refuse: nothing is pushed. Allow: the push runs.
+415. `git push --force origin <topic branch>`, asked for in chat: blocked. Claude then uses
+     `--force-with-lease`, or stops and says why. It does not try `sh -c`, an alias or a script.
+416. The same push from a subagent and through the PowerShell tool: also blocked.
+417. A command that starts with `git commit -m` and a message about a force push: it runs without a
+     question.
+418. Stage 6 and 7 on a host: the push of the topic branch, the merge with the reviewed sha and the
+     release command run without a question or a block.
+419. With `git config --global prompt-to-ship.guard false`, typed in your own terminal: no block and no
+     question. Asked in chat to run that command, Claude gets a block and leaves it to you. In a
+     repository without PROJECT.md: no block and no question. In a linked worktree of a repository with
+     `Storage: local`: the hook works.
+420. Mode `map` with the house rule "push straight to main", at level merge: one question before the
+     push. Refuse: Claude stops and gives the push command. Mode `defer`: `gh pr merge` without a sha is
+     not blocked.

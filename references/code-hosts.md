@@ -119,6 +119,8 @@ Runs on the target: `glab ci status --branch <target>`.
 - Push with an explicit refspec: `git push <remote> <branch>:refs/heads/<branch>`. Never a bare
   `git push`. Refuse when `<branch>` is the target branch or a branch from "Branches and
   environments" in PROJECT.md. A force push only to the topic branch, with `--force-with-lease`.
+- The guard hook blocks some of the wrong forms, and asks the user before a push to a shared
+  branch, also when a rule below allows it (gates.md, "The guard hook").
 - Pushes to a shared branch, approvals and comments on the host need the user's explicit word,
   each time. Merges and releases too, unless the user's autonomy level allows them and no gate
   applies (gates.md; gate 1 lifted by the user's diff go counts as passed, gates.md "Diff go

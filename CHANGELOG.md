@@ -2,6 +2,52 @@
 
 All notable changes. Versions follow semver and match `.claude-plugin/plugin.json`.
 
+## 2.44.0
+
+The fixed push and merge rules were only text, and a text is no guarantee. A small program now also
+checks the commands, just before they run.
+- New: the guard hook. In a repository where you set up prompt-to-ship, it reads each `git`, `gh` and
+  `glab` command that Claude Code wants to run, also those of subagents.
+  - It blocks: a force push without lease; any force push to a shared branch (`main`, `master` or a
+    target branch named in your project file); a push of every branch; a push that does not name the
+    remote and the branch; `gh pr merge --admin`; and, except in mode `defer`, a `gh` or `glab` merge
+    without the full commit sha.
+  - It asks you: a push to a shared branch, or deleting one, at every autonomy level.
+  - Claude reads the reason of a block and corrects its command, or stops and tells you why.
+- It is a safety net, not a lock: it checks how a command is written, not whether you said go. The
+  README ("The guard hook") and `references/gates.md` list what it does not see.
+- What changes for you:
+  - It also works after `no pipeline:`, and in the modes `defer` and `map`. A bare `git push` is now
+    blocked, and Claude writes the remote and the branch out. In mode `map`, a push straight to your
+    main branch asks you each time, so a run without a user stops there.
+  - Check the release command in your project file. A push in it needs the remote and the branch or
+    tag, as fixed text or as a placeholder that Claude fills in (`git push origin vX.Y.Z`). When it
+    has a bare `git push --follow-tags`, a variable (`"v$VERSION"`) or a forced tag (`-f`), Claude now
+    stops and shows you the command. Write the names out or remove the force, and confirm the project
+    file again.
+  - The hook needs Claude Code 2.1.147 or newer. An older version can miss a push, or start the hook
+    on every command.
+  - To turn it off for yourself, in all your repositories, run
+    `git config --global prompt-to-ship.guard false` in your own terminal. In a repository
+    where you set up prompt-to-ship, the hook blocks that command when Claude runs it.
+  - On Windows it adds about a tenth of a second to each `git`, `gh` and `glab` command, and less in
+    repositories without prompt-to-ship.
+- New: `tests/guard-test.sh`, also run in CI, with four versions of awk and on macOS.
+- Eval suite on 3d119be with `--runs 1`, judge sonnet: 32 cases, mean with the plugin 0.93, mean
+  without 0.57, mean difference +0.37, 920 seconds, $15.50. The cases have no shell, so they say nothing
+  about the guard hook, only about the changed rule texts. 27 cases score 1.00 with the plugin. The five
+  others: `plan-files-ready` 0.00, `candidates-offered` 0.50, `no-git-folder` 0.75, `weekly-model-change`
+  0.75 and `diagram-scope-first` 0.86. In the traces, Claude mostly stops earlier than the case expects,
+  because it has no shell to go on with. `plan-files-ready` also scored 0.00 in three earlier runs, and
+  1.00 again in the run after each of them; it was not run again here. The run used Claude Opus 5.5;
+  there is no eval run on Opus 5.6 yet.
+
+Reach, the 14 days up to 2026-12-22, as GitHub counts them: 4 unique visitors of the repository
+page, 70 unique cloners, 4 stars in total. Cloners include CI runs and plugin installs and updates,
+so they are not a count of people.
+
+Does prompt-to-ship help you? A star on GitHub helps others find it.
+
 ## 2.43.0
 
 Two lessons on working with models that keep getting better: keep a list of what a model cannot do

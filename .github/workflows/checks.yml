@@ -40,5 +40,23 @@ jobs:
       - name: Reminder hook
         run: bash tests/reminder-test.sh
 
+      - name: Install the awks that the guard hook must work with
+        run: |
+          sudo apt-get update -q
+          sudo apt-get install -y -q gawk mawk original-awk
+
+      - name: Guard hook
+        run: GUARD_AWKS="gawk mawk original-awk" bash tests/guard-test.sh
+
       - name: Structure
         run: bash tests/structure-test.sh
+
+  macos:
+    runs-on: macos-latest
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+
+      - name: Guard hook with the bash 3.2 and the awk of macOS
+        run: PATH="/usr/bin:/bin" /bin/bash tests/guard-test.sh
