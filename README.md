@@ -72,6 +72,11 @@ go away. See [Autonomy](#autonomy).
    rest is removed. The pick then goes through the normal steps.
 3. **Build.** Claude works on its own branch. A branch is a separate copy of the code where work
    happens before it joins the main code. Claude writes a failing test first when it can.
+   You change your mind halfway? Say what is different. What you do not mention stays as it was. Claude
+   updates the brief and the plan, and proves every "done when" point again.
+   When Claude sees another problem, such as a second bug, it does not fix it now. It lists it for you
+   at the end. It tells you about a security or data-loss bug at once. Signs of a hack or a leaked secret
+   still stop the work at once.
 4. **Prove.** Claude runs the build and the tests and shows the real output. A claim without
    output does not count.
 5. **Review.** More checks, each by an agent that did not write the code:
@@ -83,7 +88,7 @@ go away. See [Autonomy](#autonomy).
    - The **product expert**, and on a visible change the **UI specialist**, check the result
      against the plan.
 
-   Every finding gets an ID and one answer. FIX: fixed. CONTEST: not fixed, with evidence, and
+   Claude checks each finding itself before it answers it. Every finding gets an ID and one answer. FIX: fixed. CONTEST: not fixed, with evidence, and
    the reviewer must accept that. ESCALATE: you decide. DECLINE: only for severity Low, with a
    reason. A required reviewer that fails twice shows as "not run" and stops the work; a missing review
    never counts as "no findings".

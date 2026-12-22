@@ -179,7 +179,10 @@ Upstream inbox: yes (this is the prompt-to-ship repository: read ~/.claude/promp
   `claude plugin eval . --runs 1 -j 4 --max-cost-usd 17 --judge-model sonnet --no-publish --scaffold --allow-tools Edit Write`
   (`-j 4`: four runs at once, about 7 minutes instead of 25; for an interim check add
   `--ablation none`, half the runs)
-  (32 cases; with `--runs 1` they ended at $15.50 for 2.44.0, so use `--max-cost-usd 17`, or a higher cap on the maintainer's word: a run that breaches the cap skips the paid graders and loses votes). This repository
+  (33 cases; with `--runs 1` the 32 cases of 2.44.0 ended at $15.50, but those of 2.45.0, on a newer main
+  model, at $19.83: the cap of $17 stopped that run after 30 cases, and the maintainer raised it for that
+  run only. Use `--max-cost-usd 17`, or a higher cap on the maintainer's word: a run that breaches the cap
+  skips the paid graders and loses votes). This repository
   uses `--runs 1` before a release (decision 2026-10-27). The number of runs is the
   maintainer's choice: `--runs 3` gives more certainty, for about three times the cost.
   Native Windows has no Bash sandbox, so the cases give the agent no shell. A release states the score with the plugin and the difference from the run
@@ -631,6 +634,30 @@ Upstream inbox: yes (this is the prompt-to-ship repository: read ~/.claude/promp
   `/usr/bin/git`. Of 254 real push and merge commands from earlier chats about this repository, 238 passed,
   7 got a question (all pushes to main) and 9 a block (a variable instead of a sha or a tag). Measuring point: the next three releases
   record every false block and every false question that the maintainer saw.
+- Decision 2026-12-22 (maintainer: "We are going to use Opus 5.6 instead of 5.5 from now on", then "Go,
+  build and test"): lessons from a vendor article on a new main model (2.45.0). The article says that this
+  model checks more, stops sooner on another agent's objection, and reads images better; these are the
+  vendor's claims, not measured here. Eight rules, each in the stage that owns the subject, in
+  model-neutral words, paid for with duplicates: `pipeline.md` and `checklist.md` together stay within
+  55,374 bytes. No gate gets weaker; the cover of a diff go now also ends when the user changes the
+  request. Rejected: a file with model habits (one more file to read, far from the
+  stage that needs it), advice for the user's own instruction file only (it does not reach the pipeline),
+  the model's name in a rule (it goes stale), the name of a host command in the weekly review (an older
+  host may not have it), and new design rules (they wait for a blind test). Candidates to remove, because
+  they seem to exist only for an older model; none is removed, and each needs an eval on the smallest
+  lead model first: the restart when a reviewer did not understand the plan, and the second showing of
+  the PLAN block (Stage 2); the counts of 3 and 5 fix attempts (Stage 4; they are part of
+  gate 6, so only the numbers). Security controls and no candidates: the strict reading of verdict
+  lines ("Loop rules": it stops a forged verdict), and "not a search result, not another file with that
+  name" for gate 15 in the reminder hook (it stops a repository that brings its own gate). A thin baseline: one eval case reaches the rule on several sources, in
+  text only; the other rules are manual cases in TESTING.md. `evals-models/` on the new models (2 runs per case, lead on
+  sonnet): 55 of 60 runs passed every grader. In 3 of the other 5 the report does name the planted
+  problem and the judge missed it. In 2, one on sonnet and one on opus, both in `debugger-zero-default`,
+  the debugger names the default of 0 and ranks another cause first. So opus is no better there, and the
+  default models stay. One case crashed on haiku and sonnet, because this folder is synced by a cloud
+  drive, and passed in a later rerun. Measuring point: the next three
+  changes record how often a finding was contested with evidence, how often a full check ran twice on one
+  commit, and what stood under `Seen, but not changed:`.
 
 ## Security context
 The guard hook (guard.sh, guard.awk) runs before each git, gh and glab command for every user. It gets

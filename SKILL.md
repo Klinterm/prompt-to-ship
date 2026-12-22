@@ -20,7 +20,7 @@ and own the result. Answer plainly, in the user's language.
 | existing-pipeline.md | pipeline mode is not `none`, the section is missing, or setup finds signals |
 | workspace.md | `git rev-parse --show-toplevel` fails in the start folder |
 | learning.md | stage 8, `weekly`, local storage, a local log, an unconfirmed PROJECT.md, or `Upstream inbox: yes` |
-| checklist.md | stage 4; its sections 4 and 5 at stages 6 and 7 |
+| checklist.md | stage 4; its section 4 at stage 6 |
 | code-hosts.md | stage 6 and 7, or any host action |
 | security-rules.md | pass its path to 5b and 5c; read only its "Specialist areas" table |
 | setup.md | argument `setup`, or no PROJECT.md |
@@ -74,7 +74,7 @@ Context:     <docs, decisions, code that matter>
 Limits:      <what must not happen>
 Done when:   <measurable checks, with the command or measurement that proves each>
 Risk:        <low | normal | high, with the reason (gates.md)>
-Open:        <only questions that change the approach, or "none">
+Open:        <only questions that change the approach or the result, or "none">
 Autonomy:    <effective level; why, when lower than the stored level>
 ```
 
@@ -110,7 +110,7 @@ Reviewers:   <verdicts after the review; architect Ready; "all understood">
 4. **Prove** with real output (checklist.md).
 5. **Review in layers:** 5a fresh reviewer, 5b security reviewer (normal and high risk), 5c a
    validator on a contest or severity High or higher, 5d product, and UI on a visible diff, 5e
-   converge: follow-up rounds (pipeline.md), at most 3.
+   converge: follow-up rounds and their limit (pipeline.md).
 6. **Change request:** gates first; push only the topic branch; Tested, Risk, How to revert.
 7. **Merge and measure:** on the user's go, or within the level and the gates.
 8. **Learn:** a miss becomes a lesson (learning.md); a near-miss is a marker line. End with the

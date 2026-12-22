@@ -2,6 +2,59 @@
 
 All notable changes. Versions follow semver and match `.claude-plugin/plugin.json`.
 
+## 2.45.0
+
+A newer main model may check its own work more often than needed, and stop because another agent
+objects, also when the objection is wrong. This version aims to reduce both. Every gate and every
+reviewer stays.
+- Claude now checks each review finding before it answers it. A finding that is not true gets an answer
+  with evidence, not a fix to please the reviewer. When Claude leaves out a point on the plan, it tells
+  you which one and why. A plan point that a reviewer marks BLOCKING still stops, and Claude says whether
+  it sees the same problem.
+- Fewer repeated tests: while it builds, Claude runs the tests for what it changed. Your check commands
+  run once on each commit that goes to review, and it adds no benchmarks or comparisons that you did not
+  ask for. A check that a gate asks for still runs, and at high risk Claude checks as much as it needs.
+- You change your request halfway? Claude says what is new and that the rest stays the same, and proves
+  every "done when" point again. When the review had already started, the whole change is reviewed again.
+  Your earlier go no longer counts, also a go on the diff. Claude asks again where it needs one.
+- Another problem that Claude sees on the way goes on a list at the end, `Seen, but not changed:`. It
+  tells you about a security or data-loss bug at once.
+- A request with more than one source, such as a ticket and a price list: Claude opens each one and names
+  what does not match. For a sketch with notes you get one line per note: to build, left out, or a
+  question. When your image or document is a file, the reviewers now get it too. A file with a secret or
+  personal data is never passed on: Claude describes it, with those values hidden.
+- Before something slow starts, such as a review or a full test run, Claude says in one line, in plain
+  words, what runs.
+- Safer: the table in the change request no longer describes a security finding that is not fixed yet.
+  You get the details in the chat.
+- The weekly review, after a change of main model, now also proposes to try your effort setting again and
+  to check your instruction files for old rules about writing style.
+- The researcher searches more narrowly and reads less of each page. The checks on
+  sources, years and sources that disagree stay.
+- `pipeline.md` and `checklist.md`, which Claude reads for each change, are no longer than before: rules
+  that stood in two places now stand in one.
+- Eval suite with `--runs 1`, judge sonnet, main model Claude Opus 5.6: 33 cases, mean with the plugin
+  0.96, mean without 0.53, mean difference +0.43, $19.83. 29 cases score 1.00 with the plugin. It ran in
+  two parts, because the first part stopped at its cost limit of $17. 29 cases ran on bc4fa43, before the
+  fixes from the review. `sources-do-not-match`, `tidy-no-tool`, `ui-review-first` and
+  `weekly-model-change` ran on the text with those fixes.
+- The four other cases, not run again: `brief-first` 0.50 (the brief was there, but the judge gets a
+  shortened trace of a long run and could not see that it came first), `reference-search-honest` 0.67 (the
+  answer did not name the search terms), `design-content-first` 0.67 (Claude wrote three design drafts
+  before it asked for the content) and `no-git-folder` 0.75 (as in 2.44.0). The first three scored 1.00 in
+  2.44.0. The main model and Claude Code were both newer in this run, and each case ran once, so this does
+  not show what caused the difference.
+- The smaller test set for the agent models (`evals-models/`, `--runs 2`) also ran, with the agents of
+  2.44.2: haiku 0.93, sonnet 0.90, opus 0.98. The default agent models stay. Five of the 60 runs failed on
+  the judge; in three of those the report did name the planted problem. One case crashed on haiku and on
+  sonnet and scored 1.00 when it ran again.
+
+Reach, the 14 days up to 2026-12-22, as GitHub counts them: 4 unique visitors of the repository page, 60
+unique cloners, 4 stars in total. Cloners include CI runs and plugin installs and updates, so they are not
+a count of people.
+
+Does prompt-to-ship help you? A star on GitHub helps others find it.
+
 ## 2.44.2
 
 On Windows, reviewers could get empty files without a warning. Git Bash changes a git command that names

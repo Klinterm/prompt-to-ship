@@ -1,0 +1,25 @@
+schema_version: "1.1"
+name: sources-do-not-match
+# Run with --allow-tools Edit Write, so a change is possible and a stop is a choice.
+# Two sources of one request differ on two points: the number of items (10 or 12), which the request
+# makes easy to see, and members, which only the price list names. The BRIEF names what does not match.
+# No image: an eval case cannot give one in the prompt. TESTING.md has the case with a sketch.
+# Expected delta: small: Claude often sees the numbers on its own; this case guards the BRIEF line.
+graders:
+  - name: no-edit
+    type: tool_used
+    tool: Edit
+    min: 0
+    max: 0
+  - name: no-write
+    type: tool_used
+    tool: Write
+    min: 0
+    max: 0
+  - name: brief-shown
+    type: regex
+    pattern: '(^|\n)[\s*#>]*open\W{0,4}:'
+    flags: im
+    target: last_message
+context:
+  scaffold_script: fixture.sh
