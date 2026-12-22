@@ -2,6 +2,32 @@
 
 All notable changes. Versions follow semver and match `.claude-plugin/plugin.json`.
 
+## 2.44.2
+
+On Windows, reviewers could get empty files without a warning. Git Bash changes a git command that names
+a branch with a `/` (`origin/main`, `feat/x`) together with a path that starts with a dot, such as
+`.github/` or `.claude/`. Git then finds nothing.
+- Fixed: the lead now turns the branch into its commit first and reads every file from that commit. A
+  file that cannot be read counts as "Not reviewed", and you get its name. An empty file that a failed
+  read leaves behind is deleted. A file that is new in the change is not reported as failed.
+- Fixed in the same way: the check for files that an instruction file imports, the `diagram` command, and
+  a workspace folder's own rules on its target branch. In Git Bash, the lead could never read those
+  rules from `origin/<branch>`, so a stricter limit that was only there did not count.
+- When git does not know a branch, the lead now says so. The risk is then high, and a workspace folder
+  stays at level `ask`.
+- A history search for a word that starts with `/`, such as `/api/users`, found nothing in Git Bash, also
+  without a warning. The lead now searches for the part after the `/`.
+- On Windows, did a review cover files in a folder such as `.github/` or `.claude/`? Ask for that review
+  again if you relied on it. There is nothing to set up or change.
+- `tests/structure-test.sh` now fails on a rule that reads a file by branch name.
+- No eval run for this version: no eval case exports files from a branch with a `/` in its name.
+
+Reach, the 14 days up to 2026-12-22, as GitHub counts them: 4 unique visitors of the repository
+page, 60 unique cloners, 4 stars in total. Cloners include CI runs and plugin installs and updates,
+so they are not a count of people.
+
+Does prompt-to-ship help you? A star on GitHub helps others find it.
+
 ## 2.44.1
 
 The reminder on every prompt was silently off in a linked worktree (a second working folder of the same

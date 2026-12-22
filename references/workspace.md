@@ -66,8 +66,17 @@ Use forward slashes in folder names, relative to the workspace.
 
 A folder may have its own committed PROJECT.md (a team shares it). In workspace mode it is
 context, and it can only make things stricter. Read it both in the working tree and on the
-target branch (`git -C <folder> show <remote>/<target>:.claude/orchestration/PROJECT.md`), and
-take the stricter value of each:
+target branch. For the target branch, first take the sha of `<remote>/<target>` (without a remote: of
+`<target>`) as pipeline.md, "Git history for agents" says (the bullet "Paths in git commands"), each
+command with `git -C <folder>`. Then
+`git -C <folder> ls-tree <sha> -- .claude/orchestration/PROJECT.md`:
+- exit code 0 and no output: the branch has no such file;
+- exit code 0 and a line: read it with
+  `git -C <folder> show <sha>:.claude/orchestration/PROJECT.md`;
+- no sha, or a command that fails: tell the user, and changes in that folder are at level `ask` until
+  the read works.
+
+Take the stricter value of each:
 - its "Autonomy limit" caps the level for changes in that folder;
 - its extra forced-high paths apply in that folder;
 - "Storage: local" or "Markers: local log" in it apply to that folder;

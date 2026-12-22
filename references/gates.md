@@ -81,16 +81,20 @@ risk table judges a folder `tokens` that holds access tokens.
 
 Imports. On the target branch and on the reviewed sha (before a merge again, on the current
 tip of the target branch and on the reviewed sha), list the tree with
-`git ls-tree -r -z --full-name <ref>`, which shows each mode, and keep the instruction files. Read
-each with `git show --no-textconv <ref>:<path>`, using the exact path of its tree entry in the bash
-NUL loop of pipeline.md, "Git history for agents" (the bullet "Paths in git commands"). Take every
-`@<path>` word; only a closed code block or a matching pair of backtick runs hides one. A target is
+`git ls-tree -r -z --full-name <sha>`, which shows each mode, and keep the instruction files. Read
+each with `git show --no-textconv <sha>:<path>`, using the exact path of its tree entry in the bash
+NUL loop of pipeline.md, "Git history for agents" (the bullet "Paths in git commands", which also
+says how a branch gives its sha). Take every `@<path>` word; only a closed code block or a matching pair of backtick runs hides one. A target is
 relative to the file that names it, normalised, and compared with the tree entries after Unicode
 NFC and case folding, without trailing dots or spaces. Every entry that matches is read, followed
 and compared with the diff, never the typed word; a target that matches no entry is never read.
 Follow the imports in the targets too, with a visited list, at most 5 levels deep; at most 50 files (the instruction files
 included), 200 lines and 20 KB each. When a cap cuts the scan, tell the user in one line:
 `Import scan cut at <cap>: imports after that point were not checked.`
+- A branch without a sha makes the risk high. Tell the user in one line:
+  `Import scan not run on <branch>: git does not know that branch.` Exception: a new repository where
+  the target branch has no commit yet (`git for-each-ref refs/heads refs/remotes` lists no branch
+  other than the topic branch). It has nothing to scan there: no line, and no higher risk.
 - A target that the diff touches makes the risk high.
 - A file that the diff touches (an instruction file or a target) makes the risk high when it cannot
   be read as text, is a link (mode 120000), is cut by a cap, or names a target that fails the checks
