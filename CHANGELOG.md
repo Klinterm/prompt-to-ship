@@ -7,11 +7,15 @@ All notable changes. Versions follow semver and match `.claude-plugin/plugin.jso
 The reminder on every prompt was silently off in a linked worktree (a second working folder of the same
 repository, made with `git worktree add`) when git excludes your project file, as with `Storage: local`.
 - Fixed: the reminder now finds the project file of the main worktree, in the same way as the guard
-  hook. So in such a folder Claude is now also told to start a request with a BRIEF and the pipeline, and
-  to show the line about a newer version.
-- It stays silent, as before, when the main worktree is on a network path or its path has a backslash,
-  and in a worktree of a bare repository or of a clone with a separate git folder. There, call the
-  skill yourself. Repositories without a project file still get no text.
+  hook. So in such a folder the reminder now appears too, as in the main worktree, and so does the line
+  about a newer version.
+- It stays silent, as before, when the main worktree is on a network path, and in a worktree of a bare
+  repository or of a clone with a separate git folder. There, call the skill yourself. Repositories
+  without a project file still get no text.
+- Security fix in the guard hook of 2.44.0; the reminder uses the same lines. A folder that you got from
+  someone else, with a prepared `.git` file, could make the guard hook contact another computer, or work
+  so long that it hit its time limit. Both hooks now also refuse a path through `/proc` or `/net` and the
+  forms that git does not write, and they read only the first 4,096 characters of that file.
 - `tests/reminder-test.sh` could fail when it ran across midnight. It now sets its own time zone, so the
   date cannot change during the run. It also checks that both hooks find the project file with the
   same lines.

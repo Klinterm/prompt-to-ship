@@ -5,15 +5,22 @@
 folder="${CLAUDE_PROJECT_DIR:-.}"
 f="$folder/.claude/orchestration/PROJECT.md"
 # A linked worktree has no PROJECT.md when git excludes that file: use the one of the main worktree.
+# Its path is in the .git file, which can come from anyone: read only the start of that line.
 if [ ! -f "$f" ] && [ -f "$folder/.git" ]; then
-  IFS= read -r line < "$folder/.git"
+  IFS= read -r -n 4096 line < "$folder/.git"
   line="${line%$'\r'}"
   case "$line" in
     "gitdir: "*/.git/worktrees/*)
       line="${line#gitdir: }"
+      # The hook stays offline. In the root folder, //, /net and /proc (in Git Bash) can lead to another
+      # computer. Git writes ../ only at the start, and no backslash.
+      rest="$line"
+      while [ "$rest" != "${rest#../}" ]; do rest="${rest#../}"; done
+      [ "$rest" = "$line" ] || rest="/$rest"
+      case "$rest" in
+        /proc/* | /net/* | *//* | */./* | */../* | *\\*) exit 0 ;;
+      esac
       case "$line" in
-        # A network path, or a form that git does not write: the hook stays offline.
-        //* | *\\*) exit 0 ;;
         /* | ?:*) ;;
         *) line="$folder/$line" ;;
       esac
