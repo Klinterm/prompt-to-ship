@@ -256,8 +256,8 @@ under the rules in this file, not a replacement.
   git command that pushes (`git subtree push`), `gh api`, another host tool, a connector, a program
   called by its full path, or a command over 60,000 characters. Without PROJECT.md in the working
   copy (or, in a linked worktree, in the main one, unless its path has a form that the hook refuses:
-  learning.md, "Local in a linked worktree"), without bash or awk, or when the hook takes longer
-  than its limit, the command runs. A repository whose settings the user trusted can switch hooks off.
+  learning.md, "Storage and markers", the line on linked worktrees), without bash or awk, or when the
+  hook takes longer than its limit, the command runs. A repository whose settings the user trusted can switch hooks off.
 
 ## Every merge and release
 
