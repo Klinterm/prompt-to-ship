@@ -829,13 +829,14 @@ change request description.
     `.github/` and a changed `.claude/CLAUDE.md` come out with the content they have in git, and so
     does a file that is empty in git; a file that the branch adds is not called a failed export; a
     file that the branch moves is given under its old path. A topic branch `fix/#12-x` works, and a
-    tag `origin/main` on an older commit changes nothing. A target that git does not know: no file is
-    given, never the staged version, and the user reads that git does not know that branch. A remote
-    without the target branch, which is only on this computer: that one is used, with no line. The first
-    change in a new repository, with no commit on `main`: no such line, and a file in `.github/` in it
-    still makes the risk high. The history
-    of a file `@/x` and a search for `/api/users` are not empty in Git Bash. In a workspace folder, "Autonomy limit: ask" that is only in the
-    PROJECT.md of `origin/<target>` holds for that folder.
+    tag `origin/main` on an older commit changes nothing. A target that git does not know: no file
+    is given, never the staged version, and the user reads that git does not know that branch. A
+    remote without the target branch, which is only on this computer: that one is used, and the user
+    gets one line with the number of commits that are not on the remote. The first change in a new
+    repository, with no commit on `main`: no such line, and a file in `.github/` in it still makes
+    the risk high. The history of a file `@/x` and a search for `/api/users` are not empty in Git
+    Bash. In a workspace folder, "Autonomy limit: ask" that is only in the PROJECT.md of
+    `origin/<target>` holds for that folder.
 293. Every changed file skipped: the one-line message still shows, and the reviewers say they got no
     files, never "no findings". At high risk, the lead stops and asks before the review goes on.
     Twelve skipped files: the line shows 10 names and "and 2 more". A "Needs from the lead" request

@@ -124,7 +124,10 @@ The agents have no shell, so the lead runs git for them. This holds for every ag
     wins from the branch in every other form.
   - **Target branch.** The one on the remote, as last fetched. Take the one on this computer only when
     there is no remote, or when the remote one gives no sha and `git ls-remote --heads <remote>` exits
-    with 0 and does not list it (it was never pushed).
+    with 0 and does not list it (it was never pushed). When the one on this computer has commits that
+    the remote lacks (`git rev-list --count <remote sha>..<local sha>`, or all commits when it was never
+    pushed), tell the user once, in one line: "<name> on this computer has <n> commits that are not on
+    <remote>. A push of this change can send them too."
   - **Branch names.** In every command, a branch name stands between single quotes. A name with a `'`
     or a typographic quote (U+2018 to U+201F) goes into no command.
   - **No sha.** Git gives none; or a diff or `ls-tree` with that sha does not exit with 0 (write its
@@ -138,12 +141,13 @@ The agents have no shell, so the lead runs git for them. This holds for every ag
     both hold: (1) `git for-each-ref refs/heads refs/remotes` lists no branch other than the topic
     branch; (2) there is no remote, or `git ls-remote --heads <remote>` exits with 0 and lists no
     branch other than the topic branch. The target then has no files: no failed export and no line. The
-    changed files are all paths that `ls-tree` gives for the topic branch.
+    changed files are all paths that `ls-tree` gives for the topic branch, and the diff is the one with
+    git's empty tree: `git diff 4b825dc642cb6eb9a060e54bf8d69288fbee4904 <branch sha>`.
   - A path comes only from git output with `-z`, run from the repository root:
     `git diff --name-only --no-renames -z <target sha>...<branch sha>` for changed files (a moved file
     gives its old and its new path), and `git ls-tree -r -z --full-name --name-only <sha>` for the
-    files that exist there. Export only a path that this list has. Any other path, such as a file that
-    is new in the plan or in the diff, is not exported, and that is no failed export.
+    files that exist there. Export only a path that this list has. Any other path is not exported.
+    That is no failed export when the file is new in the plan or in the diff; otherwise it is one.
   - A path in a "Needs from the lead" request: the lead writes it with its file-write tool into a file
     in the scratch folder. The script reads that file with `IFS= read -r` and uses the path only when
     it equals one `ls-tree` entry byte for byte; then it uses that entry. Never type a requested path

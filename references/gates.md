@@ -28,8 +28,8 @@ that pipeline.md, "Follow-up rounds" allows, and the local checks ran on it. `--
 lists both the old and the new path of a moved file; without it, moving a file out of a forced
 path hides it. `<target>` is the commit sha of the target branch, from pipeline.md, "Git history for
 agents" (the bullet "Paths in git commands"), because a tag can have the short name of a branch.
-Without a sha, run no diff: the risk is high. In a new repository, as that bullet defines it, every
-path of the reviewed sha counts as changed.
+Without a sha, run no diff: the risk is high. Only in a new repository, as that bullet defines it, take
+the changed files from there, and let them set the risk.
 Any match makes the risk high. PROJECT.md may add paths, never remove them.
 
 How a pattern matches:
